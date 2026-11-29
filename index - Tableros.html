@@ -50,6 +50,11 @@
       padding: 20px 10px 40px 10px;
       overflow-x: auto;
     }
+    .tableauPlaceholder {
+      width: 1600px;
+      max-width: 100%;
+      min-height: 500px;
+    }
     .titulo-tablero-activo {
       text-align: center;
       margin-top: 25px;
@@ -208,160 +213,10 @@
       </div>
     </section>
 
-    <!-- 2. VISTA DE TABLEROS (OCULTA AL INICIO) -->
+    <!-- 2. VISTA DE TABLEROS (CARGA SOLO EL TABLERO ELEGIDO AL HACER CLIC) -->
     <section id="vista-tablero" style="display: none;">
       <h2 id="titulo-tablero-activo" class="titulo-tablero-activo text-secondary"></h2>
-
-      <!-- TABLERO: PESCA -->
-      <div id="tablero-pesca" class="panel-tablero" style="display: none;">
-        <div class="tablero-contenedor">
-          <div class='tableauPlaceholder' id='viz1746976472220' style='position: relative; width: 1600px;'>
-            <noscript>
-              <a href='#'>
-                <img alt='DASH Pais' src='https://public.tableau.com/static/images/De/DesembarquesPesqueros/DASHPais/1_rss.png' style='border: none' />
-              </a>
-            </noscript>
-            <object class='tableauViz' style='width: 100%; height: 927px;'>
-              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-              <param name='embed_code_version' value='3' />
-              <param name='site_root' value='' />
-              <param name='name' value='DesembarquesPesqueros/DASHPais' />
-              <param name='tabs' value='no' />
-              <param name='toolbar' value='yes' />
-              <param name='static_image' value='https://public.tableau.com/static/images/De/DesembarquesPesqueros/DASHPais/1.png' />
-              <param name='animate_transition' value='yes' />
-              <param name='display_static_image' value='yes' />
-              <param name='display_spinner' value='yes' />
-              <param name='display_overlay' value='yes' />
-              <param name='display_count' value='yes' />
-              <param name='language' value='es-ES' />
-              <param name='filter' value='publish=yes' />
-
-            </object>
-          </div>
-        </div>
-      </div>
-
-      <!-- TABLERO: PETROLEO -->
-      <div id="tablero-petroleo" class="panel-tablero" style="display: none;">
-        <div class="tablero-contenedor">
-          <div class='tableauPlaceholder' id='viz1783200605678' style='position: relative; width: 1600px;'>
-            <noscript>
-              <a href='#'>
-                <img alt='Dashboard 1 ' src='https://public.tableau.com/static/images/Hi/HidrocarburosArgentina/Dashboard1/1_rss.png' style='border: none' />
-              </a>
-            </noscript>
-            <object class='tableauViz' style='width: 1600px; height: 927px;'>
-              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-              <param name='embed_code_version' value='3' />
-              <param name='site_root' value='' />
-              <param name='name' value='HidrocarburosArgentina/Dashboard1' />
-              <param name='tabs' value='no' />
-              <param name='toolbar' value='yes' />
-              <param name='static_image' value='https://public.tableau.com/static/images/Hi/HidrocarburosArgentina/Dashboard1/1.png' />
-              <param name='animate_transition' value='yes' />
-              <param name='display_static_image' value='yes' />
-              <param name='display_spinner' value='yes' />
-              <param name='display_overlay' value='yes' />
-              <param name='display_count' value='yes' />
-              <param name='language' value='es-ES' />
-              <param name='filter' value='publish=yes' />
-            </object>
-          </div>
-        </div>
-      </div>
-
-      <!-- TABLERO: CLIMA -->
-      <div id="tablero-clima" class="panel-tablero" style="display: none;">
-        <div class="tablero-contenedor">
-          <div class='tableauPlaceholder' id='viz1795912148382' style='position: relative; width: 1600px;'>
-            <noscript>
-              <a href='#'>
-                <img alt='Dashboard 1 ' src='https://public.tableau.com/static/images/Cl/ClimadelaPatagonia/Dashboard1/1_rss.png' style='border: none' />
-              </a>
-            </noscript>
-            <object class='tableauViz' style='width: 100%; height: 927px;'>
-              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-              <param name='embed_code_version' value='3' />
-              <param name='site_root' value='' />
-              <param name='name' value='ClimadelaPatagonia/Dashboard1' />
-              <param name='tabs' value='no' />
-              <param name='toolbar' value='yes' />
-              <param name='static_image' value='https://public.tableau.com/static/images/Cl/ClimadelaPatagonia/Dashboard1/1.png' />
-              <param name='animate_transition' value='yes' />
-              <param name='display_static_image' value='yes' />
-              <param name='display_spinner' value='yes' />
-              <param name='display_overlay' value='yes' />
-              <param name='display_count' value='yes' />
-              <param name='language' value='es-ES' />
-              <param name='filter' value='publish=yes' />
-
-
-            </object>
-          </div>
-        </div>
-      </div>
-
-      <!-- TABLERO: PRECIOS -->
-      <div id="tablero-precios" class="panel-tablero" style="display: none;">
-        <div class="tablero-contenedor">
-          <div class='tableauPlaceholder' id='viz1795912002813' style='position: relative; width: 1600px;'>
-            <noscript>
-              <a href='#'>
-                <img alt='Dashboard 1 ' src='https://public.tableau.com/static/images/Pr/Proyeccionesdeprecios/Dashboard1/1_rss.png' style='border: none' />
-              </a>
-            </noscript>
-            <object class='tableauViz' style='width: 100%; height: 927px;'>
-              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-              <param name='embed_code_version' value='3' />
-              <param name='site_root' value='' />
-              <param name='name' value='Proyeccionesdeprecios/Dashboard1' />
-              <param name='tabs' value='no' />
-              <param name='toolbar' value='yes' />
-              <param name='static_image' value='https://public.tableau.com/static/images/Pr/Proyeccionesdeprecios/Dashboard1/1.png' />
-              <param name='animate_transition' value='yes' />
-              <param name='display_static_image' value='yes' />
-              <param name='display_spinner' value='yes' />
-              <param name='display_overlay' value='yes' />
-              <param name='display_count' value='yes' />
-              <param name='language' value='es-ES' />
-              <param name='filter' value='publish=yes' />
-
-            </object>
-          </div>
-        </div>
-      </div>
-
-      <!-- TABLERO: DEUDA -->
-      <div id="tablero-deuda" class="panel-tablero" style="display: none;">
-        <div class="tablero-contenedor">
-          <div class='tableauPlaceholder' id='viz1795911473601' style='position: relative; width: 1600px;'>
-            <noscript>
-              <a href='#'>
-                <img alt='DashPata ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;De&#47;DeudaPublicadelasProvincias&#47;DashPata&#47;1_rss.png' style='border: none' />
-              </a>
-            </noscript>
-            <object class='tableauViz' style='width: 100%; height: 927px;'>
-              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
-              <param name='embed_code_version' value='3' />
-              <param name='site_root' value='' />
-              <param name='name' value='DeudaPublicadelasProvincias&#47;DashPata' />
-              <param name='tabs' value='no' />
-              <param name='toolbar' value='yes' />
-              <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;De&#47;DeudaPublicadelasProvincias&#47;DashPata&#47;1.png' />
-              <param name='animate_transition' value='yes' />
-              <param name='display_static_image' value='yes' />
-              <param name='display_spinner' value='yes' />
-              <param name='display_overlay' value='yes' />
-              <param name='display_count' value='yes' />
-              <param name='language' value='es-ES' />
-              <param name='filter' value='publish=yes' />
-
-            </object>
-          </div>
-        </div>
-      </div>
-      
+      <div class="tablero-contenedor" id="contenedor-tablero-dinamico"></div>
     </section>
 
   </main>
@@ -392,41 +247,108 @@
     </div>
   </footer>
 
-  <!-- JAVASCRIPT PARA MOSTRAR / OCULTAR TABLEROS -->
+  <!-- JAVASCRIPT PARA MOSTRAR / OCULTAR TABLEROS BAJO DEMANDA -->
   <script>
     (function () {
       const botonesVer = document.querySelectorAll('.btn-ver-tablero');
       const vistaTarjetas = document.getElementById('vista-tarjetas');
       const vistaTablero = document.getElementById('vista-tablero');
-      const panelesTablero = document.querySelectorAll('.panel-tablero');
+      const contenedorDinamico = document.getElementById('contenedor-tablero-dinamico');
       const tituloActivo = document.getElementById('titulo-tablero-activo');
       const btnVolverTableros = document.getElementById('btnVolverTableros');
       const btnVolverInicio = document.getElementById('btnVolverInicio');
 
-      let tableauScriptCargado = false;
+      const TABLEROS_CONFIG = {
+        pesca: {
+          vizId: 'viz1746976472220',
+          name: 'DesembarquesPesqueros/DASHPais',
+          staticImage: 'https://public.tableau.com/static/images/De/DesembarquesPesqueros/DASHPais/1.png',
+          rssImage: 'https://public.tableau.com/static/images/De/DesembarquesPesqueros/DASHPais/1_rss.png',
+          alt: 'DASH Pais'
+        },
+        petroleo: {
+          vizId: 'viz1783200605678',
+          name: 'HidrocarburosArgentina/Dashboard1',
+          staticImage: 'https://public.tableau.com/static/images/Hi/HidrocarburosArgentina/Dashboard1/1.png',
+          rssImage: 'https://public.tableau.com/static/images/Hi/HidrocarburosArgentina/Dashboard1/1_rss.png',
+          alt: 'Dashboard 1'
+        },
+        clima: {
+          vizId: 'viz1795912148382',
+          name: 'ClimadelaPatagonia/Dashboard1',
+          staticImage: 'https://public.tableau.com/static/images/Cl/ClimadelaPatagonia/Dashboard1/1.png',
+          rssImage: 'https://public.tableau.com/static/images/Cl/ClimadelaPatagonia/Dashboard1/1_rss.png',
+          alt: 'Dashboard 1'
+        },
+        precios: {
+          vizId: 'viz1795912002813',
+          name: 'Proyeccionesdeprecios/Dashboard1',
+          staticImage: 'https://public.tableau.com/static/images/Pr/Proyeccionesdeprecios/Dashboard1/1.png',
+          rssImage: 'https://public.tableau.com/static/images/Pr/Proyeccionesdeprecios/Dashboard1/1_rss.png',
+          alt: 'Dashboard 1'
+        },
+        deuda: {
+          vizId: 'viz1795911473601',
+          name: 'DeudaPublicadelasProvincias/DashPata',
+          staticImage: 'https://public.tableau.com/static/images/De/DeudaPublicadelasProvincias/DashPata/1.png',
+          rssImage: 'https://public.tableau.com/static/images/De/DeudaPublicadelasProvincias/DashPata/1_rss.png',
+          alt: 'DashPata'
+        }
+      };
 
-      function asegurarScriptTableau() {
-        if (tableauScriptCargado) return;
+      function renderizarTablero(claveTablero) {
+        const cfg = TABLEROS_CONFIG[claveTablero];
+        if (!cfg) return;
+
+        contenedorDinamico.innerHTML = `
+          <div class='tableauPlaceholder' id='${cfg.vizId}' style='position: relative;'>
+            <noscript>
+              <a href='#'>
+                <img alt='${cfg.alt}' src='${cfg.rssImage}' style='border: none' />
+              </a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='${cfg.name}' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='static_image' value='${cfg.staticImage}' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='es-ES' />
+              <param name='filter' value='publish=yes' />
+            </object>
+          </div>
+        `;
+
+        const divElement = document.getElementById(cfg.vizId);
+        const vizElement = divElement.getElementsByTagName('object')[0];
+
+        if (divElement.offsetWidth > 800) {
+          vizElement.style.width = '1600px';
+          vizElement.style.height = '927px';
+        } else if (divElement.offsetWidth > 500) {
+          vizElement.style.width = '1600px';
+          vizElement.style.height = '927px';
+        } else {
+          vizElement.style.width = '100%';
+          vizElement.style.height = '1577px';
+        }
+
         const scriptElement = document.createElement('script');
         scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-        document.body.appendChild(scriptElement);
-        tableauScriptCargado = true;
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
       }
 
       botonesVer.forEach((boton) => {
         boton.addEventListener('click', function () {
           const claveTablero = this.getAttribute('data-tablero');
           const titulo = this.getAttribute('data-titulo');
-
-          // Ocultar todos los paneles y mostrar solo el elegido
-          panelesTablero.forEach((panel) => {
-            panel.style.display = 'none';
-          });
-
-          const panelElegido = document.getElementById('tablero-' + claveTablero);
-          if (panelElegido) {
-            panelElegido.style.display = 'block';
-          }
 
           tituloActivo.textContent = titulo;
           vistaTarjetas.style.display = 'none';
@@ -435,12 +357,13 @@
           btnVolverInicio.style.display = 'none';
           btnVolverTableros.style.display = 'block';
 
-          asegurarScriptTableau();
+          renderizarTablero(claveTablero);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
       btnVolverTableros.addEventListener('click', function () {
+        contenedorDinamico.innerHTML = '';
         vistaTablero.style.display = 'none';
         vistaTarjetas.style.display = 'block';
 
