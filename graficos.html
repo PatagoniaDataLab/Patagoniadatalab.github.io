@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <title>PatagoniaDataLab</title>
+
+  <!-- Para usar los caracteres latinos -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="shortcut icon" type="image/png" href="imagenes/Icono Pata png.png">
+
+  <!-- Carga del CSS de "Bootstrap" -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+
+  <!-- Carga del CSS de "Font Awesome" -->
+  <link rel="stylesheet" href="css/all.css">
+
+  <!-- Carga del CSS de "Swiper" -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+  <!-- Carga del CSS de "VenoBox" -->
+  <link rel="stylesheet" href="css/venobox.css">
+
+  <!-- Carga del CSS de "Jarallax" -->
+  <link rel="stylesheet" href="css/jarallax.css">
+
+  <!-- Carga del CSS de "Pickadate.js" -->
+  <link rel="stylesheet" href="js/pickadate.js/themes/default.css">
+
+
+  <!-- Carga del CSS de "Date Picker" -->
+  <link rel="stylesheet" href="js/pickadate.js/themes/default.date.css">
+
+
+  <!-- Carga del CSS de "Time Picker" -->
+  <link rel="stylesheet" href="js/pickadate.js/themes/default.time.css">
+
+  <!-- Carga de Fuentes de google-->
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+
+  <!-- Carga del CSS personalizado -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+
+
+</head>
+
+<body>
+  <!--SECCION BARRA CONTACTO-->
+  <section id="barra-contacto" class="bg-primary text-white py-2">
+    <div class="container">
+      <div class="row align-items-center justify-content-center">
+
+        <!-- Redes Sociales -->
+        <div class="col-auto d-flex align-items-center">
+          <span class="mr-2">Síguenos en las redes sociales</span>
+          <ul class="redes-sociales list-unstyled d-inline-flex mb-0">
+            <li style="margin-right: 10px;">
+              <a href="https://x.com/PatagoniaDL" target="_blank" class="text-white">
+                <i class="fa-brands fa-x-twitter"></i></a>
+            </li>
+            <li style="margin-right: 10px;">
+              <a href="https://www.linkedin.com/company/104582288/admin/dashboard/" target="_blank" class="text-white">
+                <i class="fa-brands fa-linkedin"></i></a>
+            </li>
+            <li style="margin-right: 10px;">
+              <a href="https://www.instagram.com/patagonia_data_lab/" target="_blank" class="text-white">
+                <i class="fa-brands fa-instagram"></i></a>
+            </li>
+            <li style="display: flex; align-items: center; margin-right: 10px;">
+              <a href="https://public.tableau.com/app/profile/patagoniadatalab/vizzes" target="_blank">
+                <i class="tableau-icon">
+                  <img src="imagenes/Tableau.ico" height="20" width="20" style="vertical-align: middle;">
+                </i>
+              </a>
+            </li>
+            <li style="margin-right: 10px;">
+              <a href="https://github.com/PatagoniaDataLab" target="_blank" class="text-white">
+                <i class="fa-brands fa-github"></i></a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Formulario Acceso -->
+        <div class="col-auto">
+          <form id="loginForm" class="form-inline">
+            <input type="text" id="usuario" class="form-control form-control-sm mr-2" placeholder="Usuario" required>
+            <input type="password" id="contrasena" class="form-control form-control-sm mr-2" placeholder="Contraseña"
+              required>
+            <button type="submit" class="btn btn-sm btn-light" id="btnIngresar">Ingresar</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--SECCION DETALLES ENCABEZADO-->
+
+  <section id="detalles-encabezado" class="d-none d-md-block py-3">
+    <div class="container">
+      <div class="row justify-content-md-between align-items-md-center">
+        <div class="col-auto">
+          <a href="#" class="logo">
+            <img src="imagenes/Logo.Negro.png" alt="Logo del Sitio" width="300" class="img-fluid">
+          </a>
+        </div>
+
+        <div class="col-auto d-flex mt-3">
+          <span class="font-weight h5 ml-2 text-secondary">
+            <p>Los datos cuentan historias. <span class="text-primary">Nosotros nos aseguramos de que sean las
+                correctas</span></p>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+   <!-- Sección #menu-navegacion -->
+    <nav id="menu-navegacion" class="navbar navbar-dark bg-secondary navbar-expand-md">
+      <div class="container">
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#menu-principal"
+          aria-expanded="false" aria-label="Botón Menú Principal">
+          <span class="boton-menu"></span>
+        </button>
+
+        <a href="index.html" id="btnVolverInicio" class="btn btn-primary order-md-1 mx-auto d-block">
+          Volver al Inicio
+        </a>
+      </div>
+    </nav>
+
+ 
+  <!-- BLOQUE GRÁFICOS ROUGH.JS -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    .seccion-rough {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 40px 20px;
+      background-color: #fdfbf7; /* Fondo estilo papel cálido */
+      font-family: 'Patrick Hand', cursive, sans-serif;
+    }
+
+    .seccion-rough .tarjeta {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 2px solid #222;
+      max-width: 1020px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .seccion-rough h1,
+    .seccion-rough h2 {
+      margin: 0 0 8px 0;
+      font-size: 32px;
+      color: #1f2937;
+    }
+
+    .seccion-rough .subtitulo-grafico {
+      margin: 0 0 18px 0;
+      font-size: 18px;
+      color: #4b5563;
+    }
+
+    .seccion-rough canvas {
+      max-width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+
+    .filtros-ramas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .btn-filtro-rama {
+      border: 1.5px solid #2d3436;
+      background: #fffdfa;
+      color: #2d3436;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-filtro-rama:hover {
+      background: #eef2f6;
+    }
+
+    .btn-filtro-rama.activo {
+      background: #5c9292;
+      border-color: #2d3436;
+      color: #ffffff;
+    }
+
+    .grid-donuts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .item-donut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 170px;
+      padding: 12px 8px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      background-color: #fffdfa;
+    }
+
+    .item-donut h3 {
+      margin: 6px 0 0 0;
+      font-size: 21px;
+      color: #1f2937;
+      font-weight: normal;
+    }
+
+    /* Tooltip flotante */
+    #tooltipRough {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: rgba(31, 41, 55, 0.95);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #fdfbf7;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      line-height: 1.35;
+      text-align: left;
+      display: none;
+      max-width: 300px;
+    }
+
+    #tooltipRough .tt-titulo {
+      font-weight: bold;
+      color: #55efc4;
+      margin-bottom: 2px;
+    }
+  </style>
+  <script src="https://unpkg.com/roughjs@latest/bundled/rough.js"></script>
+
+  <div id="tooltipRough"></div>
+
+  <div class="seccion-rough">
+    <!-- 0. PRIMER GRÁFICO: EVOLUCIÓN POR RAMA DE ACTIVIDAD -->
+     <div>
+      <p>Cayeros todos los puertos laborales de la provincia </p>
+    </div>
+    <div class="tarjeta">
+      <h1>Evolución por Rama de Actividad</h1>
+      <p class="subtitulo-grafico" id="subtituloRamas">Principales sectores (Diciembre 2020 – Marzo 2026)</p>
+
+      <div class="filtros-ramas" id="filtrosRamas">
+        <button type="button" class="btn-filtro-rama activo" data-modo="principales">Principales ramas</button>
+        <button type="button" class="btn-filtro-rama" data-modo="total">Total general</button>
+        <button type="button" class="btn-filtro-rama" data-modo="todas">Todas las ramas (14)</button>
+      </div>
+
+      <canvas id="graficoRamasLineas" width="960" height="520"></canvas>
+    </div>
+    <div>
+      <p>dddddddddddddddddddddddddddddddddd
+        ss
+        sd</p>
+    </div>
+
+
+    <!-- 1. SEGUNDO GRÁFICO: BARRAS LADO A LADO POR SECTOR ECONÓMICO -->
+    <div class="tarjeta">
+      <h1>Distribución de los empleados por residencia en cada Sector Económico <br>(Diciembre de 2025)</h1>
+      <p class="subtitulo-grafico">Total empleados con DNI con residencia fuera de la provincia: 17.670 vs 36.697 con residencia Local</p>
+      <canvas id="graficoRough" width="960" height="500"></canvas>
+    </div>
+
+    <!-- 2. CINCO GRÁFICOS DE DONUT POR PROVINCIA (DE MAYOR A MENOR) -->
+    <div class="tarjeta">
+      <h2>Cómo se comporta en otras provincias de la Patagonia: manos de obra local sobre mano de obra de afuera</h2>
+      <div class="grid-donuts" id="contenedorDonuts"></div>
+    </div>
+
+    <!-- 3. ÚLTIMO GRÁFICO: MERCADO DE TRABAJO POR SEXO (RÍO GALLEGOS - 4TO TRIM 2025) -->
+    <div class="tarjeta">
+      <h2>Mercado de Trabajo — Río Gallegos (Diciembre 2025)</h2>
+      <p class="subtitulo-grafico">Tasas específicas de 16 años y más según sexo (%)</p>
+      <canvas id="graficoMercadoTrabajo" width="960" height="520"></canvas>
+    </div>
+  </div>
+
+
+  <script>
+    document.fonts.ready.then(() => {
+      const tooltip = document.getElementById('tooltipRough');
+
+      function mostrarTooltip(e, titulo, detalle) {
+        tooltip.innerHTML = `<div class="tt-titulo">${titulo}</div><div>${detalle}</div>`;
+        tooltip.style.display = 'block';
+        posicionarTooltip(e);
+      }
+
+      function posicionarTooltip(e) {
+        const offset = 14;
+        const rect = tooltip.getBoundingClientRect();
+        let left = e.clientX + offset;
+        let top = e.clientY + offset;
+
+        if (left + rect.width > window.innerWidth - 10) {
+          left = e.clientX - rect.width - offset;
+        }
+        if (top + rect.height > window.innerHeight - 10) {
+          top = e.clientY - rect.height - offset;
+        }
+
+        tooltip.style.left = Math.max(8, left) + 'px';
+        tooltip.style.top = Math.max(8, top) + 'px';
+      }
+
+      function ocultarTooltip() {
+        tooltip.style.display = 'none';
+      }
+
+      function obtenerCoordCanvas(canvas, e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      function formatearNumero(num) {
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatearDecimal(num) {
+        return num.toFixed(1).replace('.', ',');
+      }
+
+      // =========================================================
+      // 0. GRÁFICO DE LÍNEAS: RAMAS DE ACTIVIDAD (DIC 2020 - MAR 2026)
+      // =========================================================
+      const periodos = [
+        'Diciembre 2020',
+        'Diciembre 2021',
+        'Diciembre 2022',
+        'Diciembre 2023',
+        'Diciembre 2024',
+        'Diciembre 2025',
+        'Marzo 2026'
+      ];
+
+      const ramasData = [
+        { nombre: 'Agricultura, ganadería, caza y silvicultura', corta: 'Agro y silvicultura', datos: [1542, 1533, 1559, 1340, 1343, 1370, 1331], color: '#6ab04c', principal: false },
+        { nombre: 'Pesca y servicios conexos', corta: 'Pesca', datos: [3620, 3582, 3052, 3263, 3100, 2877, 3921], color: '#22a6b3', principal: false },
+        { nombre: 'Explotación de minas y canteras', corta: 'Minas y canteras', datos: [13451, 13975, 14038, 14042, 13845, 11215, 11005], color: '#eb4d4b', principal: true },
+        { nombre: 'Industria manufacturera', corta: 'Industria', datos: [3169, 3030, 3085, 3156, 3414, 3384, 3974], color: '#f0932b', principal: false },
+        { nombre: 'Electricidad, gas y agua', corta: 'Electricidad, gas y agua', datos: [454, 465, 480, 493, 481, 471, 479], color: '#f9ca24', principal: false },
+        { nombre: 'Construcción', corta: 'Construcción', datos: [5713, 6560, 7102, 6720, 3533, 2534, 2298], color: '#e17055', principal: true },
+        { nombre: 'Comercio al por mayor y al por menor', corta: 'Comercio', datos: [8055, 8488, 9107, 9536, 9598, 9379, 9273], color: '#0984e3', principal: true },
+        { nombre: 'Hotelería y restaurantes', corta: 'Hotelería y rest.', datos: [3252, 4038, 5014, 5336, 5196, 4800, 4910], color: '#e84393', principal: false },
+        { nombre: 'Servicios de transporte, almacenamiento y comunicaciones', corta: 'Transporte y com.', datos: [5474, 6020, 5883, 6252, 6298, 5703, 6363], color: '#00b894', principal: true },
+        { nombre: 'Intermediación financiera y otros serv. financieros', corta: 'Serv. financieros', datos: [738, 684, 660, 688, 659, 591, 590], color: '#6c5ce7', principal: false },
+        { nombre: 'Servicios inmobiliarios, empresariales y de alquiler', corta: 'Serv. inmob. y empr.', datos: [5281, 5634, 5568, 5247, 4753, 4391, 4541], color: '#a29bfe', principal: true },
+        { nombre: 'Enseñanza', corta: 'Enseñanza', datos: [2163, 2150, 2215, 2283, 2466, 2323, 2273], color: '#00cec9', principal: false },
+        { nombre: 'Servicios sociales y de salud', corta: 'Salud y serv. soc.', datos: [1950, 2172, 2228, 2255, 2167, 2173, 2090], color: '#fd79a8', principal: false },
+        { nombre: 'Servicios comunitarios, sociales y personales n.c.p.', corta: 'Serv. comunitarios', datos: [2643, 2706, 3112, 3312, 3374, 3196, 3149], color: '#636e72', principal: false }
+      ];
+
+      const totalSerie = {
+        nombre: 'Total general',
+        corta: 'TOTAL',
+        datos: [57505, 61037, 63103, 63923, 60227, 54407, 56197],
+        color: '#2d3436'
+      };
+
+      const canvasLineas = document.getElementById('graficoRamasLineas');
+      const ctxLineas = canvasLineas.getContext('2d');
+      const rcLineas = rough.canvas(canvasLineas);
+      const subtituloRamas = document.getElementById('subtituloRamas');
+      let hitPuntosLineas = [];
+
+      function dibujarGraficoRamas(modo) {
+        ctxLineas.clearRect(0, 0, canvasLineas.width, canvasLineas.height);
+        hitPuntosLineas = [];
+
+        let seriesActivas = [];
+        let maxValor = 16000;
+        let pasoY = 4000;
+
+        if (modo === 'total') {
+          seriesActivas = [totalSerie];
+          maxValor = 70000;
+          pasoY = 10000;
+          subtituloRamas.textContent = 'Total general de todas las ramas (Diciembre 2020 – Marzo 2026)';
+        } else if (modo === 'todas') {
+          seriesActivas = ramasData;
+          maxValor = 16000;
+          pasoY = 4000;
+          subtituloRamas.textContent = 'Las 14 ramas de actividad en detalle (Diciembre 2020 – Marzo 2026)';
+        } else {
+          seriesActivas = ramasData.filter(r => r.principal);
+          maxValor = 16000;
+          pasoY = 4000;
+          subtituloRamas.textContent = 'Principales ramas de actividad por volumen (Diciembre 2020 – Marzo 2026)';
+        }
+
+        const margenTop = modo === 'todas' ? 115 : 80;
+        const margen = { top: margenTop, right: 35, bottom: 55, left: 85 };
+        const anchoGrafico = canvasLineas.width - margen.left - margen.right;
+        const altoGrafico = canvasLineas.height - margen.top - margen.bottom;
+
+        // Leyenda superior
+        ctxLineas.font = '15px "Patrick Hand", sans-serif';
+        let xLey = margen.left;
+        let yLey = 18;
+        const maxX = canvasLineas.width - margen.right;
+
+        seriesActivas.forEach(serie => {
+          const textoAncho = ctxLineas.measureText(serie.corta).width + 32;
+          if (xLey + textoAncho > maxX) {
+            xLey = margen.left;
+            yLey += 24;
+          }
+
+          rcLineas.line(xLey, yLey + 8, xLey + 20, yLey + 8, {
+            stroke: serie.color,
+            strokeWidth: 3.5,
+            roughness: 1.2
+          });
+          rcLineas.circle(xLey + 10, yLey + 8, 7, {
+            fill: serie.color,
+            fillStyle: 'solid',
+            stroke: '#2d3436',
+            strokeWidth: 1.4,
+            roughness: 1.2
+          });
+
+          ctxLineas.textAlign = 'left';
+          ctxLineas.fillStyle = '#2d3436';
+          ctxLineas.fillText(serie.corta, xLey + 25, yLey + 13);
+          xLey += textoAncho + 10;
+        });
+
+        // Líneas horizontales y eje Y
+        ctxLineas.font = '16px "Patrick Hand", sans-serif';
+        for (let v = 0; v <= maxValor; v += pasoY) {
+          const y = margen.top + altoGrafico - (v / maxValor) * altoGrafico;
+
+          if (v > 0) {
+            rcLineas.line(margen.left, y, canvasLineas.width - margen.right, y, {
+              stroke: '#e2e8f0',
+              strokeWidth: 1,
+              roughness: 0.7
+            });
+          }
+
+          ctxLineas.textAlign = 'right';
+          ctxLineas.fillStyle = '#2d3436';
+          ctxLineas.fillText(formatearNumero(v), margen.left - 12, y + 5);
+        }
+
+        // Ejes X e Y
+        rcLineas.line(margen.left, margen.top, margen.left, margen.top + altoGrafico, {
+          stroke: '#2d3436',
+          strokeWidth: 2.4,
+          roughness: 1.4
+        });
+        rcLineas.line(margen.left, margen.top + altoGrafico, canvasLineas.width - margen.right, margen.top + altoGrafico, {
+          stroke: '#2d3436',
+          strokeWidth: 2.4,
+          roughness: 1.4
+        });
+
+        // Etiquetas del eje X
+        const pasoX = anchoGrafico / Math.max(1, periodos.length - 1);
+        periodos.forEach((per, i) => {
+          const x = margen.left + pasoX * i;
+          ctxLineas.font = '16px "Patrick Hand", sans-serif';
+          ctxLineas.textAlign = 'center';
+          ctxLineas.fillStyle = '#2d3436';
+          ctxLineas.fillText(per, x, margen.top + altoGrafico + 28);
+        });
+
+        // Dibujar líneas y puntos por serie
+        seriesActivas.forEach(serie => {
+          const puntos = serie.datos.map((val, i) => {
+            const x = margen.left + pasoX * i;
+            const y = margen.top + altoGrafico - (val / maxValor) * altoGrafico;
+            return { x, y, val, periodo: periodos[i] };
+          });
+
+          for (let i = 0; i < puntos.length - 1; i++) {
+            rcLineas.line(puntos[i].x, puntos[i].y, puntos[i + 1].x, puntos[i + 1].y, {
+              stroke: serie.color,
+              strokeWidth: modo === 'total' ? 4 : 3,
+              roughness: 1.3
+            });
+          }
+
+          puntos.forEach((pt, idx) => {
+            const radio = modo === 'total' ? 10 : 8;
+            rcLineas.circle(pt.x, pt.y, radio, {
+              fill: serie.color,
+              fillStyle: 'solid',
+              stroke: '#2d3436',
+              strokeWidth: 1.6,
+              roughness: 1.2
+            });
+
+            hitPuntosLineas.push({
+              x: pt.x,
+              y: pt.y,
+              r: radio + 7,
+              categoria: serie.nombre,
+              periodo: pt.periodo,
+              valor: pt.val
+            });
+
+            if (modo === 'total' || idx === puntos.length - 1) {
+              ctxLineas.save();
+              ctxLineas.font = '13px "Patrick Hand", sans-serif';
+              ctxLineas.textAlign = modo === 'total' ? 'center' : 'left';
+              ctxLineas.fillStyle = '#1f2937';
+              const offsetX = modo === 'total' ? 0 : 8;
+              const offsetY = modo === 'total' ? -10 : 4;
+              ctxLineas.fillText(formatearNumero(pt.val), pt.x + offsetX, pt.y + offsetY);
+              ctxLineas.restore();
+            }
+          });
+        });
+      }
+
+      dibujarGraficoRamas('principales');
+
+      canvasLineas.addEventListener('mousemove', (e) => {
+        const pos = obtenerCoordCanvas(canvasLineas, e);
+        let encontrado = null;
+        let menorDist = Infinity;
+
+        for (const item of hitPuntosLineas) {
+          const dist = Math.hypot(pos.x - item.x, pos.y - item.y);
+          if (dist <= item.r && dist < menorDist) {
+            menorDist = dist;
+            encontrado = item;
+          }
+        }
+
+        if (encontrado) {
+          mostrarTooltip(
+            e,
+            encontrado.categoria,
+            `${encontrado.periodo}: <strong>${formatearNumero(encontrado.valor)}</strong>`
+          );
+        } else {
+          ocultarTooltip();
+        }
+      });
+
+      canvasLineas.addEventListener('mouseleave', ocultarTooltip);
+
+      document.querySelectorAll('.btn-filtro-rama').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.btn-filtro-rama').forEach(b => b.classList.remove('activo'));
+          this.classList.add('activo');
+          ocultarTooltip();
+          dibujarGraficoRamas(this.getAttribute('data-modo'));
+        });
+      });
+
+      // =========================================================
+      // 1. GRÁFICO DE BARRAS LADO A LADO POR SECTOR ECONÓMICO
+      // =========================================================
+      const canvas = document.getElementById('graficoRough');
+      const ctx = canvas.getContext('2d');
+      const rc = rough.canvas(canvas);
+
+      const categorias = [
+        ['Agricultura,', 'ganadería y', 'pesca'],
+        ['Minería y', 'petróleo'],
+        ['Industria'],
+        ['Electricidad,', 'gas y agua'],
+        ['Construcción'],
+        ['Comercio'],
+        ['Servicios']
+      ];
+
+      const series = [
+        {
+          nombre: 'de Afuera',
+          datos: [923, 5744, 1065, 206, 1040, 2668, 6024],
+          color: '#74b9ff',
+          estilo: 'hachure'
+        },
+        {
+          nombre: 'Local',
+          datos: [3324, 5471, 2316, 265, 1493, 6696, 17132],
+          color: '#55efc4',
+          estilo: 'zigzag'
+        }
+      ];
+
+      const margen = { top: 65, right: 30, bottom: 75, left: 85 };
+      const anchoGrafico = canvas.width - margen.left - margen.right;
+      const altoGrafico = canvas.height - margen.top - margen.bottom;
+      const maxValorY = 20000;
+      const pasoY = 4000;
+      const hitBarras = [];
+
+      // Leyenda centrada horizontalmente arriba del gráfico
+      ctx.font = '19px "Patrick Hand", sans-serif';
+      const separacionEntreItems = 45;
+      const anchoCuadroYTexto = 30;
+      const anchosItems = series.map(s => anchoCuadroYTexto + ctx.measureText(s.nombre).width);
+      const anchoTotalLeyenda =
+        anchosItems.reduce((acc, w) => acc + w, 0) +
+        separacionEntreItems * Math.max(0, series.length - 1);
+
+      let posXleyenda = margen.left + (anchoGrafico - anchoTotalLeyenda) / 2;
+
+      series.forEach((serie, idx) => {
+        rc.rectangle(posXleyenda, 14, 22, 22, {
+          fill: serie.color,
+          fillStyle: serie.estilo,
+          fillWeight: 2,
+          roughness: 1.5,
+          stroke: '#2d3436'
+        });
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#2d3436';
+        ctx.fillText(serie.nombre, posXleyenda + 30, 32);
+        posXleyenda += anchosItems[idx] + separacionEntreItems;
+      });
+
+      // Líneas guía horizontales y etiquetas del eje Y
+      ctx.font = '17px "Patrick Hand", sans-serif';
+      for (let val = 0; val <= maxValorY; val += pasoY) {
+        const y = margen.top + altoGrafico - (val / maxValorY) * altoGrafico;
+
+        if (val > 0) {
+          rc.line(margen.left, y, canvas.width - margen.right, y, {
+            stroke: '#dfe6e9',
+            strokeWidth: 1,
+            roughness: 0.8
+          });
+        }
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#2d3436';
+        ctx.fillText(formatearNumero(val), margen.left - 12, y + 5);
+      }
+
+      // Barras agrupadas lado a lado por sector
+      const anchoGrupo = anchoGrafico / categorias.length;
+      const separacionInterna = 8;
+      const anchoBarra = Math.min(44, (anchoGrupo - 28 - separacionInterna) / series.length);
+
+      categorias.forEach((lineasEtiqueta, idxCat) => {
+        const nombreCategoria = lineasEtiqueta.join(' ').replace(/,\s+/g, ', ');
+        const xCentroGrupo = margen.left + anchoGrupo * idxCat + anchoGrupo / 2;
+        const anchoTotalGrupo = anchoBarra * series.length + separacionInterna;
+        const xInicioGrupo = xCentroGrupo - anchoTotalGrupo / 2;
+
+        series.forEach((serie, idxSerie) => {
+          const valor = serie.datos[idxCat];
+          const altoBarra = Math.max(4, (valor / maxValorY) * altoGrafico);
+          const xBarra = xInicioGrupo + idxSerie * (anchoBarra + separacionInterna);
+          const yBarra = margen.top + altoGrafico - altoBarra;
+
+          rc.rectangle(xBarra, yBarra, anchoBarra, altoBarra, {
+            fill: serie.color,
+            fillStyle: serie.estilo,
+            fillWeight: 2.2,
+            hachureGap: 6,
+            roughness: 1.4,
+            stroke: '#2d3436',
+            strokeWidth: 2
+          });
+
+          hitBarras.push({
+            x: xBarra,
+            y: yBarra,
+            w: anchoBarra,
+            h: altoBarra,
+            categoria: nombreCategoria,
+            serie: serie.nombre,
+            valor
+          });
+
+          ctx.save();
+          ctx.font = '14px "Patrick Hand", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#111827';
+          ctx.fillText(formatearNumero(valor), xBarra + anchoBarra / 2, yBarra - 5);
+          ctx.restore();
+        });
+
+        ctx.font = '16px "Patrick Hand", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#2d3436';
+        lineasEtiqueta.forEach((linea, idxLinea) => {
+          ctx.fillText(linea, xCentroGrupo, margen.top + altoGrafico + 22 + idxLinea * 18);
+        });
+      });
+
+      // Ejes X e Y
+      rc.line(margen.left, margen.top, margen.left, margen.top + altoGrafico, {
+        stroke: '#2d3436',
+        strokeWidth: 2.5,
+        roughness: 1.5
+      });
+      rc.line(margen.left, margen.top + altoGrafico, canvas.width - margen.right, margen.top + altoGrafico, {
+        stroke: '#2d3436',
+        strokeWidth: 2.5,
+        roughness: 1.5
+      });
+
+      canvas.addEventListener('mousemove', (e) => {
+        const pos = obtenerCoordCanvas(canvas, e);
+        const barra = hitBarras.find(
+          b => pos.x >= b.x && pos.x <= b.x + b.w && pos.y >= b.y && pos.y <= b.y + b.h
+        );
+
+        if (barra) {
+          mostrarTooltip(
+            e,
+            `${barra.categoria} (${barra.serie})`,
+            `Valor: <strong>${formatearNumero(barra.valor)}</strong>`
+          );
+        } else {
+          ocultarTooltip();
+        }
+      });
+
+      canvas.addEventListener('mouseleave', ocultarTooltip);
+
+      // =========================================================
+      // 2. CINCO GRÁFICOS DE DONUT POR PROVINCIA (MAYOR A MENOR)
+      // =========================================================
+      const provincias = [
+        { nombre: 'Santa Cruz', porcentaje: 48.2, color: '#74b9ff' },
+        { nombre: 'Neuquén', porcentaje: 53.7, color: '#55efc4' },
+        { nombre: 'Río Negro', porcentaje: 26.6, color: '#ffeaa7' },
+        { nombre: 'Tierra del Fuego', porcentaje: 33.0, color: '#fab1a0' },
+        { nombre: 'Chubut', porcentaje: 39.3, color: '#a29bfe' }
+      ].sort((a, b) => b.porcentaje - a.porcentaje);
+
+      const contenedorDonuts = document.getElementById('contenedorDonuts');
+
+      function crearPathAnillo(cx, cy, rExt, rInt, angInicio, angFin) {
+        const x1 = cx + rExt * Math.cos(angInicio);
+        const y1 = cy + rExt * Math.sin(angInicio);
+        const x2 = cx + rExt * Math.cos(angFin);
+        const y2 = cy + rExt * Math.sin(angFin);
+        const x3 = cx + rInt * Math.cos(angFin);
+        const y3 = cy + rInt * Math.sin(angFin);
+        const x4 = cx + rInt * Math.cos(angInicio);
+        const y4 = cy + rInt * Math.sin(angInicio);
+        const largeArc = (angFin - angInicio) > Math.PI ? 1 : 0;
+
+        return [
+          `M ${x1.toFixed(2)} ${y1.toFixed(2)}`,
+          `A ${rExt} ${rExt} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
+          `L ${x3.toFixed(2)} ${y3.toFixed(2)}`,
+          `A ${rInt} ${rInt} 0 ${largeArc} 0 ${x4.toFixed(2)} ${y4.toFixed(2)}`,
+          'Z'
+        ].join(' ');
+      }
+
+      provincias.forEach((prov) => {
+        const card = document.createElement('div');
+        card.className = 'item-donut';
+
+        const cDonut = document.createElement('canvas');
+        cDonut.width = 150;
+        cDonut.height = 150;
+
+        const tituloProv = document.createElement('h3');
+        tituloProv.textContent = prov.nombre;
+
+        card.appendChild(cDonut);
+        card.appendChild(tituloProv);
+        contenedorDonuts.appendChild(card);
+
+        const dCtx = cDonut.getContext('2d');
+        const dRc = rough.canvas(cDonut);
+
+        const cx = 75;
+        const cy = 75;
+        const rExt = 62;
+        const rInt = 36;
+        const anguloInicio = -Math.PI / 2;
+        const anguloCorte = anguloInicio + (prov.porcentaje / 100) * Math.PI * 2;
+        const anguloFin = anguloInicio + Math.PI * 2 - 0.001;
+
+        const pathResto = crearPathAnillo(cx, cy, rExt, rInt, anguloCorte, anguloFin);
+        dRc.path(pathResto, {
+          fill: '#eef2f6',
+          fillStyle: 'solid',
+          roughness: 1.2,
+          stroke: '#2d3436',
+          strokeWidth: 1.6
+        });
+
+        const pathActivo = crearPathAnillo(cx, cy, rExt, rInt, anguloInicio, anguloCorte);
+        dRc.path(pathActivo, {
+          fill: prov.color,
+          fillStyle: 'hachure',
+          fillWeight: 2.2,
+          hachureGap: 5,
+          roughness: 1.4,
+          stroke: '#2d3436',
+          strokeWidth: 1.8
+        });
+
+        dCtx.font = 'bold 21px "Patrick Hand", sans-serif';
+        dCtx.fillStyle = '#1f2937';
+        dCtx.textAlign = 'center';
+        dCtx.textBaseline = 'middle';
+        dCtx.fillText(formatearDecimal(prov.porcentaje) + '%', cx, cy + 1);
+
+        const pctTexto = formatearDecimal(prov.porcentaje) + '%';
+        cDonut.addEventListener('mousemove', (e) => {
+          const pos = obtenerCoordCanvas(cDonut, e);
+          const dist = Math.hypot(pos.x - cx, pos.y - cy);
+          if (dist >= rInt - 4 && dist <= rExt + 4) {
+            mostrarTooltip(
+              e,
+              prov.nombre,
+              `Porcentaje de empleados con residencia en la provincia/otras provincias: <strong>${pctTexto}</strong>`
+            );
+          } else {
+            ocultarTooltip();
+          }
+        });
+
+        cDonut.addEventListener('mouseleave', ocultarTooltip);
+      });
+
+    
+
+      // =========================================================
+      // 3. ÚLTIMO GRÁFICO: MERCADO DE TRABAJO (RÍO GALLEGOS - 4T 2025)
+      // =========================================================
+      const canvasMT = document.getElementById('graficoMercadoTrabajo');
+      const ctxMT = canvasMT.getContext('2d');
+      const rcMT = rough.canvas(canvasMT);
+
+      const indicadoresMT = [
+        { lineas: ['Tasa de', 'actividad'], nombre: 'Tasa de actividad', mujeres: 56.8, varones: 70.5 },
+        { lineas: ['Tasa de', 'empleo'], nombre: 'Tasa de empleo', mujeres: 50.7, varones: 65.5 },
+        { lineas: ['Tasa de', 'desocupación'], nombre: 'Tasa de desocupación', mujeres: 10.8, varones: 6.7 },
+        { lineas: ['Tasa de', 'subocupación'], nombre: 'Tasa de subocupación', mujeres: 10.0, varones: 5.6 },
+        { lineas: ['Tasa de', 'informalidad', 'total'], nombre: 'Tasa de informalidad total', mujeres: 31.3, varones: 19.1 },
+        { lineas: ['Tasa de', 'informalidad de', 'asalariados'], nombre: 'Tasa de informalidad de asalariados', mujeres: 25.9, varones: 9.5 },
+        { lineas: ['Tasa de', 'informalidad de', 'independientes'], nombre: 'Tasa de informalidad de independientes', mujeres: 78.6, varones: 61.0 }
+      ];
+
+      const seriesMT = [
+        {
+          sexo: 'Mujeres',
+          campo: 'mujeres',
+          color: '#fd79a8',
+          estilo: 'hachure'
+        },
+        {
+          sexo: 'Varones',
+          campo: 'varones',
+          color: '#74b9ff',
+          estilo: 'zigzag'
+        }
+      ];
+
+      const margenMT = { top: 65, right: 30, bottom: 82, left: 75 };
+      const anchoGraficoMT = canvasMT.width - margenMT.left - margenMT.right;
+      const altoGraficoMT = canvasMT.height - margenMT.top - margenMT.bottom;
+      const maxValorMT = 100;
+      const pasoMT = 20;
+      const hitBarrasMT = [];
+
+      // Leyenda centrada arriba
+      ctxMT.font = '19px "Patrick Hand", sans-serif';
+      const sepLeyMT = 45;
+      const anchosLeyMT = seriesMT.map(s => 30 + ctxMT.measureText(s.sexo).width);
+      const anchoTotalLeyMT =
+        anchosLeyMT.reduce((acc, w) => acc + w, 0) +
+        sepLeyMT * Math.max(0, seriesMT.length - 1);
+
+      let xLeyMT = margenMT.left + (anchoGraficoMT - anchoTotalLeyMT) / 2;
+
+      seriesMT.forEach((s, idx) => {
+        rcMT.rectangle(xLeyMT, 14, 22, 22, {
+          fill: s.color,
+          fillStyle: s.estilo,
+          fillWeight: 2,
+          roughness: 1.5,
+          stroke: '#2d3436'
+        });
+        ctxMT.textAlign = 'left';
+        ctxMT.fillStyle = '#2d3436';
+        ctxMT.fillText(s.sexo, xLeyMT + 30, 32);
+        xLeyMT += anchosLeyMT[idx] + sepLeyMT;
+      });
+
+      // Líneas horizontales y eje Y (0% a 100%)
+      ctxMT.font = '17px "Patrick Hand", sans-serif';
+      for (let pct = 0; pct <= maxValorMT; pct += pasoMT) {
+        const y = margenMT.top + altoGraficoMT - (pct / maxValorMT) * altoGraficoMT;
+
+        if (pct > 0) {
+          rcMT.line(margenMT.left, y, canvasMT.width - margenMT.right, y, {
+            stroke: '#dfe6e9',
+            strokeWidth: 1,
+            roughness: 0.8
+          });
+        }
+
+        ctxMT.textAlign = 'right';
+        ctxMT.fillStyle = '#2d3436';
+        ctxMT.fillText(pct + '%', margenMT.left - 12, y + 5);
+      }
+
+      // Barras agrupadas Mujeres vs Varones
+      const anchoGrupoMT = anchoGraficoMT / indicadoresMT.length;
+      const sepBarrasMT = 8;
+      const anchoBarraMT = Math.min(44, (anchoGrupoMT - 26 - sepBarrasMT) / seriesMT.length);
+
+      indicadoresMT.forEach((ind, idxInd) => {
+        const xCentro = margenMT.left + anchoGrupoMT * idxInd + anchoGrupoMT / 2;
+        const anchoGrupoReal = anchoBarraMT * seriesMT.length + sepBarrasMT;
+        const xInicio = xCentro - anchoGrupoReal / 2;
+
+        seriesMT.forEach((s, idxSerie) => {
+          const val = ind[s.campo];
+          const altoBarra = Math.max(4, (val / maxValorMT) * altoGraficoMT);
+          const xBarra = xInicio + idxSerie * (anchoBarraMT + sepBarrasMT);
+          const yBarra = margenMT.top + altoGraficoMT - altoBarra;
+
+          rcMT.rectangle(xBarra, yBarra, anchoBarraMT, altoBarra, {
+            fill: s.color,
+            fillStyle: s.estilo,
+            fillWeight: 2.2,
+            hachureGap: 6,
+            roughness: 1.4,
+            stroke: '#2d3436',
+            strokeWidth: 2
+          });
+
+          hitBarrasMT.push({
+            x: xBarra,
+            y: yBarra,
+            w: anchoBarraMT,
+            h: altoBarra,
+            indicador: ind.nombre,
+            sexo: s.sexo,
+            valor: val
+          });
+
+          ctxMT.save();
+          ctxMT.font = '14px "Patrick Hand", sans-serif';
+          ctxMT.textAlign = 'center';
+          ctxMT.fillStyle = '#111827';
+          ctxMT.fillText(formatearDecimal(val) + '%', xBarra + anchoBarraMT / 2, yBarra - 5);
+          ctxMT.restore();
+        });
+
+        ctxMT.font = '14px "Patrick Hand", sans-serif';
+        ctxMT.textAlign = 'center';
+        ctxMT.fillStyle = '#2d3436';
+        ind.lineas.forEach((linea, idxLinea) => {
+          ctxMT.fillText(linea, xCentro, margenMT.top + altoGraficoMT + 20 + idxLinea * 16);
+        });
+      });
+
+      // Ejes X e Y
+      rcMT.line(margenMT.left, margenMT.top, margenMT.left, margenMT.top + altoGraficoMT, {
+        stroke: '#2d3436',
+        strokeWidth: 2.5,
+        roughness: 1.5
+      });
+      rcMT.line(margenMT.left, margenMT.top + altoGraficoMT, canvasMT.width - margenMT.right, margenMT.top + altoGraficoMT, {
+        stroke: '#2d3436',
+        strokeWidth: 2.5,
+        roughness: 1.5
+      });
+
+      canvasMT.addEventListener('mousemove', (e) => {
+        const pos = obtenerCoordCanvas(canvasMT, e);
+        const barra = hitBarrasMT.find(
+          b => pos.x >= b.x && pos.x <= b.x + b.w && pos.y >= b.y && pos.y <= b.y + b.h
+        );
+
+        if (barra) {
+          mostrarTooltip(
+            e,
+            `${barra.indicador} (${barra.sexo})`,
+            `Río Gallegos — 4º Trim 2025: <strong>${formatearDecimal(barra.valor)}%</strong>`
+          );
+        } else {
+          ocultarTooltip();
+        }
+      });
+
+      canvasMT.addEventListener('mouseleave', ocultarTooltip);
+    });
+  </script>
+  <!-- FIN BLOQUE GRÁFICOS ROUGH.JS -->
+
+
+  <!-- Sección #pie-de-pagina -->
+
+  <footer id="pie-de-pagina" class="bg-dark  text-light text-truncate">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="columna-inclinada col-12 col-md-6 col-xl-5 py-2">
+          <div class="row">
+
+            <div class="col-12 col-md-6 col-xl-7 py-2 text-center text-md-right small">
+              <a href="#" class="logo">
+                <img src="imagenes/Logo.Blanco.png" alt="Logo del Sitio" width="400" class="img-fluid">
+              </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-6 py-2 text-center text-md-right small">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-6 py-2 text-center text-md-right small">
+          <p>Los datos tienen el poder de transformar realidades <span class="text-primary"><br> y construir un futuro
+              más equitativo.</span></p>
+          <p>PatagonIADataLab© 2025 </p>
+        </div>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+  <!-- Carga de JQUERY -->
+  <script src="js/jquery-3.7.1.min.js"></script>
+
+  <!-- Carga de Popper -->
+  <script src="js/popper.min.js"></script>
+
+  <!-- Carga de Bootstrap -->
+  <script src="js/bootstrap.min.js"></script>
+
+  <!-- Carga de SWIP -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Carga de jarallax -->
+  <script src="js/jarallax.min.js"></script>
+
+  <!-- Carga de Picturefill -->
+  <script src="js/picturefill.min.js"></script>
+
+  <!-- Carga de waypoints -->
+  <script src="js/jquery.waypoints.min.js"></script>
+
+  <!-- Carga de CounterUp -->
+  <script src="js/jquery.counterup.min.js"></script>
+
+  <!-- Archivo para configurar e iniciar las funciones de los scripts -->
+  <script src="js/mis-scripts.js"></script>
+
+  <!-- Archivo para para que quede fija la barra de navegacion en el celu fija (encabezado fijo) -->
+  <script src="js/jquery.stickit.min.js"></script>
+
+  <!-- Archivo para para hacer el efecto scrool entre los enlaces (page scroll to id) -->
+  <script src="js/jquery.malihu.PageScroll2id.min.js"></script>
+
+  <!-- Archivo para para identificar un dipositivo -->
+  <script src="js/css_browser_selector.js"></script>
+</body>
+
+</html>
