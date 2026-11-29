@@ -43,21 +43,124 @@
   <link rel="stylesheet" href="css/flexbox.css">
 
   <style>
+    :root {
+      --color-tablero-activo: #5c9292;
+      --color-tablero-activo-borde: #4b7a7a;
+    }
+
+    .selector-tableros-wrapper {
+      padding: 10px 15px 20px 15px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .btn-toggle-celular {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      background-color: var(--color-tablero-activo);
+      border-color: var(--color-tablero-activo-borde);
+      color: #fff;
+    }
+
+    .btn-toggle-celular:hover,
+    .btn-toggle-celular:focus {
+      background-color: var(--color-tablero-activo-borde);
+      border-color: var(--color-tablero-activo-borde);
+      color: #fff;
+    }
+
+    .barra-botones-tableros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-tablero-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 225px;
+      padding: 8px 14px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-tablero-pill img {
+      height: 22px;
+      width: 22px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .btn-tablero-pill.activo,
+    .btn-tablero-pill.activo:hover,
+    .btn-tablero-pill.activo:focus {
+      background-color: var(--color-tablero-activo) !important;
+      border-color: var(--color-tablero-activo-borde) !important;
+      color: #ffffff !important;
+    }
+
+    /* Modo celular: cajita desplegable */
+    @media (max-width: 767.98px) {
+      .btn-toggle-celular {
+        display: flex;
+      }
+
+      .barra-botones-tableros {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 10px;
+        padding: 12px;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        background-color: #f8f9fa;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .barra-botones-tableros.abierta {
+        display: flex;
+      }
+
+      .btn-tablero-pill {
+        width: 100%;
+        justify-content: flex-start;
+        border-radius: 10px;
+        white-space: normal;
+        text-align: left;
+      }
+    }
+
     .tablero-contenedor {
       width: 100%;
       display: flex;
       justify-content: center;
-      padding: 20px 10px 40px 10px;
+      padding: 15px 10px 40px 10px;
       overflow-x: auto;
     }
+
     .tableauPlaceholder {
       width: 1600px;
       max-width: 100%;
       min-height: 500px;
     }
+
     .titulo-tablero-activo {
       text-align: center;
-      margin-top: 25px;
+      margin-top: 10px;
       margin-bottom: 10px;
       font-weight: bold;
     }
@@ -140,83 +243,71 @@
         <span class="boton-menu"></span>
       </button>
 
-      <!-- Botón cuando estás viendo las tarjetas -->
       <a href="index.html" id="btnVolverInicio" class="btn btn-primary order-md-1 mx-auto d-block">
         Volver al Inicio
       </a>
-
-      <!-- Botón cuando estás viendo un tablero (oculto al inicio) -->
-      <button type="button" id="btnVolverTableros" class="btn btn-primary order-md-1 mx-auto" style="display: none;">
-        Volver a los Tableros
-      </button>
     </div>
   </nav>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="distancia">
 
-    <!-- 1. VISTA DE TARJETAS -->
-    <section id="vista-tarjetas">
+    <section id="seccion-tableros">
       <h2 class="titulo">Tableros de Información, Análisis y Visualización</h2>
-      <h4 class="text-center my-3 tituloconLinea">Datos claros para comprender la realidad regional</h4>
+      <h4 class="text-center my-3 tituloconLinea">Seleccioná un tema para visualizar el tablero</h4>
 
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-4 text-center">
-        <div class="col mb-3">
-          <article class="Item border rounded-3 px-4 py-5 h-100 d-flex flex-column">
-            <img src="imagenes/barco-de-pesca.png" alt="Pesca" width="auto" height="70" class="mx-auto">
-            <h2 class="text-secondary font-weight-bold my-3">Desembarques Pesqueros</h2>
-            <p>Desembarques Pesqueros en los diferentes puertos del país</p>
-            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
-              data-tablero="pesca" data-titulo="Desembarques Pesqueros">Ingresar</button>
-          </article>
-        </div>
+      <!-- SELECTOR DE TABLEROS (BOTONERA IGUAL EN ESCRITORIO / CAJITA DESPLEGABLE EN CELULAR) -->
+      <div class="selector-tableros-wrapper">
+        <button type="button" class="btn btn-toggle-celular" id="btnToggleCelular" aria-expanded="false">
+          <span id="textoToggleCelular">Seleccionar tablero</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
 
-        <div class="col mb-3">
-          <article class="Item border rounded-3 px-4 py-5 h-100 d-flex flex-column">
-            <img src="imagenes/extraccion.png" alt="petroleo" width="auto" height="70" class="mx-auto">
-            <h2 class="text-secondary font-weight-bold my-3">Hidrocarburos</h2>
-            <p>Producción de Petróleo y Gas Natural por Provincia</p>
-            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
-              data-tablero="petroleo" data-titulo="Hidrocarburos">Ingresar</button>
-          </article>
-        </div>
+        <div class="barra-botones-tableros" id="barraBotonesTableros">
+          <button type="button" class="btn btn-outline-primary btn-tablero-pill btn-ver-tablero activo"
+            data-tablero="pesca" data-titulo="Desembarques Pesqueros">
+            <img src="imagenes/barco-de-pesca.png" alt="Pesca">
+            <span>Desembarques Pesqueros</span>
+          </button>
 
-        <div class="col mb-3">
-          <article class="Item border rounded-3 px-4 py-5 h-100 d-flex flex-column">
-            <img src="imagenes/cambio-climatico.png" alt="Clima" width="auto" height="70" class="mx-auto">
-            <h2 class="text-secondary font-weight-bold my-3">Cambio Climático</h2>
-            <p>Variación de Temperatura en las diferentes localidades de la Patagonia</p>
-            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
-              data-tablero="clima" data-titulo="Cambio Climático">Ingresar</button>
-          </article>
-        </div>
+          <button type="button" class="btn btn-outline-primary btn-tablero-pill btn-ver-tablero"
+            data-tablero="petroleo" data-titulo="Hidrocarburos">
+            <img src="imagenes/extraccion.png" alt="Hidrocarburos">
+            <span>Hidrocarburos</span>
+          </button>
 
-        <div class="col mb-3">
-          <article class="Item border rounded-3 px-4 py-5 h-100 d-flex flex-column">
-            <img src="imagenes/ProyPrecio.png" alt="Precios" width="auto" height="70" class="mx-auto">
-            <h2 class="text-secondary font-weight-bold my-3">Proyección de Precios</h2>
-            <p>Proyección de Precios de los principales commodities exportados en las provincias de la Patagonia</p>
-            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
-              data-tablero="precios" data-titulo="Proyección de Precios">Ingresar</button>
-          </article>
-        </div>
+          <button type="button" class="btn btn-outline-primary btn-tablero-pill btn-ver-tablero"
+            data-tablero="clima" data-titulo="Cambio Climático">
+            <img src="imagenes/cambio-climatico.png" alt="Clima">
+            <span>Cambio Climático</span>
+          </button>
 
-        <div class="col mb-3">
-          <article class="Item border rounded-3 px-4 py-5 h-100 d-flex flex-column">
-            <img src="imagenes/DeudaPublic.png" alt="Deuda" width="auto" height="70" class="mx-auto">
-            <h2 class="text-secondary font-weight-bold my-3">Deuda Pública</h2>
-            <p>Deuda Pública por Provincia</p>
-            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
-              data-tablero="deuda" data-titulo="Deuda Pública">Ingresar</button>
-          </article>
+          <button type="button" class="btn btn-outline-primary btn-tablero-pill btn-ver-tablero"
+            data-tablero="precios" data-titulo="Proyección de Precios">
+            <img src="imagenes/ProyPrecio.png" alt="Precios">
+            <span>Proyección de Precios</span>
+          </button>
+
+          <button type="button" class="btn btn-outline-primary btn-tablero-pill btn-ver-tablero"
+            data-tablero="deuda" data-titulo="Deuda Pública">
+            <img src="imagenes/DeudaPublic.png" alt="Deuda">
+            <span>Deuda Pública</span>
+          </button>
+
+          <button type="button" class="btn btn-outline-primary btn-tablero-pill btn-ver-tablero"
+            data-tablero="energia" data-titulo="Energía Eléctrica">
+            <img src="imagenes/energia-electrica.png" alt="Energía Eléctrica">
+            <span>Energía Eléctrica</span>
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- 2. VISTA DE TABLEROS (CARGA SOLO EL TABLERO ELEGIDO AL HACER CLIC) -->
-    <section id="vista-tablero" style="display: none;">
-      <h2 id="titulo-tablero-activo" class="titulo-tablero-activo text-secondary"></h2>
-      <div class="tablero-contenedor" id="contenedor-tablero-dinamico"></div>
+      <!-- ÁREA DEL TABLERO ACTIVO EN LA MISMA HOJA -->
+      <div id="vista-tablero">
+        <h3 id="titulo-tablero-activo" class="titulo-tablero-activo text-secondary">Desembarques Pesqueros</h3>
+        <div class="tablero-contenedor" id="contenedor-tablero-dinamico"></div>
+      </div>
+
     </section>
 
   </main>
@@ -247,16 +338,15 @@
     </div>
   </footer>
 
-  <!-- JAVASCRIPT PARA MOSTRAR / OCULTAR TABLEROS BAJO DEMANDA -->
+  <!-- JAVASCRIPT PARA CAMBIAR TABLEROS EN LA MISMA VISTA -->
   <script>
     (function () {
       const botonesVer = document.querySelectorAll('.btn-ver-tablero');
-      const vistaTarjetas = document.getElementById('vista-tarjetas');
-      const vistaTablero = document.getElementById('vista-tablero');
       const contenedorDinamico = document.getElementById('contenedor-tablero-dinamico');
       const tituloActivo = document.getElementById('titulo-tablero-activo');
-      const btnVolverTableros = document.getElementById('btnVolverTableros');
-      const btnVolverInicio = document.getElementById('btnVolverInicio');
+      const btnToggleCelular = document.getElementById('btnToggleCelular');
+      const textoToggleCelular = document.getElementById('textoToggleCelular');
+      const barraBotones = document.getElementById('barraBotonesTableros');
 
       const TABLEROS_CONFIG = {
         pesca: {
@@ -293,8 +383,27 @@
           staticImage: 'https://public.tableau.com/static/images/De/DeudaPublicadelasProvincias/DashPata/1.png',
           rssImage: 'https://public.tableau.com/static/images/De/DeudaPublicadelasProvincias/DashPata/1_rss.png',
           alt: 'DashPata'
+        },
+        energia: {
+          vizId: 'viz1795965671183',
+          name: 'EnergiaElectrica/Dashboard1',
+          staticImage: 'https://public.tableau.com/static/images/En/EnergiaElectrica/Dashboard1/1.png',
+          rssImage: 'https://public.tableau.com/static/images/En/EnergiaElectrica/Dashboard1/1_rss.png',
+          alt: 'Dashboard 1'
         }
       };
+
+      function marcarBotonActivo(botonSeleccionado, titulo) {
+        botonesVer.forEach((btn) => {
+          btn.classList.remove('activo');
+        });
+        if (botonSeleccionado) {
+          botonSeleccionado.classList.add('activo');
+        }
+        if (textoToggleCelular && titulo) {
+          textoToggleCelular.textContent = titulo;
+        }
+      }
 
       function renderizarTablero(claveTablero) {
         const cfg = TABLEROS_CONFIG[claveTablero];
@@ -345,33 +454,38 @@
         vizElement.parentNode.insertBefore(scriptElement, vizElement);
       }
 
+      if (btnToggleCelular && barraBotones) {
+        btnToggleCelular.addEventListener('click', function () {
+          const estaAbierta = barraBotones.classList.toggle('abierta');
+          btnToggleCelular.setAttribute('aria-expanded', estaAbierta ? 'true' : 'false');
+        });
+      }
+
       botonesVer.forEach((boton) => {
         boton.addEventListener('click', function () {
           const claveTablero = this.getAttribute('data-tablero');
           const titulo = this.getAttribute('data-titulo');
 
+          marcarBotonActivo(this, titulo);
           tituloActivo.textContent = titulo;
-          vistaTarjetas.style.display = 'none';
-          vistaTablero.style.display = 'block';
-
-          btnVolverInicio.style.display = 'none';
-          btnVolverTableros.style.display = 'block';
-
           renderizarTablero(claveTablero);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          if (barraBotones && barraBotones.classList.contains('abierta')) {
+            barraBotones.classList.remove('abierta');
+            if (btnToggleCelular) {
+              btnToggleCelular.setAttribute('aria-expanded', 'false');
+            }
+          }
         });
       });
 
-      btnVolverTableros.addEventListener('click', function () {
-        contenedorDinamico.innerHTML = '';
-        vistaTablero.style.display = 'none';
-        vistaTarjetas.style.display = 'block';
-
-        btnVolverTableros.style.display = 'none';
-        btnVolverInicio.style.display = 'block';
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      if (botonesVer.length > 0) {
+        const primerBoton = botonesVer[0];
+        const tituloInicial = primerBoton.getAttribute('data-titulo');
+        marcarBotonActivo(primerBoton, tituloInicial);
+        tituloActivo.textContent = tituloInicial;
+        renderizarTablero(primerBoton.getAttribute('data-tablero'));
+      }
     })();
   </script>
 
