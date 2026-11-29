@@ -2,7 +2,7 @@
 <html lang="es">
 
 <head>
-  <title>PatagoniaDataLab</title>
+  <title>PatagoniaDataLab - Tableros</title>
 
   <!-- Para usar los caracteres latinos -->
   <meta charset="utf-8">
@@ -18,7 +18,6 @@
   <!-- Carga del CSS de "Swiper" -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
-
   <!-- Carga del CSS de "VenoBox" -->
   <link rel="stylesheet" href="css/venobox.css">
 
@@ -28,10 +27,8 @@
   <!-- Carga del CSS de "Pickadate.js" -->
   <link rel="stylesheet" href="js/pickadate.js/themes/default.css">
 
-
   <!-- Carga del CSS de "Date Picker" -->
   <link rel="stylesheet" href="js/pickadate.js/themes/default.date.css">
-
 
   <!-- Carga del CSS de "Time Picker" -->
   <link rel="stylesheet" href="js/pickadate.js/themes/default.time.css">
@@ -43,16 +40,28 @@
   <link rel="stylesheet" href="css/estilos.css">
 
   <!-- Carga del CSS FLEXBOX -->
-
   <link rel="stylesheet" href="css/flexbox.css">
 
-
-
+  <style>
+    .tablero-contenedor {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px 10px 40px 10px;
+      overflow-x: auto;
+    }
+    .titulo-tablero-activo {
+      text-align: center;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+  </style>
 </head>
 
 <body>
   <!--SECCION BARRA CONTACTO-->
-    <section id="barra-contacto" class="bg-primary text-white py-2">
+  <section id="barra-contacto" class="bg-primary text-white py-2">
     <div class="container">
       <div class="row align-items-center justify-content-center">
 
@@ -90,8 +99,7 @@
         <div class="col-auto">
           <form id="loginForm" class="form-inline">
             <input type="text" id="usuario" class="form-control form-control-sm mr-2" placeholder="Usuario" required>
-            <input type="password" id="contrasena" class="form-control form-control-sm mr-2" placeholder="Contraseña"
-              required>
+            <input type="password" id="contrasena" class="form-control form-control-sm mr-2" placeholder="Contraseña" required>
             <button type="submit" class="btn btn-sm btn-light" id="btnIngresar">Ingresar</button>
           </form>
         </div>
@@ -101,60 +109,51 @@
   </section>
 
   <!--SECCION DETALLES ENCABEZADO-->
-
   <section id="detalles-encabezado" class="d-none d-md-block py-3">
     <div class="container">
       <div class="row justify-content-md-between align-items-md-center">
         <div class="col-auto">
-          <a href="#" class="logo">
+          <a href="index.html" class="logo">
             <img src="imagenes/Logo.Negro.png" alt="Logo del Sitio" width="300" class="img-fluid">
           </a>
         </div>
 
         <div class="col-auto d-flex mt-3">
           <span class="font-weight h5 ml-2 text-secondary">
-            <p>Los datos cuentan historias. <span class="text-primary">Nosotros nos aseguramos de que sean las
-                correctas</span></p>
+            <p>Los datos cuentan historias. <span class="text-primary">Nosotros nos aseguramos de que sean las correctas</span></p>
           </span>
         </div>
       </div>
     </div>
-
   </section>
 
-
-
-
-
-
-
-
-
   <!-- Sección #menu-navegacion -->
-
   <nav id="menu-navegacion" class="navbar navbar-dark bg-secondary navbar-expand-md">
     <div class="container">
       <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#menu-principal"
         aria-expanded="false" aria-label="Botón Menú Principal">
         <span class="boton-menu"></span>
       </button>
-      <a href="index.html" class="btn btn-primary order-md-1 mx-auto d-block" rel="noopener noreferrer">Volver al
-        Inicio</a>
 
+      <!-- Botón cuando estás viendo las tarjetas -->
+      <a href="index.html" id="btnVolverInicio" class="btn btn-primary order-md-1 mx-auto d-block">
+        Volver al Inicio
+      </a>
 
-
-    </div>
+      <!-- Botón cuando estás viendo un tablero (oculto al inicio) -->
+      <button type="button" id="btnVolverTableros" class="btn btn-primary order-md-1 mx-auto" style="display: none;">
+        Volver a los Tableros
+      </button>
     </div>
   </nav>
 
-  <!-- tableros -->
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="distancia">
 
-    <section>
-
+    <!-- 1. VISTA DE TARJETAS -->
+    <section id="vista-tarjetas">
       <h2 class="titulo">Tableros de Información, Análisis y Visualización</h2>
       <h4 class="text-center my-3 tituloconLinea">Datos claros para comprender la realidad regional</h4>
-
 
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-4 text-center">
         <div class="col mb-3">
@@ -162,8 +161,8 @@
             <img src="imagenes/barco-de-pesca.png" alt="Pesca" width="auto" height="70" class="mx-auto">
             <h2 class="text-secondary font-weight-bold my-3">Desembarques Pesqueros</h2>
             <p>Desembarques Pesqueros en los diferentes puertos del país</p>
-            <a href="index - Pesca.html" class="btn btn-primary btn-sm mx-auto mt-auto"
-              rel="noopener noreferrer">Ingresar</a>
+            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
+              data-tablero="pesca" data-titulo="Desembarques Pesqueros">Ingresar</button>
           </article>
         </div>
 
@@ -172,8 +171,8 @@
             <img src="imagenes/extraccion.png" alt="petroleo" width="auto" height="70" class="mx-auto">
             <h2 class="text-secondary font-weight-bold my-3">Hidrocarburos</h2>
             <p>Producción de Petróleo y Gas Natural por Provincia</p>
-            <a href="index - Petroleo.html" class="btn btn-primary btn-sm mx-auto mt-auto"
-              rel="noopener noreferrer">Ingresar</a>
+            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
+              data-tablero="petroleo" data-titulo="Hidrocarburos">Ingresar</button>
           </article>
         </div>
 
@@ -182,8 +181,8 @@
             <img src="imagenes/cambio-climatico.png" alt="Clima" width="auto" height="70" class="mx-auto">
             <h2 class="text-secondary font-weight-bold my-3">Cambio Climático</h2>
             <p>Variación de Temperatura en las diferentes localidades de la Patagonia</p>
-            <a href="index - CLIMA.html" class="btn btn-primary btn-sm mx-auto mt-auto"
-              rel="noopener noreferrer">Ingresar</a>
+            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
+              data-tablero="clima" data-titulo="Cambio Climático">Ingresar</button>
           </article>
         </div>
 
@@ -192,8 +191,8 @@
             <img src="imagenes/ProyPrecio.png" alt="Precios" width="auto" height="70" class="mx-auto">
             <h2 class="text-secondary font-weight-bold my-3">Proyección de Precios</h2>
             <p>Proyección de Precios de los principales commodities exportados en las provincias de la Patagonia</p>
-            <a href="index - PeroyeccionesPrecio.html" class="btn btn-primary btn-sm mx-auto mt-auto"
-              rel="noopener noreferrer">Ingresar</a>
+            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
+              data-tablero="precios" data-titulo="Proyección de Precios">Ingresar</button>
           </article>
         </div>
 
@@ -202,59 +201,247 @@
             <img src="imagenes/DeudaPublic.png" alt="Deuda" width="auto" height="70" class="mx-auto">
             <h2 class="text-secondary font-weight-bold my-3">Deuda Pública</h2>
             <p>Deuda Pública por Provincia</p>
-            <a href="index - Deuda.html" class="btn btn-primary btn-sm mx-auto mt-auto"
-              rel="noopener noreferrer">Ingresar</a>
+            <button type="button" class="btn btn-primary btn-sm mx-auto mt-auto btn-ver-tablero"
+              data-tablero="deuda" data-titulo="Deuda Pública">Ingresar</button>
           </article>
         </div>
       </div>
+    </section>
 
+    <!-- 2. VISTA DE TABLEROS (OCULTA AL INICIO) -->
+    <section id="vista-tablero" style="display: none;">
+      <h2 id="titulo-tablero-activo" class="titulo-tablero-activo text-secondary"></h2>
 
+      <!-- TABLERO: PESCA -->
+      <div id="tablero-pesca" class="panel-tablero" style="display: none;">
+        <div class="tablero-contenedor">
+          <div class='tableauPlaceholder' id='viz1746976472220' style='position: relative; width: 1600px;'>
+            <noscript>
+              <a href='#'>
+                <img alt='DASH Pais' src='https://public.tableau.com/static/images/De/DesembarquesPesqueros/DASHPais/1_rss.png' style='border: none' />
+              </a>
+            </noscript>
+            <object class='tableauViz' style='width: 100%; height: 927px;'>
+              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='DesembarquesPesqueros/DASHPais' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='static_image' value='https://public.tableau.com/static/images/De/DesembarquesPesqueros/DASHPais/1.png' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='es-ES' />
+            </object>
+          </div>
+        </div>
+      </div>
 
+      <!-- TABLERO: PETROLEO -->
+      <div id="tablero-petroleo" class="panel-tablero" style="display: none;">
+        <div class="tablero-contenedor">
+          <div class='tableauPlaceholder' id='viz1783200605678' style='position: relative; width: 1600px;'>
+            <noscript>
+              <a href='#'>
+                <img alt='Dashboard 1 ' src='https://public.tableau.com/static/images/Hi/HidrocarburosArgentina/Dashboard1/1_rss.png' style='border: none' />
+              </a>
+            </noscript>
+            <object class='tableauViz' style='width: 1600px; height: 927px;'>
+              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='HidrocarburosArgentina/Dashboard1' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='static_image' value='https://public.tableau.com/static/images/Hi/HidrocarburosArgentina/Dashboard1/1.png' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='es-ES' />
+              <param name='filter' value='publish=yes' />
+            </object>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLERO: CLIMA -->
+      <div id="tablero-clima" class="panel-tablero" style="display: none;">
+        <div class="tablero-contenedor">
+          <div class='tableauPlaceholder' id='viz1795912148382' style='position: relative; width: 1600px;'>
+            <noscript>
+              <a href='#'>
+                <img alt='Dashboard 1 ' src='https://public.tableau.com/static/images/Cl/ClimadelaPatagonia/Dashboard1/1_rss.png' style='border: none' />
+              </a>
+            </noscript>
+            <object class='tableauViz' style='width: 100%; height: 927px;'>
+              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='ClimadelaPatagonia/Dashboard1' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='static_image' value='https://public.tableau.com/static/images/Cl/ClimadelaPatagonia/Dashboard1/1.png' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='es-ES' />
+            </object>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLERO: PRECIOS -->
+      <div id="tablero-precios" class="panel-tablero" style="display: none;">
+        <div class="tablero-contenedor">
+          <div class='tableauPlaceholder' id='viz1795912002813' style='position: relative; width: 1600px;'>
+            <noscript>
+              <a href='#'>
+                <img alt='Dashboard 1 ' src='https://public.tableau.com/static/images/Pr/Proyeccionesdeprecios/Dashboard1/1_rss.png' style='border: none' />
+              </a>
+            </noscript>
+            <object class='tableauViz' style='width: 100%; height: 927px;'>
+              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='Proyeccionesdeprecios/Dashboard1' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='static_image' value='https://public.tableau.com/static/images/Pr/Proyeccionesdeprecios/Dashboard1/1.png' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='es-ES' />
+            </object>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLERO: DEUDA -->
+      <div id="tablero-deuda" class="panel-tablero" style="display: none;">
+        <div class="tablero-contenedor">
+          <div class='tableauPlaceholder' id='viz1795911473601' style='position: relative; width: 1600px;'>
+            <noscript>
+              <a href='#'>
+                <img alt='DashPata ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;De&#47;DeudaPublicadelasProvincias&#47;DashPata&#47;1_rss.png' style='border: none' />
+              </a>
+            </noscript>
+            <object class='tableauViz' style='width: 100%; height: 927px;'>
+              <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+              <param name='embed_code_version' value='3' />
+              <param name='site_root' value='' />
+              <param name='name' value='DeudaPublicadelasProvincias&#47;DashPata' />
+              <param name='tabs' value='no' />
+              <param name='toolbar' value='yes' />
+              <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;De&#47;DeudaPublicadelasProvincias&#47;DashPata&#47;1.png' />
+              <param name='animate_transition' value='yes' />
+              <param name='display_static_image' value='yes' />
+              <param name='display_spinner' value='yes' />
+              <param name='display_overlay' value='yes' />
+              <param name='display_count' value='yes' />
+              <param name='language' value='es-ES' />
+            </object>
+          </div>
+        </div>
+      </div>
+      
     </section>
 
   </main>
 
-
-
-
-
-
-
-
-
-
-
   <!-- Sección #pie-de-pagina -->
-
-  <footer id="pie-de-pagina" class="bg-dark  text-light text-truncate">
+  <footer id="pie-de-pagina" class="bg-dark text-light text-truncate">
     <div class="container">
       <div class="row align-items-center">
 
         <div class="columna-inclinada col-12 col-md-6 col-xl-5 py-2">
           <div class="row">
-
             <div class="col-12 col-md-6 col-xl-7 py-2 text-center text-md-right small">
-              <a href="#" class="logo">
+              <a href="index.html" class="logo">
                 <img src="imagenes/Logo.Blanco.png" alt="Logo del Sitio" width="400" class="img-fluid">
               </a>
             </div>
             <div class="col-12 col-md-6 col-xl-6 py-2 text-center text-md-right small">
             </div>
           </div>
-
         </div>
 
         <div class="col-12 col-md-6 col-xl-6 py-2 text-center text-md-right small">
-          <p>Los datos tienen el poder de transformar realidades <span class="text-primary"><br> y construir un futuro
-              más equitativo.</span></p>
+          <p>Los datos tienen el poder de transformar realidades <span class="text-primary"><br> y construir un futuro más equitativo.</span></p>
           <p>PatagonIADataLab© 2025 </p>
         </div>
 
       </div>
     </div>
-
   </footer>
 
+  <!-- JAVASCRIPT PARA MOSTRAR / OCULTAR TABLEROS -->
+  <script>
+    (function () {
+      const botonesVer = document.querySelectorAll('.btn-ver-tablero');
+      const vistaTarjetas = document.getElementById('vista-tarjetas');
+      const vistaTablero = document.getElementById('vista-tablero');
+      const panelesTablero = document.querySelectorAll('.panel-tablero');
+      const tituloActivo = document.getElementById('titulo-tablero-activo');
+      const btnVolverTableros = document.getElementById('btnVolverTableros');
+      const btnVolverInicio = document.getElementById('btnVolverInicio');
+
+      let tableauScriptCargado = false;
+
+      function asegurarScriptTableau() {
+        if (tableauScriptCargado) return;
+        const scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        document.body.appendChild(scriptElement);
+        tableauScriptCargado = true;
+      }
+
+      botonesVer.forEach((boton) => {
+        boton.addEventListener('click', function () {
+          const claveTablero = this.getAttribute('data-tablero');
+          const titulo = this.getAttribute('data-titulo');
+
+          // Ocultar todos los paneles y mostrar solo el elegido
+          panelesTablero.forEach((panel) => {
+            panel.style.display = 'none';
+          });
+
+          const panelElegido = document.getElementById('tablero-' + claveTablero);
+          if (panelElegido) {
+            panelElegido.style.display = 'block';
+          }
+
+          tituloActivo.textContent = titulo;
+          vistaTarjetas.style.display = 'none';
+          vistaTablero.style.display = 'block';
+
+          btnVolverInicio.style.display = 'none';
+          btnVolverTableros.style.display = 'block';
+
+          asegurarScriptTableau();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      btnVolverTableros.addEventListener('click', function () {
+        vistaTablero.style.display = 'none';
+        vistaTarjetas.style.display = 'block';
+
+        btnVolverTableros.style.display = 'none';
+        btnVolverInicio.style.display = 'block';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
 
   <!-- Carga de JQUERY -->
   <script src="js/jquery-3.7.1.min.js"></script>
