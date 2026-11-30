@@ -898,26 +898,34 @@
         return seriesFormateadas.filter(s => s.principal);
       }
 
+      function calcularEscalaEjeY(series, modo) {
+        const valores = series.flatMap(s => s.datos || []);
+        const maxDato = Math.max(...valores, 1000);
+        const maxConMargen = maxDato * 1.08;
+
+        if (modo === 'total') {
+          const paso = maxConMargen > 100000 ? 20000 : 10000;
+          const techo = Math.ceil(maxConMargen / paso) * paso;
+          return { maxValor: techo, pasoY: paso };
+        }
+
+        const paso = maxConMargen > 20000 ? 5000 : maxConMargen > 10000 ? 4000 : 2000;
+        const techo = Math.ceil(maxConMargen / paso) * paso;
+        return { maxValor: techo, pasoY: paso };
+      }
+
       function dibujarGraficoRamas(modo, prov) {
         ctxLineas.clearRect(0, 0, canvasLineas.width, canvasLineas.height);
         hitPuntosLineas = [];
 
         const seriesActivas = construirSeriesRamas(prov, modo);
-        let maxValor = 16000;
-        let pasoY = 4000;
+        const { maxValor, pasoY } = calcularEscalaEjeY(seriesActivas, modo);
 
         if (modo === 'total') {
-          const maxSerie = Math.max(...(seriesActivas[0]?.datos || [70000]), 10000);
-          maxValor = Math.ceil(maxSerie / 10000) * 10000;
-          pasoY = Math.max(5000, Math.round(maxValor / 7 / 5000) * 5000);
           subtituloRamas.textContent = `${prov} — Total general de ramas (4° Trim 2020 – 1° Trim 2026)`;
         } else if (modo === 'todas') {
-          maxValor = 16000;
-          pasoY = 4000;
           subtituloRamas.textContent = `${prov} — Todas las ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
         } else {
-          maxValor = 16000;
-          pasoY = 4000;
           subtituloRamas.textContent = `${prov} — Principales ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
         }
 
@@ -997,7 +1005,7 @@
         seriesActivas.forEach(serie => {
           const puntos = serie.datos.map((val, i) => {
             const x = margen.left + pasoX * i;
-            const y = margen.top + altoGrafico - (Math.min(val, maxValor) / maxValor) * altoGrafico;
+            const y = margen.top + altoGrafico - (val / maxValor) * altoGrafico;
             return { x, y, val, periodo: trimestresCols[i] };
           });
 
