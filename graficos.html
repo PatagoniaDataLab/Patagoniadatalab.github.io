@@ -502,6 +502,15 @@
         return Number.isFinite(num) ? num : 0;
       }
 
+      function normalizarTituloNoLocal(texto) {
+        const limpio = String(texto || '').trim();
+        if (!limpio) return 'Porcentaje de mano de obra no local';
+        if (/mano de obra local/i.test(limpio) && !/no local/i.test(limpio)) {
+          return limpio.replace(/mano de obra local/i, 'mano de obra no local');
+        }
+        return limpio;
+      }
+
       // =========================================================
       // ANÁLISIS DINÁMICO POR PROVINCIA (Y CIUDAD EN MT)
       // Podés editar los textos o sumar tus propias observaciones acá
@@ -574,6 +583,7 @@
       }
 
       function actualizarAnalisisDonuts(provSeleccionada) {
+        const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
         const items = [...(datosDonuts.items || fallbackDonuts.items)]
           .sort((a, b) => b.porcentaje - a.porcentaje);
         const maxProv = items[0];
@@ -581,15 +591,15 @@
         const actualItem = items.find(i => i.nombre === provSeleccionada);
 
         const actualTexto = actualItem
-          ? `<strong>${actualItem.nombre}</strong> presenta un <strong>${formatearDecimal(actualItem.porcentaje)}%</strong>`
+          ? `<strong>${actualItem.nombre}</strong> registra un <strong>${formatearDecimal(actualItem.porcentaje)}%</strong> de mano de obra no local`
           : `<strong>${provSeleccionada}</strong>`;
 
         const extTexto = maxProv && minProv
-          ? `El ranking regional lo encabeza <strong>${maxProv.nombre}</strong> (${formatearDecimal(maxProv.porcentaje)}%) y lo cierra <strong>${minProv.nombre}</strong> (${formatearDecimal(minProv.porcentaje)}%).`
+          ? `La mayor proporción de mano de obra no local se da en <strong>${maxProv.nombre}</strong> (${formatearDecimal(maxProv.porcentaje)}%) y la menor en <strong>${minProv.nombre}</strong> (${formatearDecimal(minProv.porcentaje)}%).`
           : '';
 
         analisisDonutsEl.innerHTML =
-          `<strong>Análisis (${provSeleccionada}):</strong> Bajo el indicador <em>${datosDonuts.titulo || 'Porcentaje de mano de obra local'}</em>, ${actualTexto}. ${extTexto}`;
+          `<strong>Análisis (${provSeleccionada}):</strong> Bajo el indicador <em>${tituloIndicador}</em>, ${actualTexto}. ${extTexto}`;
       }
 
       function actualizarAnalisisMercadoTrabajo(prov, ciudad) {
@@ -673,7 +683,7 @@
       };
 
       const fallbackDonuts = {
-        titulo: 'Porcentaje de mano de obra local',
+        titulo: 'Porcentaje de mano de obra no local',
         items: [
           { nombre: 'Neuquén', porcentaje: 34.9, color: '#55efc4' },
           { nombre: 'Santa Cruz', porcentaje: 32.5, color: '#74b9ff' },
@@ -806,9 +816,7 @@
           if (filasDonut.length) {
             const paletaDonut = ['#55efc4', '#74b9ff', '#a29bfe', '#fab1a0', '#ffeaa7'];
             const activTitulo = filasDonut.find(f => f['Activ'] && f['Activ'].trim() !== '')?.['Activ']?.trim();
-            if (activTitulo) {
-              datosDonuts.titulo = activTitulo;
-            }
+            datosDonuts.titulo = normalizarTituloNoLocal(activTitulo);
             datosDonuts.items = filasDonut
               .filter(f => f['Provincia'])
               .map((fila, idx) => ({
@@ -1290,7 +1298,8 @@
       }
 
       function dibujarDonuts(provSeleccionada) {
-        tituloDonuts.textContent = datosDonuts.titulo || 'Porcentaje de mano de obra local';
+        const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
+        tituloDonuts.textContent = tituloIndicador;
         subtituloDonuts.textContent = `Provincias de la Patagonia — Seleccionada: ${provSeleccionada}`;
         contenedorDonuts.innerHTML = '';
 
@@ -1360,7 +1369,7 @@
               mostrarTooltip(
                 e,
                 prov.nombre,
-                `${datosDonuts.titulo}: <strong>${pctTexto}</strong>`
+                `${tituloIndicador}: <strong>${pctTexto}</strong>`
               );
             } else {
               ocultarTooltip();
