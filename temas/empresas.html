@@ -1,0 +1,615 @@
+<style>
+  .seccion-rough {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 24px 20px 40px 20px;
+    background-color: #fdfbf7;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+  }
+
+  .seccion-rough .tarjeta {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 2px solid #222;
+    max-width: 1020px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .seccion-rough h1,
+  .seccion-rough h2 {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+    color: #1f2937;
+  }
+
+  .seccion-rough .subtitulo-grafico {
+    margin: 0 0 18px 0;
+    font-size: 18px;
+    color: #4b5563;
+  }
+
+  .seccion-rough canvas {
+    max-width: 100%;
+    height: auto;
+    cursor: pointer;
+  }
+
+  .analisis-grafico {
+    margin: 18px auto 0 auto;
+    padding: 14px 18px;
+    background-color: #fffdfa;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.45;
+    color: #1f2937;
+  }
+
+  .analisis-grafico strong {
+    color: #0f172a;
+  }
+
+  .controles-ramas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .filtros-empresas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-filtro-empresas {
+    border: 1.5px solid #2d3436;
+    background: #fffdfa;
+    color: #2d3436;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-filtro-empresas:hover {
+    background: #eef2f6;
+  }
+
+  .btn-filtro-empresas.activo {
+    background: #5c9292;
+    border-color: #2d3436;
+    color: #ffffff;
+  }
+
+  #tooltipRough {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    background: rgba(31, 41, 55, 0.95);
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #fdfbf7;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 16px;
+    line-height: 1.35;
+    text-align: left;
+    display: none;
+    max-width: 300px;
+  }
+
+  #tooltipRough .tt-titulo {
+    font-weight: bold;
+    color: #55efc4;
+    margin-bottom: 2px;
+  }
+</style>
+
+<div id="tooltipRough"></div>
+
+<div class="seccion-rough" id="seccionEmpresas">
+  <div class="tarjeta">
+    <h1>Evolución de Cantidad de Empresas</h1>
+    <p class="subtitulo-grafico" id="subtituloEmpresas">Cargando datos de Empresas.csv...</p>
+
+    <div class="controles-ramas">
+      <div class="filtros-empresas" id="filtrosEmpresas">
+        <button type="button" class="btn-filtro-empresas activo" data-modo-empresas="patagonia">Patagonia (5 provincias)</button>
+        <button type="button" class="btn-filtro-empresas" data-modo-empresas="total">Total país</button>
+        <button type="button" class="btn-filtro-empresas" data-modo-empresas="todas">Todas las jurisdicciones</button>
+      </div>
+    </div>
+
+    <canvas id="graficoEmpresasLineas" width="960" height="540"></canvas>
+    <p class="analisis-grafico" id="analisisEmpresas"></p>
+  </div>
+</div>
+
+<script>
+  (async function iniciarTemaEmpresas() {
+    const tooltip = document.getElementById('tooltipRough');
+    const seccionEmpresas = document.getElementById('seccionEmpresas');
+    const canvasEmpresas = document.getElementById('graficoEmpresasLineas');
+    const ctxEmpresas = canvasEmpresas.getContext('2d');
+    const rcEmpresas = rough.canvas(canvasEmpresas);
+    const subtituloEmpresas = document.getElementById('subtituloEmpresas');
+    const analisisEmpresasEl = document.getElementById('analisisEmpresas');
+
+    function mostrarTooltip(e, titulo, detalle) {
+      tooltip.innerHTML = `<div class="tt-titulo">${titulo}</div><div>${detalle}</div>`;
+      tooltip.style.display = 'block';
+      posicionarTooltip(e);
+    }
+
+    function posicionarTooltip(e) {
+      const offset = 14;
+      const rect = tooltip.getBoundingClientRect();
+      let left = e.clientX + offset;
+      let top = e.clientY + offset;
+
+      if (left + rect.width > window.innerWidth - 10) {
+        left = e.clientX - rect.width - offset;
+      }
+      if (top + rect.height > window.innerHeight - 10) {
+        top = e.clientY - rect.height - offset;
+      }
+
+      tooltip.style.left = Math.max(8, left) + 'px';
+      tooltip.style.top = Math.max(8, top) + 'px';
+    }
+
+    function ocultarTooltip() {
+      tooltip.style.display = 'none';
+    }
+
+    function obtenerCoordCanvas(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function formatearNumero(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatearSignoDecimal(num) {
+      const signo = num > 0 ? '+' : '';
+      return signo + num.toFixed(1).replace('.', ',') + '%';
+    }
+
+    function parsearValorNumerico(raw) {
+      const str = String(raw ?? '0').replace('%', '').trim();
+      if (!str) return 0;
+      let limpio = str;
+      if (limpio.includes(',') && limpio.includes('.')) {
+        limpio = limpio.replace(/\./g, '').replace(',', '.');
+      } else if (limpio.includes(',')) {
+        limpio = limpio.replace(',', '.');
+      } else if (/^\d{1,3}(\.\d{3})+$/.test(limpio)) {
+        limpio = limpio.replace(/\./g, '');
+      }
+      const num = parseFloat(limpio);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function parsearCSV(texto) {
+      const textoLimpio = texto.replace(/^\uFEFF/, '');
+      const lineas = textoLimpio.split(/\r?\n/).filter(l => l.trim() !== '');
+      if (lineas.length < 2) return [];
+      const sep = lineas[0].includes(';') ? ';' : ',';
+      const encabezados = lineas[0].split(sep).map(h => h.replace(/^\uFEFF/, '').trim());
+
+      return lineas.slice(1).map(linea => {
+        const celdas = linea.split(sep);
+        const fila = {};
+        encabezados.forEach((col, i) => {
+          fila[col] = (celdas[i] || '').trim();
+        });
+        return fila;
+      });
+    }
+
+    const datosEmpresas = {
+      fechas: [],
+      porJurisdiccion: {},
+      totalPais: []
+    };
+
+    async function cargarEmpresasCSV() {
+      const resp = await fetch('Datos/Empleo/Empresas.csv');
+      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empleo/Empresas.csv');
+      const texto = await resp.text();
+      const filas = parsearCSV(texto);
+      if (!filas.length) return;
+
+      const fechasSet = new Set();
+      const tempJuris = {};
+      const tempTotales = {};
+
+      filas.forEach(fila => {
+        const juris = fila['Jurisdicción'] || fila['Jurisdiccion'];
+        const fecha = fila['Atributo'];
+        const val = parsearValorNumerico(fila['Valor']);
+        if (!juris || !fecha) return;
+
+        fechasSet.add(fecha);
+        if (!tempJuris[juris]) tempJuris[juris] = {};
+        tempJuris[juris][fecha] = val;
+        tempTotales[fecha] = (tempTotales[fecha] || 0) + val;
+      });
+
+      const fechasOrdenadas = Array.from(fechasSet);
+      datosEmpresas.fechas = fechasOrdenadas;
+      datosEmpresas.porJurisdiccion = {};
+      Object.entries(tempJuris).forEach(([juris, mapaFechas]) => {
+        datosEmpresas.porJurisdiccion[juris] = fechasOrdenadas.map(f => mapaFechas[f] ?? 0);
+      });
+      datosEmpresas.totalPais = fechasOrdenadas.map(f => tempTotales[f] ?? 0);
+    }
+
+    try {
+      await cargarEmpresasCSV();
+    } catch (err) {
+      seccionEmpresas.insertAdjacentHTML(
+        'afterbegin',
+        `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo Empresas.csv: ${err.message}.</p></div>`
+      );
+    }
+
+    const provinciasPatagonia = ['Santa Cruz', 'Chubut', 'Neuquén', 'Río Negro', 'Tierra del Fuego'];
+    const coloresPatagonia = {
+      'Santa Cruz': '#eb4d4b',
+      'Chubut': '#6c5ce7',
+      'Neuquén': '#00b894',
+      'Río Negro': '#0984e3',
+      'Tierra del Fuego': '#e17055'
+    };
+    const paletaExtra = [
+      '#e84393', '#f0932b', '#22a6b3', '#6ab04c', '#fd79a8',
+      '#00cec9', '#a29bfe', '#f9ca24', '#636e72', '#2d3436',
+      '#d63031', '#0984e3', '#00b894', '#e17055', '#6c5ce7',
+      '#fdcb6e', '#55efc4', '#74b9ff', '#fab1a0', '#81ecec'
+    ];
+
+    let modoEmpresas = 'patagonia';
+    let hitPuntosEmpresas = [];
+
+    function formatearFechaEmpresas(str) {
+      if (!str) return '';
+      const [mes, anio] = str.split('/');
+      if (!anio) return str;
+      const mapaMes = {
+        enero: 'Ene', febrero: 'Feb', marzo: 'Mar', abril: 'Abr',
+        mayo: 'May', junio: 'Jun', julio: 'Jul', agosto: 'Ago',
+        septiembre: 'Sep', octubre: 'Oct', noviembre: 'Nov', diciembre: 'Dic'
+      };
+      return `${mapaMes[mes.toLowerCase()] || mes.slice(0, 3)} ${anio}`;
+    }
+
+    function construirSeriesEmpresas(modo) {
+      if (!datosEmpresas.fechas.length) return [];
+
+      if (modo === 'total') {
+        return [{ nombre: 'Total país', datos: datosEmpresas.totalPais, color: '#2d3436' }];
+      }
+
+      if (modo === 'patagonia') {
+        return provinciasPatagonia
+          .filter(p => datosEmpresas.porJurisdiccion[p])
+          .map((p, idx) => ({
+            nombre: p,
+            datos: datosEmpresas.porJurisdiccion[p],
+            color: coloresPatagonia[p] || paletaExtra[idx % paletaExtra.length]
+          }));
+      }
+
+      return Object.entries(datosEmpresas.porJurisdiccion)
+        .filter(([juris]) => juris.toLowerCase() !== 'sin datos')
+        .map(([juris, datos], idx) => ({
+          nombre: juris,
+          datos,
+          color: coloresPatagonia[juris] || paletaExtra[idx % paletaExtra.length]
+        }));
+    }
+
+    function actualizarAnalisisEmpresas(modo) {
+      if (!datosEmpresas.fechas.length) {
+        analisisEmpresasEl.textContent = 'Sin datos disponibles en Empresas.csv.';
+        return;
+      }
+
+      const fInicio = formatearFechaEmpresas(datosEmpresas.fechas[0]);
+      const fFin = formatearFechaEmpresas(datosEmpresas.fechas[datosEmpresas.fechas.length - 1]);
+
+      if (modo === 'total') {
+        const ini = datosEmpresas.totalPais[0] || 0;
+        const fin = datosEmpresas.totalPais[datosEmpresas.totalPais.length - 1] || 0;
+        const varPct = ini > 0 ? ((fin - ini) / ini) * 100 : 0;
+        analisisEmpresasEl.innerHTML =
+          `<strong>Análisis (Total país):</strong> Entre ${fInicio} y ${fFin}, el total nacional pasó de <strong>${formatearNumero(ini)}</strong> a <strong>${formatearNumero(fin)}</strong> empresas (<strong>${formatearSignoDecimal(varPct)}</strong>).`;
+        return;
+      }
+
+      if (modo === 'patagonia') {
+        const resumenPat = provinciasPatagonia
+          .filter(p => datosEmpresas.porJurisdiccion[p])
+          .map(p => {
+            const arr = datosEmpresas.porJurisdiccion[p];
+            return { nombre: p, ini: arr[0] || 0, fin: arr[arr.length - 1] || 0 };
+          })
+          .sort((a, b) => b.fin - a.fin);
+
+        const lider = resumenPat[0];
+        const segunda = resumenPat[1];
+        const totPatIni = resumenPat.reduce((s, x) => s + x.ini, 0);
+        const totPatFin = resumenPat.reduce((s, x) => s + x.fin, 0);
+        const varPat = totPatIni > 0 ? ((totPatFin - totPatIni) / totPatIni) * 100 : 0;
+
+        analisisEmpresasEl.innerHTML =
+          `<strong>Análisis (Patagonia — 5 provincias):</strong> En conjunto, las cinco provincias pasaron de <strong>${formatearNumero(totPatIni)}</strong> empresas en ${fInicio} a <strong>${formatearNumero(totPatFin)}</strong> en ${fFin} (<strong>${formatearSignoDecimal(varPat)}</strong>). Al cierre encabezan <strong>${lider?.nombre}</strong> (${formatearNumero(lider?.fin || 0)}) y <strong>${segunda?.nombre}</strong> (${formatearNumero(segunda?.fin || 0)}).`;
+        return;
+      }
+
+      const todas = Object.entries(datosEmpresas.porJurisdiccion)
+        .filter(([j]) => j.toLowerCase() !== 'sin datos')
+        .map(([nombre, arr]) => ({ nombre, fin: arr[arr.length - 1] || 0 }))
+        .sort((a, b) => b.fin - a.fin);
+
+      analisisEmpresasEl.innerHTML =
+        `<strong>Análisis (Todas las jurisdicciones):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> del país desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearNumero(todas[0]?.fin || 0)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearNumero(todas[1]?.fin || 0)}).`;
+    }
+
+    function dibujarGraficoEmpresas(modo) {
+      ctxEmpresas.clearRect(0, 0, canvasEmpresas.width, canvasEmpresas.height);
+      hitPuntosEmpresas = [];
+
+      const fechas = datosEmpresas.fechas;
+      if (!fechas.length) {
+        subtituloEmpresas.textContent = 'Sin datos disponibles en Empresas.csv';
+        actualizarAnalisisEmpresas(modo);
+        return;
+      }
+
+      const fInicio = formatearFechaEmpresas(fechas[0]);
+      const fFin = formatearFechaEmpresas(fechas[fechas.length - 1]);
+
+      if (modo === 'total') {
+        subtituloEmpresas.textContent = `Total país — Serie mensual (${fInicio} – ${fFin})`;
+      } else if (modo === 'todas') {
+        subtituloEmpresas.textContent = `Todas las jurisdicciones — Serie mensual (${fInicio} – ${fFin})`;
+      } else {
+        subtituloEmpresas.textContent = `Patagonia (5 provincias) — Serie mensual (${fInicio} – ${fFin})`;
+      }
+
+      const seriesActivas = construirSeriesEmpresas(modo);
+      const valores = seriesActivas.flatMap(s => s.datos || []);
+      const maxDato = Math.max(...valores, 1000);
+      const maxConMargen = maxDato * 1.08;
+
+      const pasoY = modo === 'total'
+        ? 100000
+        : modo === 'todas'
+          ? 25000
+          : Math.max(1000, Math.ceil((maxConMargen / 5) / 1000) * 1000);
+      const maxValor = Math.ceil(maxConMargen / pasoY) * pasoY;
+
+      const margenTop = modo === 'todas' ? 135 : 72;
+      const margenRight = modo === 'todas' ? 35 : 72;
+      const margen = { top: margenTop, right: margenRight, bottom: 55, left: 88 };
+      const anchoGrafico = canvasEmpresas.width - margen.left - margen.right;
+      const altoGrafico = canvasEmpresas.height - margen.top - margen.bottom;
+
+      ctxEmpresas.font = modo === 'todas' ? '13px "Patrick Hand", sans-serif' : '15px "Patrick Hand", sans-serif';
+      let xLey = margen.left;
+      let yLey = 16;
+      const maxX = canvasEmpresas.width - 25;
+
+      seriesActivas.forEach(serie => {
+        const textoAncho = ctxEmpresas.measureText(serie.nombre).width + 28;
+        if (xLey + textoAncho > maxX) {
+          xLey = margen.left;
+          yLey += 21;
+        }
+
+        rcEmpresas.line(xLey, yLey + 8, xLey + 18, yLey + 8, {
+          stroke: serie.color,
+          strokeWidth: 3,
+          roughness: 1.1
+        });
+        rcEmpresas.circle(xLey + 9, yLey + 8, 6, {
+          fill: serie.color,
+          fillStyle: 'solid',
+          stroke: '#2d3436',
+          strokeWidth: 1.2,
+          roughness: 1.1
+        });
+
+        ctxEmpresas.textAlign = 'left';
+        ctxEmpresas.fillStyle = '#2d3436';
+        ctxEmpresas.fillText(serie.nombre, xLey + 23, yLey + 12);
+        xLey += textoAncho + 8;
+      });
+
+      ctxEmpresas.font = '16px "Patrick Hand", sans-serif';
+      for (let v = 0; v <= maxValor; v += pasoY) {
+        const y = margen.top + altoGrafico - (v / maxValor) * altoGrafico;
+        if (v > 0) {
+          rcEmpresas.line(margen.left, y, canvasEmpresas.width - margen.right, y, {
+            stroke: '#e2e8f0',
+            strokeWidth: 1,
+            roughness: 0.7
+          });
+        }
+        ctxEmpresas.textAlign = 'right';
+        ctxEmpresas.fillStyle = '#2d3436';
+        ctxEmpresas.fillText(formatearNumero(v), margen.left - 12, y + 5);
+      }
+
+      rcEmpresas.line(margen.left, margen.top, margen.left, margen.top + altoGrafico, {
+        stroke: '#2d3436',
+        strokeWidth: 2.4,
+        roughness: 1.4
+      });
+      rcEmpresas.line(margen.left, margen.top + altoGrafico, canvasEmpresas.width - margen.right, margen.top + altoGrafico, {
+        stroke: '#2d3436',
+        strokeWidth: 2.4,
+        roughness: 1.4
+      });
+
+      const nPuntos = fechas.length;
+      const pasoX = anchoGrafico / Math.max(1, nPuntos - 1);
+      ctxEmpresas.font = '15px "Patrick Hand", sans-serif';
+      ctxEmpresas.textAlign = 'center';
+      ctxEmpresas.fillStyle = '#2d3436';
+
+      fechas.forEach((f, i) => {
+        const esInicio = i === 0;
+        const esFin = i === nPuntos - 1;
+        const esMultiplo = i > 18 && i < nPuntos - 18 && i % 60 === 0;
+        if (esInicio || esFin || esMultiplo) {
+          const x = margen.left + pasoX * i;
+          rcEmpresas.line(x, margen.top + altoGrafico, x, margen.top + altoGrafico + 6, {
+            stroke: '#2d3436',
+            strokeWidth: 1.5,
+            roughness: 1
+          });
+          ctxEmpresas.fillText(formatearFechaEmpresas(f), x, margen.top + altoGrafico + 25);
+        }
+      });
+
+      const etiquetasFinales = [];
+
+      seriesActivas.forEach(serie => {
+        const pts = serie.datos.map((val, i) => ({
+          x: margen.left + pasoX * i,
+          y: margen.top + altoGrafico - (val / maxValor) * altoGrafico,
+          val,
+          fecha: fechas[i]
+        }));
+
+        ctxEmpresas.save();
+        ctxEmpresas.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctxEmpresas.moveTo(pt.x, pt.y);
+          else ctxEmpresas.lineTo(pt.x, pt.y);
+        });
+        ctxEmpresas.strokeStyle = serie.color;
+        ctxEmpresas.lineWidth = modo === 'todas' ? 1.8 : 2.8;
+        ctxEmpresas.lineJoin = 'round';
+        ctxEmpresas.stroke();
+        ctxEmpresas.restore();
+
+        pts.forEach((pt, i) => {
+          if (i === 0 || i === pts.length - 1 || i % 2 === 0) {
+            hitPuntosEmpresas.push({
+              x: pt.x,
+              y: pt.y,
+              jurisdiccion: serie.nombre,
+              fecha: pt.fecha,
+              valor: pt.val
+            });
+          }
+        });
+
+        const ptIni = pts[0];
+        const ptFin = pts[pts.length - 1];
+        if (ptIni && ptFin && modo !== 'todas') {
+          rcEmpresas.circle(ptIni.x, ptIni.y, 7, {
+            fill: serie.color,
+            fillStyle: 'solid',
+            stroke: '#2d3436',
+            strokeWidth: 1.4,
+            roughness: 1.1
+          });
+          rcEmpresas.circle(ptFin.x, ptFin.y, 8, {
+            fill: serie.color,
+            fillStyle: 'solid',
+            stroke: '#2d3436',
+            strokeWidth: 1.5,
+            roughness: 1.1
+          });
+          etiquetasFinales.push({
+            x: ptFin.x + 8,
+            y: ptFin.y + 4,
+            texto: formatearNumero(ptFin.val),
+            color: serie.color
+          });
+        }
+      });
+
+      etiquetasFinales.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < etiquetasFinales.length; i++) {
+        if (etiquetasFinales[i].y - etiquetasFinales[i - 1].y < 15) {
+          etiquetasFinales[i].y = etiquetasFinales[i - 1].y + 15;
+        }
+      }
+      etiquetasFinales.forEach(et => {
+        ctxEmpresas.save();
+        ctxEmpresas.font = '13px "Patrick Hand", sans-serif';
+        ctxEmpresas.textAlign = 'left';
+        ctxEmpresas.fillStyle = '#1f2937';
+        ctxEmpresas.fillText(et.texto, et.x, et.y);
+        ctxEmpresas.restore();
+      });
+
+      actualizarAnalisisEmpresas(modo);
+    }
+
+    canvasEmpresas.addEventListener('mousemove', (e) => {
+      const pos = obtenerCoordCanvas(canvasEmpresas, e);
+      let encontrado = null;
+      let menorDist = Infinity;
+
+      for (const item of hitPuntosEmpresas) {
+        const dist = Math.hypot(pos.x - item.x, pos.y - item.y);
+        if (dist <= 14 && dist < menorDist) {
+          menorDist = dist;
+          encontrado = item;
+        }
+      }
+
+      if (encontrado) {
+        mostrarTooltip(
+          e,
+          encontrado.jurisdiccion,
+          `${formatearFechaEmpresas(encontrado.fecha)}: <strong>${formatearNumero(encontrado.valor)} empresas</strong>`
+        );
+      } else {
+        ocultarTooltip();
+      }
+    });
+
+    canvasEmpresas.addEventListener('mouseleave', ocultarTooltip);
+
+    document.querySelectorAll('.btn-filtro-empresas').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-filtro-empresas').forEach(b => b.classList.remove('activo'));
+        this.classList.add('activo');
+        ocultarTooltip();
+        modoEmpresas = this.getAttribute('data-modo-empresas');
+        dibujarGraficoEmpresas(modoEmpresas);
+      });
+    });
+
+    dibujarGraficoEmpresas(modoEmpresas);
+  })();
+</script>
