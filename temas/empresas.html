@@ -25,13 +25,13 @@
   .seccion-rough h1,
   .seccion-rough h2 {
     margin: 0 0 8px 0;
-    font-size: 32px;
+    font-size: 35px;
     color: #1f2937;
   }
 
   .seccion-rough .subtitulo-grafico {
     margin: 0 0 18px 0;
-    font-size: 18px;
+    font-size: 19px;
     color: #4b5563;
   }
 
@@ -48,7 +48,7 @@
     border: 1.5px dashed #94a3b8;
     border-radius: 12px;
     text-align: left;
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.45;
     color: #1f2937;
   }
@@ -66,33 +66,57 @@
     margin-bottom: 18px;
   }
 
-  .filtros-empresas {
+  .filtros-empresas,
+  .filtros-base100 {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 8px;
   }
 
-  .btn-filtro-empresas {
+  .btn-filtro-empresas,
+  .btn-filtro-base100 {
     border: 1.5px solid #2d3436;
     background: #fffdfa;
     color: #2d3436;
     border-radius: 20px;
-    padding: 5px 14px;
+    padding: 6px 15px;
     font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
+    font-size: 17px;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
-  .btn-filtro-empresas:hover {
+  .btn-filtro-empresas:hover,
+  .btn-filtro-base100:hover {
     background: #eef2f6;
   }
 
-  .btn-filtro-empresas.activo {
+  .btn-filtro-empresas.activo,
+  .btn-filtro-base100.activo {
     background: #5c9292;
     border-color: #2d3436;
     color: #ffffff;
+  }
+
+  .selector-provincia-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    color: #2d3436;
+  }
+
+  .selector-provincia {
+    border: 1.5px solid #2d3436;
+    background: #fffdfa;
+    color: #2d3436;
+    border-radius: 20px;
+    padding: 6px 15px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 17px;
+    cursor: pointer;
   }
 
   #tooltipRough {
@@ -106,11 +130,11 @@
     border: 1.5px solid #fdfbf7;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.35;
     text-align: left;
     display: none;
-    max-width: 300px;
+    max-width: 310px;
   }
 
   #tooltipRough .tt-titulo {
@@ -123,6 +147,7 @@
 <div id="tooltipRough"></div>
 
 <div class="seccion-rough" id="seccionEmpresas">
+  <!-- 1. EVOLUCIÓN DE CANTIDAD DE EMPRESAS (EMPRESAS.CSV) -->
   <div class="tarjeta">
     <h1>Evolución de Cantidad de Empresas</h1>
     <p class="subtitulo-grafico" id="subtituloEmpresas">Cargando datos de Empresas.csv...</p>
@@ -138,17 +163,39 @@
     <canvas id="graficoEmpresasLineas" width="960" height="540"></canvas>
     <p class="analisis-grafico" id="analisisEmpresas"></p>
   </div>
+
+  <!-- 2. VARIACIÓN EN LA CREACIÓN O DESTRUCCIÓN DE EMPRESAS EN CADA GOBIERNO (EMPRESASPRESIDENTE.CSV) -->
+  <div class="tarjeta">
+    <h2>Variación en la Creación o Destrucción de Empresas en Cada Gobierno</h2>
+    <p class="subtitulo-grafico" id="subtituloBase100">Evolución Base 100 por Gestión</p>
+
+    <div class="controles-ramas">
+      <div class="filtros-base100" id="filtrosBase100">
+        <button type="button" class="btn-filtro-base100 activo" data-filtro-base100="patagonia">Patagonia</button>
+        <button type="button" class="btn-filtro-base100" data-filtro-base100="pais">País</button>
+      </div>
+
+      <label class="selector-provincia-wrap" id="wrapSelectorProvincia" for="selectProvinciaBase100">
+        <span>Provincia:</span>
+        <select id="selectProvinciaBase100" class="selector-provincia">
+          <option value="Santa Cruz">Santa Cruz</option>
+          <option value="Chubut">Chubut</option>
+          <option value="Neuquén">Neuquén</option>
+          <option value="Río Negro">Río Negro</option>
+          <option value="Tierra del Fuego">Tierra del Fuego</option>
+        </select>
+      </label>
+    </div>
+
+    <canvas id="graficoEmpresasBase100" width="960" height="560"></canvas>
+    <p class="analisis-grafico" id="analisisBase100"></p>
+  </div>
 </div>
 
 <script>
   (async function iniciarTemaEmpresas() {
     const tooltip = document.getElementById('tooltipRough');
     const seccionEmpresas = document.getElementById('seccionEmpresas');
-    const canvasEmpresas = document.getElementById('graficoEmpresasLineas');
-    const ctxEmpresas = canvasEmpresas.getContext('2d');
-    const rcEmpresas = rough.canvas(canvasEmpresas);
-    const subtituloEmpresas = document.getElementById('subtituloEmpresas');
-    const analisisEmpresasEl = document.getElementById('analisisEmpresas');
 
     function mostrarTooltip(e, titulo, detalle) {
       tooltip.innerHTML = `<div class="tt-titulo">${titulo}</div><div>${detalle}</div>`;
@@ -191,14 +238,18 @@
       return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     }
 
+    function formatearDecimal(num) {
+      return num.toFixed(1).replace('.', ',');
+    }
+
     function formatearSignoDecimal(num) {
       const signo = num > 0 ? '+' : '';
       return signo + num.toFixed(1).replace('.', ',') + '%';
     }
 
     function parsearValorNumerico(raw) {
-      const str = String(raw ?? '0').replace('%', '').trim();
-      if (!str) return 0;
+      const str = String(raw ?? '').replace('%', '').trim();
+      if (!str) return NaN;
       let limpio = str;
       if (limpio.includes(',') && limpio.includes('.')) {
         limpio = limpio.replace(/\./g, '').replace(',', '.');
@@ -208,7 +259,7 @@
         limpio = limpio.replace(/\./g, '');
       }
       const num = parseFloat(limpio);
-      return Number.isFinite(num) ? num : 0;
+      return Number.isFinite(num) ? num : NaN;
     }
 
     function parsearCSV(texto) {
@@ -228,6 +279,34 @@
       });
     }
 
+    const provinciasPatagonia = ['Santa Cruz', 'Chubut', 'Neuquén', 'Río Negro', 'Tierra del Fuego'];
+    const coloresPatagonia = {
+      'Santa Cruz': '#eb4d4b',
+      'Chubut': '#6c5ce7',
+      'Neuquén': '#00b894',
+      'Río Negro': '#0984e3',
+      'Tierra del Fuego': '#e17055'
+    };
+    const paletaPoliticos = [
+      '#636e72', '#e17055', '#f0932b', '#00b894', '#0984e3',
+      '#6c5ce7', '#eb4d4b', '#e84393', '#2d3436', '#22a6b3'
+    ];
+    const paletaExtra = [
+      '#e84393', '#f0932b', '#22a6b3', '#6ab04c', '#fd79a8',
+      '#00cec9', '#a29bfe', '#f9ca24', '#636e72', '#2d3436',
+      '#d63031', '#0984e3', '#00b894', '#e17055', '#6c5ce7',
+      '#fdcb6e', '#55efc4', '#74b9ff', '#fab1a0', '#81ecec'
+    ];
+
+    // =========================================================
+    // 1. GRÁFICO SUPERIOR: EMPRESAS.CSV
+    // =========================================================
+    const canvasEmpresas = document.getElementById('graficoEmpresasLineas');
+    const ctxEmpresas = canvasEmpresas.getContext('2d');
+    const rcEmpresas = rough.canvas(canvasEmpresas);
+    const subtituloEmpresas = document.getElementById('subtituloEmpresas');
+    const analisisEmpresasEl = document.getElementById('analisisEmpresas');
+
     const datosEmpresas = {
       fechas: [],
       porJurisdiccion: {},
@@ -235,8 +314,8 @@
     };
 
     async function cargarEmpresasCSV() {
-      const resp = await fetch('Datos/Empleo/Empresas.csv');
-      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empleo/Empresas.csv');
+      const resp = await fetch('Datos/Empresas/Empresas.csv');
+      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empresas/Empresas.csv');
       const texto = await resp.text();
       const filas = parsearCSV(texto);
       if (!filas.length) return;
@@ -246,10 +325,10 @@
       const tempTotales = {};
 
       filas.forEach(fila => {
-        const juris = fila['Jurisdicción'] || fila['Jurisdiccion'];
-        const fecha = fila['Atributo'];
+        const juris = (fila['Jurisdicción'] || fila['Jurisdiccion'] || '').trim();
+        const fecha = (fila['Atributo'] || '').trim();
         const val = parsearValorNumerico(fila['Valor']);
-        if (!juris || !fecha) return;
+        if (!juris || !fecha || !Number.isFinite(val)) return;
 
         fechasSet.add(fecha);
         if (!tempJuris[juris]) tempJuris[juris] = {};
@@ -265,30 +344,6 @@
       });
       datosEmpresas.totalPais = fechasOrdenadas.map(f => tempTotales[f] ?? 0);
     }
-
-    try {
-      await cargarEmpresasCSV();
-    } catch (err) {
-      seccionEmpresas.insertAdjacentHTML(
-        'afterbegin',
-        `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo Empresas.csv: ${err.message}.</p></div>`
-      );
-    }
-
-    const provinciasPatagonia = ['Santa Cruz', 'Chubut', 'Neuquén', 'Río Negro', 'Tierra del Fuego'];
-    const coloresPatagonia = {
-      'Santa Cruz': '#eb4d4b',
-      'Chubut': '#6c5ce7',
-      'Neuquén': '#00b894',
-      'Río Negro': '#0984e3',
-      'Tierra del Fuego': '#e17055'
-    };
-    const paletaExtra = [
-      '#e84393', '#f0932b', '#22a6b3', '#6ab04c', '#fd79a8',
-      '#00cec9', '#a29bfe', '#f9ca24', '#636e72', '#2d3436',
-      '#d63031', '#0984e3', '#00b894', '#e17055', '#6c5ce7',
-      '#fdcb6e', '#55efc4', '#74b9ff', '#fab1a0', '#81ecec'
-    ];
 
     let modoEmpresas = 'patagonia';
     let hitPuntosEmpresas = [];
@@ -418,7 +473,7 @@
       const anchoGrafico = canvasEmpresas.width - margen.left - margen.right;
       const altoGrafico = canvasEmpresas.height - margen.top - margen.bottom;
 
-      ctxEmpresas.font = modo === 'todas' ? '13px "Patrick Hand", sans-serif' : '15px "Patrick Hand", sans-serif';
+      ctxEmpresas.font = modo === 'todas' ? '14px "Patrick Hand", sans-serif' : '16px "Patrick Hand", sans-serif';
       let xLey = margen.left;
       let yLey = 16;
       const maxX = canvasEmpresas.width - 25;
@@ -427,7 +482,7 @@
         const textoAncho = ctxEmpresas.measureText(serie.nombre).width + 28;
         if (xLey + textoAncho > maxX) {
           xLey = margen.left;
-          yLey += 21;
+          yLey += 22;
         }
 
         rcEmpresas.line(xLey, yLey + 8, xLey + 18, yLey + 8, {
@@ -449,7 +504,7 @@
         xLey += textoAncho + 8;
       });
 
-      ctxEmpresas.font = '16px "Patrick Hand", sans-serif';
+      ctxEmpresas.font = '17px "Patrick Hand", sans-serif';
       for (let v = 0; v <= maxValor; v += pasoY) {
         const y = margen.top + altoGrafico - (v / maxValor) * altoGrafico;
         if (v > 0) {
@@ -477,7 +532,7 @@
 
       const nPuntos = fechas.length;
       const pasoX = anchoGrafico / Math.max(1, nPuntos - 1);
-      ctxEmpresas.font = '15px "Patrick Hand", sans-serif';
+      ctxEmpresas.font = '16px "Patrick Hand", sans-serif';
       ctxEmpresas.textAlign = 'center';
       ctxEmpresas.fillStyle = '#2d3436';
 
@@ -558,13 +613,13 @@
 
       etiquetasFinales.sort((a, b) => a.y - b.y);
       for (let i = 1; i < etiquetasFinales.length; i++) {
-        if (etiquetasFinales[i].y - etiquetasFinales[i - 1].y < 15) {
-          etiquetasFinales[i].y = etiquetasFinales[i - 1].y + 15;
+        if (etiquetasFinales[i].y - etiquetasFinales[i - 1].y < 16) {
+          etiquetasFinales[i].y = etiquetasFinales[i - 1].y + 16;
         }
       }
       etiquetasFinales.forEach(et => {
         ctxEmpresas.save();
-        ctxEmpresas.font = '13px "Patrick Hand", sans-serif';
+        ctxEmpresas.font = '14px "Patrick Hand", sans-serif';
         ctxEmpresas.textAlign = 'left';
         ctxEmpresas.fillStyle = '#1f2937';
         ctxEmpresas.fillText(et.texto, et.x, et.y);
@@ -610,6 +665,543 @@
       });
     });
 
+    // =========================================================
+    // 2. GRÁFICO INFERIOR: BASE 100 (EMPRESASPRESIDENTE.CSV)
+    // =========================================================
+    const canvasBase100 = document.getElementById('graficoEmpresasBase100');
+    const ctxBase100 = canvasBase100.getContext('2d');
+    const rcBase100 = rough.canvas(canvasBase100);
+    const subtituloBase100 = document.getElementById('subtituloBase100');
+    const analisisBase100El = document.getElementById('analisisBase100');
+    const wrapSelectorProvincia = document.getElementById('wrapSelectorProvincia');
+    const selectProvinciaBase100 = document.getElementById('selectProvinciaBase100');
+
+    const registrosBase100 = {};
+    const ordenPoliticosPorJuris = {};
+
+    async function cargarEmpresasPresidenteCSV() {
+      const resp = await fetch('Datos/Empresas/EmpresasPresidente.csv');
+      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empresas/EmpresasPresidente.csv');
+      const texto = await resp.text();
+      const filas = parsearCSV(texto);
+
+      const setsPoliticos = {};
+
+      filas.forEach(fila => {
+        const juris = (fila['Jurisdicción'] || fila['Jurisdiccion'] || '').trim();
+        const politico = (fila['Politico'] || '').trim();
+        const mesNum = parsearValorNumerico(fila['meses']);
+        const variacionNum = parsearValorNumerico(fila['Variación'] || fila['Variacion']);
+        const valorNum = parsearValorNumerico(fila['Valor']);
+        const fecha = (fila['Fecha'] || '').trim();
+
+        if (!juris || !politico || !Number.isFinite(mesNum) || !Number.isFinite(variacionNum)) return;
+
+        if (!registrosBase100[juris]) registrosBase100[juris] = {};
+        if (!registrosBase100[juris][politico]) registrosBase100[juris][politico] = [];
+        if (!setsPoliticos[juris]) setsPoliticos[juris] = new Set();
+
+        setsPoliticos[juris].add(politico);
+        registrosBase100[juris][politico].push({
+          mes: Math.round(mesNum),
+          fecha,
+          valor: Number.isFinite(valorNum) ? valorNum : null,
+          variacion: variacionNum
+        });
+      });
+
+      Object.keys(registrosBase100).forEach(juris => {
+        ordenPoliticosPorJuris[juris] = Array.from(setsPoliticos[juris] || []);
+        Object.keys(registrosBase100[juris]).forEach(pol => {
+          registrosBase100[juris][pol].sort((a, b) => a.mes - b.mes);
+        });
+      });
+    }
+
+    let filtroBase100 = 'patagonia';
+    let provinciaBase100 = selectProvinciaBase100.value || 'Santa Cruz';
+    let politicoSeleccionado = null;
+    let hitPuntosBase100 = [];
+    let hitSegmentosBase100 = [];
+    let hitLeyendaBase100 = [];
+
+    function obtenerJurisdiccionActivaBase100(filtro, provincia) {
+      return filtro === 'pais' ? 'Total' : provincia;
+    }
+
+    function obtenerSeriesPoliticosBase100(filtro, provincia) {
+      const juris = obtenerJurisdiccionActivaBase100(filtro, provincia);
+      const mapaPol = registrosBase100[juris] || {};
+      const listaPoliticos = ordenPoliticosPorJuris[juris] || Object.keys(mapaPol);
+
+      return listaPoliticos
+        .map((pol, idx) => ({
+          nombre: pol,
+          jurisdiccion: juris,
+          datos: mapaPol[pol] || [],
+          color: paletaPoliticos[idx % paletaPoliticos.length]
+        }))
+        .filter(s => s.datos.length > 0);
+    }
+
+    function actualizarAnalisisBase100(filtro, provincia, series) {
+      const juris = obtenerJurisdiccionActivaBase100(filtro, provincia);
+      const ambitoLabel = filtro === 'pais' ? 'País (Jurisdicción: Total)' : `Patagonia — ${provincia}`;
+
+      if (!series.length) {
+        analisisBase100El.textContent = `Sin datos disponibles para ${ambitoLabel}.`;
+        return;
+      }
+
+      if (politicoSeleccionado) {
+        const elegida = series.find(s => s.nombre === politicoSeleccionado);
+        if (elegida && elegida.datos.length) {
+          const primero = elegida.datos[0];
+          const ultimo = elegida.datos[elegida.datos.length - 1];
+          const diff = ultimo.variacion - 100;
+          const rangoFechas = primero.fecha && ultimo.fecha ? ` (${primero.fecha} a ${ultimo.fecha})` : '';
+          analisisBase100El.innerHTML =
+            `<strong>Gestión resaltada — ${elegida.nombre} (${ambitoLabel})${rangoFechas}:</strong> En <strong>${ultimo.mes} meses</strong>, el índice pasó de <strong>${formatearDecimal(primero.variacion)}</strong> a <strong>${formatearDecimal(ultimo.variacion)}</strong> (<strong>${formatearSignoDecimal(diff)}</strong> vs. mes 1). <em>Hacé clic fuera de la línea o nuevamente sobre el político para volver a todas las líneas.</em>`;
+          return;
+        }
+      }
+
+      const resumen = series
+        .map(s => {
+          const fin = s.datos[s.datos.length - 1];
+          return {
+            nombre: s.nombre,
+            meses: fin.mes,
+            finVar: fin.variacion,
+            diff: fin.variacion - 100
+          };
+        })
+        .sort((a, b) => b.finVar - a.finVar);
+
+      const mayor = resumen[0];
+      const menor = resumen[resumen.length - 1];
+
+      analisisBase100El.innerHTML =
+        `<strong>Análisis — ${ambitoLabel}:</strong> Se comparan <strong>${series.length} políticos</strong> según su <em>Variación</em> (Base 100 en mes 1). Al cierre de cada gestión registrada, el mayor nivel corresponde a <strong>${mayor.nombre}</strong> con <strong>${formatearDecimal(mayor.finVar)}</strong> (<strong>${formatearSignoDecimal(mayor.diff)}</strong> en ${mayor.mes} meses) y el menor a <strong>${menor.nombre}</strong> con <strong>${formatearDecimal(menor.finVar)}</strong> (<strong>${formatearSignoDecimal(menor.diff)}</strong> en ${menor.mes} meses). <em>Tip: hacé clic en un político de la leyenda o en su línea para resaltarlo.</em>`;
+    }
+
+    function dibujarLeyendaCentradaBase100(seriesActivas, yInicial, anchoTotal) {
+      hitLeyendaBase100 = [];
+      ctxBase100.save();
+      ctxBase100.font = '18px "Patrick Hand", sans-serif';
+      const separadorItems = 18;
+      const altoFila = 28;
+      const filas = [];
+      let filaActual = [];
+      let anchoFilaActual = 0;
+      const haySeleccion = Boolean(politicoSeleccionado);
+
+      seriesActivas.forEach(serie => {
+        const anchoItem = 26 + ctxBase100.measureText(serie.nombre).width;
+        const anchoConGap = filaActual.length > 0 ? anchoItem + separadorItems : anchoItem;
+
+        if (filaActual.length > 0 && anchoFilaActual + anchoConGap > anchoTotal) {
+          filas.push({ items: filaActual, ancho: anchoFilaActual });
+          filaActual = [{ serie, anchoItem }];
+          anchoFilaActual = anchoItem;
+        } else {
+          filaActual.push({ serie, anchoItem });
+          anchoFilaActual += anchoConGap;
+        }
+      });
+
+      if (filaActual.length > 0) {
+        filas.push({ items: filaActual, ancho: anchoFilaActual });
+      }
+
+      filas.forEach((fila, idxFila) => {
+        const yFila = yInicial + idxFila * altoFila;
+        let xCursor = (canvasBase100.width - fila.ancho) / 2;
+
+        fila.items.forEach(item => {
+          const esActivo = !haySeleccion || item.serie.nombre === politicoSeleccionado;
+          const colorItem = esActivo ? item.serie.color : '#cbd5e1';
+
+          rcBase100.line(xCursor, yFila + 9, xCursor + 18, yFila + 9, {
+            stroke: colorItem,
+            strokeWidth: esActivo && haySeleccion ? 4 : 3,
+            roughness: 1.1
+          });
+          rcBase100.circle(xCursor + 9, yFila + 9, esActivo && haySeleccion ? 7 : 6, {
+            fill: colorItem,
+            fillStyle: 'solid',
+            stroke: esActivo ? '#2d3436' : '#94a3b8',
+            strokeWidth: 1.2,
+            roughness: 1.1
+          });
+
+          ctxBase100.textAlign = 'left';
+          ctxBase100.fillStyle = esActivo ? '#1f2937' : '#94a3b8';
+          ctxBase100.fillText(item.serie.nombre, xCursor + 24, yFila + 15);
+
+          hitLeyendaBase100.push({
+            politico: item.serie.nombre,
+            x: xCursor - 4,
+            y: yFila,
+            w: item.anchoItem + 8,
+            h: altoFila - 2
+          });
+
+          xCursor += item.anchoItem + separadorItems;
+        });
+      });
+
+      ctxBase100.restore();
+      return filas.length;
+    }
+
+    function distanciaPuntoASegmento(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      const projX = x1 + t * dx;
+      const projY = y1 + t * dy;
+      return Math.hypot(px - projX, py - projY);
+    }
+
+    function buscarPoliticoEnCoordenada(px, py) {
+      for (const item of hitLeyendaBase100) {
+        if (px >= item.x && px <= item.x + item.w && py >= item.y && py <= item.y + item.h) {
+          return item.politico;
+        }
+      }
+
+      let mejorPolitico = null;
+      let menorDist = Infinity;
+
+      for (const pt of hitPuntosBase100) {
+        const dist = Math.hypot(px - pt.x, py - pt.y);
+        if (dist <= 11 && dist < menorDist) {
+          menorDist = dist;
+          mejorPolitico = pt.politico;
+        }
+      }
+
+      for (const seg of hitSegmentosBase100) {
+        const dist = distanciaPuntoASegmento(px, py, seg.x1, seg.y1, seg.x2, seg.y2);
+        if (dist <= 8 && dist < menorDist) {
+          menorDist = dist;
+          mejorPolitico = seg.politico;
+        }
+      }
+
+      return mejorPolitico;
+    }
+
+    function dibujarGraficoBase100(filtro, provincia) {
+      ctxBase100.clearRect(0, 0, canvasBase100.width, canvasBase100.height);
+      hitPuntosBase100 = [];
+      hitSegmentosBase100 = [];
+      hitLeyendaBase100 = [];
+
+      wrapSelectorProvincia.style.display = filtro === 'patagonia' ? 'inline-flex' : 'none';
+
+      const seriesActivas = obtenerSeriesPoliticosBase100(filtro, provincia);
+      const ambitoLabel = filtro === 'pais'
+        ? 'País (Jurisdicción: Total)'
+        : provincia;
+
+      subtituloBase100.textContent = `Evolución Base 100 por Gestión · ${ambitoLabel}`;
+
+      if (!seriesActivas.length) {
+        actualizarAnalisisBase100(filtro, provincia, []);
+        return;
+      }
+
+      if (politicoSeleccionado && !seriesActivas.some(s => s.nombre === politicoSeleccionado)) {
+        politicoSeleccionado = null;
+      }
+
+      const todosPuntos = seriesActivas.flatMap(s => s.datos);
+      const maxMes = Math.max(...todosPuntos.map(p => p.mes), 1);
+      const todosVar = todosPuntos.map(p => p.variacion);
+      const minVarDato = Math.min(...todosVar, 100);
+      const maxVarDato = Math.max(...todosVar, 100);
+
+      const pasoY = (maxVarDato - minVarDato) > 80 ? 20 : 10;
+      const minEjeY = Math.floor((minVarDato - 4) / pasoY) * pasoY;
+      const maxEjeY = Math.ceil((maxVarDato + 4) / pasoY) * pasoY;
+
+      const margenLateral = 70;
+      const anchoUtilLeyenda = canvasBase100.width - margenLateral * 2;
+      const cantFilasLeyenda = dibujarLeyendaCentradaBase100(seriesActivas, 12, anchoUtilLeyenda);
+
+      const margen = {
+        top: 22 + cantFilasLeyenda * 28 + 18,
+        right: 78,
+        bottom: 58,
+        left: 78
+      };
+      const anchoGrafico = canvasBase100.width - margen.left - margen.right;
+      const altoGrafico = canvasBase100.height - margen.top - margen.bottom;
+
+      const escalaX = (mes) => {
+        if (maxMes <= 1) return margen.left + anchoGrafico / 2;
+        return margen.left + ((mes - 1) / (maxMes - 1)) * anchoGrafico;
+      };
+
+      const escalaY = (variacion) => {
+        return margen.top + altoGrafico - ((variacion - minEjeY) / (maxEjeY - minEjeY)) * altoGrafico;
+      };
+
+      ctxBase100.font = '17px "Patrick Hand", sans-serif';
+      for (let v = minEjeY; v <= maxEjeY; v += pasoY) {
+        const y = escalaY(v);
+        const esBase100 = v === 100;
+
+        if (esBase100) {
+          ctxBase100.save();
+          ctxBase100.beginPath();
+          ctxBase100.setLineDash([5, 5]);
+          ctxBase100.moveTo(margen.left, y);
+          ctxBase100.lineTo(canvasBase100.width - margen.right, y);
+          ctxBase100.strokeStyle = '#94a3b8';
+          ctxBase100.lineWidth = 1.4;
+          ctxBase100.stroke();
+          ctxBase100.restore();
+        } else if (v > minEjeY) {
+          rcBase100.line(margen.left, y, canvasBase100.width - margen.right, y, {
+            stroke: '#e2e8f0',
+            strokeWidth: 1,
+            roughness: 0.7
+          });
+        }
+
+        ctxBase100.textAlign = 'right';
+        ctxBase100.fillStyle = esBase100 ? '#334155' : '#2d3436';
+        ctxBase100.fillText(String(v), margen.left - 12, y + 5);
+      }
+
+      rcBase100.line(margen.left, margen.top, margen.left, margen.top + altoGrafico, {
+        stroke: '#2d3436',
+        strokeWidth: 2.4,
+        roughness: 1.4
+      });
+      rcBase100.line(margen.left, margen.top + altoGrafico, canvasBase100.width - margen.right, margen.top + altoGrafico, {
+        stroke: '#2d3436',
+        strokeWidth: 2.4,
+        roughness: 1.4
+      });
+
+      const pasoMes = maxMes <= 18 ? 1 : maxMes <= 36 ? 3 : maxMes <= 60 ? 6 : 12;
+      ctxBase100.font = '16px "Patrick Hand", sans-serif';
+      ctxBase100.textAlign = 'center';
+      ctxBase100.fillStyle = '#2d3436';
+
+      for (let m = 1; m <= maxMes; m++) {
+        if (m === 1 || m === maxMes || m % pasoMes === 0) {
+          const x = escalaX(m);
+          rcBase100.line(x, margen.top + altoGrafico, x, margen.top + altoGrafico + 6, {
+            stroke: '#2d3436',
+            strokeWidth: 1.5,
+            roughness: 1
+          });
+          ctxBase100.fillText(`M${m}`, x, margen.top + altoGrafico + 26);
+        }
+      }
+
+      const haySeleccion = Boolean(politicoSeleccionado);
+      const etiquetasFinales = [];
+
+      const seriesOrdenadasDibujo = haySeleccion
+        ? [
+            ...seriesActivas.filter(s => s.nombre !== politicoSeleccionado),
+            ...seriesActivas.filter(s => s.nombre === politicoSeleccionado)
+          ]
+        : seriesActivas;
+
+      seriesOrdenadasDibujo.forEach(serie => {
+        const esDestacada = !haySeleccion || serie.nombre === politicoSeleccionado;
+        const colorLinea = esDestacada ? serie.color : '#cbd5e1';
+        const anchoLinea = haySeleccion ? (esDestacada ? 4.2 : 2) : 2.8;
+
+        const pts = serie.datos.map(d => ({
+          x: escalaX(d.mes),
+          y: escalaY(d.variacion),
+          mes: d.mes,
+          fecha: d.fecha,
+          valor: d.valor,
+          variacion: d.variacion
+        }));
+
+        ctxBase100.save();
+        ctxBase100.globalAlpha = esDestacada ? 1 : 0.65;
+        ctxBase100.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctxBase100.moveTo(pt.x, pt.y);
+          else ctxBase100.lineTo(pt.x, pt.y);
+        });
+        ctxBase100.strokeStyle = colorLinea;
+        ctxBase100.lineWidth = anchoLinea;
+        ctxBase100.lineJoin = 'round';
+        ctxBase100.stroke();
+        ctxBase100.restore();
+
+        for (let i = 0; i < pts.length - 1; i++) {
+          hitSegmentosBase100.push({
+            politico: serie.nombre,
+            x1: pts[i].x,
+            y1: pts[i].y,
+            x2: pts[i + 1].x,
+            y2: pts[i + 1].y
+          });
+        }
+
+        pts.forEach(pt => {
+          hitPuntosBase100.push({
+            x: pt.x,
+            y: pt.y,
+            jurisdiccion: serie.jurisdiccion,
+            politico: serie.nombre,
+            mes: pt.mes,
+            fecha: pt.fecha,
+            valor: pt.valor,
+            variacion: pt.variacion
+          });
+        });
+
+        const ptIni = pts[0];
+        const ptFin = pts[pts.length - 1];
+        if (ptIni && ptFin) {
+          rcBase100.circle(ptIni.x, ptIni.y, esDestacada && haySeleccion ? 7 : 6, {
+            fill: colorLinea,
+            fillStyle: 'solid',
+            stroke: esDestacada ? '#2d3436' : '#94a3b8',
+            strokeWidth: 1.3,
+            roughness: 1.1
+          });
+          rcBase100.circle(ptFin.x, ptFin.y, esDestacada && haySeleccion ? 8.5 : 7, {
+            fill: colorLinea,
+            fillStyle: 'solid',
+            stroke: esDestacada ? '#2d3436' : '#94a3b8',
+            strokeWidth: 1.4,
+            roughness: 1.1
+          });
+          etiquetasFinales.push({
+            x: ptFin.x + 8,
+            y: ptFin.y + 4,
+            texto: formatearDecimal(ptFin.variacion),
+            destacada: esDestacada
+          });
+        }
+      });
+
+      etiquetasFinales.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < etiquetasFinales.length; i++) {
+        if (etiquetasFinales[i].y - etiquetasFinales[i - 1].y < 16) {
+          etiquetasFinales[i].y = etiquetasFinales[i - 1].y + 16;
+        }
+      }
+      etiquetasFinales.forEach(et => {
+        ctxBase100.save();
+        ctxBase100.font = et.destacada && haySeleccion
+          ? 'bold 15px "Patrick Hand", sans-serif'
+          : '14px "Patrick Hand", sans-serif';
+        ctxBase100.textAlign = 'left';
+        ctxBase100.fillStyle = et.destacada ? '#111827' : '#94a3b8';
+        ctxBase100.fillText(et.texto, et.x, et.y);
+        ctxBase100.restore();
+      });
+
+      actualizarAnalisisBase100(filtro, provincia, seriesActivas);
+    }
+
+    canvasBase100.addEventListener('click', (e) => {
+      const pos = obtenerCoordCanvas(canvasBase100, e);
+      const politicoClic = buscarPoliticoEnCoordenada(pos.x, pos.y);
+
+      if (politicoClic) {
+        politicoSeleccionado = politicoSeleccionado === politicoClic ? null : politicoClic;
+      } else if (politicoSeleccionado !== null) {
+        politicoSeleccionado = null;
+      } else {
+        return;
+      }
+
+      dibujarGraficoBase100(filtroBase100, provinciaBase100);
+    });
+
+    canvasBase100.addEventListener('mousemove', (e) => {
+      const pos = obtenerCoordCanvas(canvasBase100, e);
+
+      const sobreLeyenda = hitLeyendaBase100.some(
+        item => pos.x >= item.x && pos.x <= item.x + item.w && pos.y >= item.y && pos.y <= item.y + item.h
+      );
+      if (sobreLeyenda) {
+        canvasBase100.style.cursor = 'pointer';
+        ocultarTooltip();
+        return;
+      }
+
+      let encontrado = null;
+      let menorDist = Infinity;
+
+      for (const item of hitPuntosBase100) {
+        const dist = Math.hypot(pos.x - item.x, pos.y - item.y);
+        if (dist <= 13 && dist < menorDist) {
+          menorDist = dist;
+          encontrado = item;
+        }
+      }
+
+      if (encontrado) {
+        canvasBase100.style.cursor = 'pointer';
+        const extraFecha = encontrado.fecha ? ` (${encontrado.fecha})` : '';
+        const extraEmp = encontrado.valor !== null && encontrado.valor !== undefined
+          ? ` · ${formatearNumero(encontrado.valor)} empresas`
+          : '';
+        mostrarTooltip(
+          e,
+          `${encontrado.politico} — ${encontrado.jurisdiccion}`,
+          `Mes ${encontrado.mes}${extraFecha}: <strong>${formatearDecimal(encontrado.variacion)}</strong>${extraEmp}`
+        );
+      } else {
+        const sobreSegmento = hitSegmentosBase100.some(
+          seg => distanciaPuntoASegmento(pos.x, pos.y, seg.x1, seg.y1, seg.x2, seg.y2) <= 8
+        );
+        canvasBase100.style.cursor = sobreSegmento ? 'pointer' : 'default';
+        ocultarTooltip();
+      }
+    });
+
+    canvasBase100.addEventListener('mouseleave', ocultarTooltip);
+
+    document.querySelectorAll('.btn-filtro-base100').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-filtro-base100').forEach(b => b.classList.remove('activo'));
+        this.classList.add('activo');
+        ocultarTooltip();
+        politicoSeleccionado = null;
+        filtroBase100 = this.getAttribute('data-filtro-base100');
+        dibujarGraficoBase100(filtroBase100, provinciaBase100);
+      });
+    });
+
+    selectProvinciaBase100.addEventListener('change', function () {
+      ocultarTooltip();
+      politicoSeleccionado = null;
+      provinciaBase100 = this.value;
+      dibujarGraficoBase100(filtroBase100, provinciaBase100);
+    });
+
+    try {
+      await Promise.all([cargarEmpresasCSV(), cargarEmpresasPresidenteCSV()]);
+    } catch (err) {
+      seccionEmpresas.insertAdjacentHTML(
+        'afterbegin',
+        `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo CSV: ${err.message}. Verificá que existan <strong>Datos/Empresas/Empresas.csv</strong> y <strong>Datos/Empresas/EmpresasPresidente.csv</strong> y que abras la página desde un servidor local.</p></div>`
+      );
+    }
+
     dibujarGraficoEmpresas(modoEmpresas);
+    dibujarGraficoBase100(filtroBase100, provinciaBase100);
   })();
 </script>
