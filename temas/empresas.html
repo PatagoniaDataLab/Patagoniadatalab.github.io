@@ -16,7 +16,7 @@
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     border: 2px solid #222;
-    max-width: 1060px;
+    max-width: 1180px;
     width: 100%;
     box-sizing: border-box;
     text-align: center;
@@ -44,6 +44,7 @@
   .brush-contenedor {
     margin: 6px auto 4px auto;
     width: 100%;
+    max-width: 1056px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -52,7 +53,7 @@
 
   .brush-barra-info {
     width: 100%;
-    max-width: 820px;
+    max-width: 902px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -96,11 +97,19 @@
 
   .controles-ramas {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .fila-controles-ramas {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 10px;
   }
 
   .filtros-empresas,
@@ -112,6 +121,7 @@
     gap: 8px;
   }
 
+  .btn-filtro-metrica,
   .btn-filtro-empresas,
   .btn-filtro-base100 {
     border: 1.5px solid #2d3436;
@@ -125,11 +135,13 @@
     transition: all 0.15s ease;
   }
 
+  .btn-filtro-metrica:hover,
   .btn-filtro-empresas:hover,
   .btn-filtro-base100:hover {
     background: #eef2f6;
   }
 
+  .btn-filtro-metrica.activo,
   .btn-filtro-empresas.activo,
   .btn-filtro-base100.activo {
     background: #5c9292;
@@ -227,27 +239,34 @@
 <div id="tooltipRough"></div>
 
 <div class="seccion-rough" id="seccionEmpresas">
-  <!-- 1. EVOLUCIÓN DE CANTIDAD DE EMPRESAS (EMPRESAS.CSV) -->
+  <!-- 1. EVOLUCIÓN DE CANTIDAD DE EMPRESAS (EMPRESASPROVINCIAS.CSV) -->
   <div class="tarjeta">
     <h1>Evolución de Cantidad de Empresas</h1>
-    <p class="subtitulo-grafico" id="subtituloEmpresas">Cargando datos de Empresas.csv...</p>
+    <p class="subtitulo-grafico" id="subtituloEmpresas">Cargando datos de EmpresasProvincias.csv...</p>
 
     <div class="controles-ramas">
-      <div class="filtros-empresas" id="filtrosEmpresas">
-        <button type="button" class="btn-filtro-empresas activo" data-modo-empresas="patagonia">Patagonia</button>
-        <button type="button" class="btn-filtro-empresas" data-modo-empresas="total">Total país</button>
-        <button type="button" class="btn-filtro-empresas" data-modo-empresas="todas">Todas las jurisdicciones</button>
+      <div class="fila-controles-ramas" id="filtrosMetricaEmpresas">
+        <button type="button" class="btn-filtro-metrica activo" data-metrica-empresas="nominal">Cantidades Nominales</button>
+        <button type="button" class="btn-filtro-metrica" data-metrica-empresas="percapita">Cada 1.000 hab.</button>
+      </div>
+
+      <div class="fila-controles-ramas">
+        <div class="filtros-empresas" id="filtrosEmpresas">
+          <button type="button" class="btn-filtro-empresas activo" data-modo-empresas="patagonia">Patagonia</button>
+          <button type="button" class="btn-filtro-empresas" data-modo-empresas="total">Total país</button>
+          <button type="button" class="btn-filtro-empresas" data-modo-empresas="todas">Todas las jurisdicciones</button>
+        </div>
       </div>
     </div>
 
-    <canvas id="graficoEmpresasLineas" width="960" height="530"></canvas>
+    <canvas id="graficoEmpresasLineas" width="1056" height="520"></canvas>
 
     <div class="brush-contenedor">
       <div class="brush-barra-info">
         <span id="textoRangoBrush">Período: —</span>
         <button type="button" class="btn-reset-brush" id="btnResetLineaTiempo">Ver todo</button>
       </div>
-      <canvas id="brushEmpresas" width="960" height="68" title="Arrastrá los bordes o el área sombreada para elegir el período"></canvas>
+      <canvas id="brushEmpresas" width="1056" height="68" title="Arrastrá los bordes o el área sombreada para elegir el período"></canvas>
     </div>
 
     <p class="analisis-grafico" id="analisisEmpresas"></p>
@@ -259,24 +278,26 @@
     <p class="subtitulo-grafico" id="subtituloBase100">Evolución Base 100 por Gestión</p>
 
     <div class="controles-ramas">
-      <div class="filtros-base100" id="filtrosBase100">
-        <button type="button" class="btn-filtro-base100 activo" data-filtro-base100="patagonia">Patagonia</button>
-        <button type="button" class="btn-filtro-base100" data-filtro-base100="pais">País</button>
-      </div>
+      <div class="fila-controles-ramas">
+        <div class="filtros-base100" id="filtrosBase100">
+          <button type="button" class="btn-filtro-base100 activo" data-filtro-base100="patagonia">Patagonia</button>
+          <button type="button" class="btn-filtro-base100" data-filtro-base100="pais">País</button>
+        </div>
 
-      <label class="selector-provincia-wrap" id="wrapSelectorProvincia" for="selectProvinciaBase100">
-        <span>Provincia:</span>
-        <select id="selectProvinciaBase100" class="selector-provincia">
-          <option value="Santa Cruz">Santa Cruz</option>
-          <option value="Chubut">Chubut</option>
-          <option value="Neuquén">Neuquén</option>
-          <option value="Río Negro">Río Negro</option>
-          <option value="Tierra del Fuego">Tierra del Fuego</option>
-        </select>
-      </label>
+        <label class="selector-provincia-wrap" id="wrapSelectorProvincia" for="selectProvinciaBase100">
+          <span>Provincia:</span>
+          <select id="selectProvinciaBase100" class="selector-provincia">
+            <option value="Santa Cruz">Santa Cruz</option>
+            <option value="Chubut">Chubut</option>
+            <option value="Neuquén">Neuquén</option>
+            <option value="Río Negro">Río Negro</option>
+            <option value="Tierra del Fuego">Tierra del Fuego</option>
+          </select>
+        </label>
+      </div>
     </div>
 
-    <canvas id="graficoEmpresasBase100" width="960" height="560"></canvas>
+    <canvas id="graficoEmpresasBase100" width="1056" height="560"></canvas>
     <p class="analisis-grafico" id="analisisBase100"></p>
   </div>
 
@@ -361,6 +382,11 @@
       return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     }
 
+    function formatearCadaMil(num) {
+      if (!Number.isFinite(num)) return '—';
+      return num.toFixed(1).replace('.', ',');
+    }
+
     function formatearDiferenciaEntera(num) {
       const entero = Math.round(num);
       const signo = entero > 0 ? '+' : entero < 0 ? '-' : '';
@@ -383,7 +409,7 @@
 
     function parsearValorNumerico(raw) {
       const str = String(raw ?? '').replace('%', '').trim();
-      if (!str) return NaN;
+      if (!str || str === '-' || str.toLowerCase() === 'na' || str.toLowerCase() === 'nan') return NaN;
       let limpio = str;
       if (limpio.includes(',') && limpio.includes('.')) {
         limpio = limpio.replace(/\./g, '').replace(',', '.');
@@ -407,7 +433,7 @@
         const celdas = linea.split(sep);
         const fila = {};
         encabezados.forEach((col, i) => {
-          fila[col] = (celdas[i] || '').trim();
+          if (col) fila[col] = (celdas[i] || '').trim();
         });
         return fila;
       });
@@ -433,7 +459,7 @@
     ];
 
     // =========================================================
-    // 1. GRÁFICO SUPERIOR: EMPRESAS.CSV + BRUSH DE LÍNEA DE TIEMPO
+    // 1. GRÁFICO SUPERIOR: EMPRESASPROVINCIAS.CSV
     // =========================================================
     const canvasEmpresas = document.getElementById('graficoEmpresasLineas');
     const ctxEmpresas = canvasEmpresas.getContext('2d');
@@ -450,103 +476,227 @@
     const datosEmpresas = {
       fechas: [],
       porJurisdiccion: {},
-      totalPais: []
+      poblacionPorJurisdiccion: {},
+      percapitaPorJurisdiccion: {},
+      politicoPorJurisdiccion: {},
+      totalPais: [],
+      poblacionTotalPais: [],
+      percapitaTotalPais: [],
+      politicoTotalPais: []
     };
 
     let idxInicioLT = 0;
     let idxFinLT = 0;
 
+    const MAPA_MESES_CORTO = {
+      ene: 'Ene', feb: 'Feb', mar: 'Mar', abr: 'Abr',
+      may: 'May', jun: 'Jun', jul: 'Jul', ago: 'Ago',
+      sep: 'Sep', sept: 'Sep', oct: 'Oct', nov: 'Nov', dic: 'Dic'
+    };
+
     function formatearFechaEmpresas(str) {
       if (!str) return '';
-      const [mes, anio] = str.split('/');
-      if (!anio) return str;
-      const mapaMes = {
-        enero: 'Ene', febrero: 'Feb', marzo: 'Mar', abril: 'Abr',
-        mayo: 'May', junio: 'Jun', julio: 'Jul', agosto: 'Ago',
-        septiembre: 'Sep', octubre: 'Oct', noviembre: 'Nov', diciembre: 'Dic'
-      };
-      return `${mapaMes[mes.toLowerCase()] || mes.slice(0, 3)} ${anio}`;
+      const limpio = str.trim();
+      if (limpio.includes('/')) {
+        const [mes, anio] = limpio.split('/');
+        if (!anio) return limpio;
+        const mapaMes = {
+          enero: 'Ene', febrero: 'Feb', marzo: 'Mar', abril: 'Abr',
+          mayo: 'May', junio: 'Jun', julio: 'Jul', agosto: 'Ago',
+          septiembre: 'Sep', octubre: 'Oct', noviembre: 'Nov', diciembre: 'Dic'
+        };
+        return `${mapaMes[mes.toLowerCase()] || mes.slice(0, 3)} ${anio}`;
+      }
+      if (limpio.includes('-')) {
+        const [mes, anioCorto] = limpio.split('-');
+        const mesFmt = MAPA_MESES_CORTO[mes.toLowerCase()] || mes.slice(0, 3);
+        const yy = parseInt(anioCorto, 10);
+        const yyyy = Number.isFinite(yy) ? (yy >= 90 ? 1900 + yy : 2000 + yy) : anioCorto;
+        return `${mesFmt} ${yyyy}`;
+      }
+      return limpio;
     }
 
-    async function cargarEmpresasCSV() {
-      const resp = await fetch('Datos/Empresas/Empresas.csv');
-      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empresas/Empresas.csv');
+    function formatearValorEmpresas(val, metrica) {
+      return metrica === 'percapita' ? formatearCadaMil(val) : formatearNumero(val);
+    }
+
+    function detectarNombreJurisPais(jurisdicciones) {
+      const candidatos = ['Pais', 'País', 'Total país', 'Total Pais', 'Total'];
+      for (const c of candidatos) {
+        if (jurisdicciones.includes(c)) return c;
+      }
+      return jurisdicciones.find(j => /^(total|pa[ií]s)/i.test(j.trim())) || null;
+    }
+
+    async function cargarEmpresasProvinciasCSV() {
+      const resp = await fetch('Datos/Empresas/EmpresasProvincias.csv');
+      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empresas/EmpresasProvincias.csv');
       const texto = await resp.text();
       const filas = parsearCSV(texto);
       if (!filas.length) return;
 
       const fechasSet = new Set();
       const tempJuris = {};
-      const tempTotales = {};
+      const tempPob = {};
+      const tempPol = {};
 
       filas.forEach(fila => {
         const juris = (fila['Jurisdicción'] || fila['Jurisdiccion'] || '').trim();
-        const fecha = (fila['Atributo'] || '').trim();
+        const fecha = (fila['Fecha'] || fila['Atributo'] || '').trim();
         const val = parsearValorNumerico(fila['Valor']);
+        const pob = parsearValorNumerico(fila['poblacion'] || fila['Poblacion'] || fila['Población']);
+        const pol = (fila['Politico'] || fila['politico'] || fila['Político'] || '').trim();
         if (!juris || !fecha || !Number.isFinite(val)) return;
 
         fechasSet.add(fecha);
         if (!tempJuris[juris]) tempJuris[juris] = {};
+        if (!tempPob[juris]) tempPob[juris] = {};
+        if (!tempPol[juris]) tempPol[juris] = {};
+
         tempJuris[juris][fecha] = val;
-        tempTotales[fecha] = (tempTotales[fecha] || 0) + val;
+        if (Number.isFinite(pob) && pob > 0) {
+          tempPob[juris][fecha] = pob;
+        }
+        if (pol) {
+          tempPol[juris][fecha] = pol;
+        }
       });
 
       const fechasOrdenadas = Array.from(fechasSet);
       datosEmpresas.fechas = fechasOrdenadas;
       datosEmpresas.porJurisdiccion = {};
+      datosEmpresas.poblacionPorJurisdiccion = {};
+      datosEmpresas.percapitaPorJurisdiccion = {};
+      datosEmpresas.politicoPorJurisdiccion = {};
+
       Object.entries(tempJuris).forEach(([juris, mapaFechas]) => {
-        datosEmpresas.porJurisdiccion[juris] = fechasOrdenadas.map(f => mapaFechas[f] ?? 0);
+        const arrVal = fechasOrdenadas.map(f => mapaFechas[f] ?? null);
+        const arrPob = fechasOrdenadas.map(f => tempPob[juris]?.[f] ?? null);
+        const arrPol = fechasOrdenadas.map(f => tempPol[juris]?.[f] ?? '');
+        const arrCadaMil = fechasOrdenadas.map((f, idx) => {
+          const v = arrVal[idx];
+          const p = arrPob[idx];
+          return Number.isFinite(v) && Number.isFinite(p) && p > 0 ? (v / p) * 1000 : null;
+        });
+
+        datosEmpresas.porJurisdiccion[juris] = arrVal;
+        datosEmpresas.poblacionPorJurisdiccion[juris] = arrPob;
+        datosEmpresas.percapitaPorJurisdiccion[juris] = arrCadaMil;
+        datosEmpresas.politicoPorJurisdiccion[juris] = arrPol;
       });
-      datosEmpresas.totalPais = fechasOrdenadas.map(f => tempTotales[f] ?? 0);
+
+      const clavePais = detectarNombreJurisPais(Object.keys(datosEmpresas.porJurisdiccion));
+      if (clavePais) {
+        datosEmpresas.totalPais = [...datosEmpresas.porJurisdiccion[clavePais]];
+        datosEmpresas.poblacionTotalPais = [...datosEmpresas.poblacionPorJurisdiccion[clavePais]];
+        datosEmpresas.percapitaTotalPais = [...datosEmpresas.percapitaPorJurisdiccion[clavePais]];
+        datosEmpresas.politicoTotalPais = [...datosEmpresas.politicoPorJurisdiccion[clavePais]];
+      } else {
+        datosEmpresas.totalPais = fechasOrdenadas.map((f, idx) => {
+          let suma = 0;
+          let tiene = false;
+          Object.entries(datosEmpresas.porJurisdiccion).forEach(([j, arr]) => {
+            if (j.toLowerCase() !== 'sin datos' && Number.isFinite(arr[idx])) {
+              suma += arr[idx];
+              tiene = true;
+            }
+          });
+          return tiene ? suma : null;
+        });
+        datosEmpresas.poblacionTotalPais = fechasOrdenadas.map((f, idx) => {
+          let suma = 0;
+          let tiene = false;
+          Object.entries(datosEmpresas.poblacionPorJurisdiccion).forEach(([j, arr]) => {
+            if (j.toLowerCase() !== 'sin datos' && Number.isFinite(arr[idx]) && arr[idx] > 0) {
+              suma += arr[idx];
+              tiene = true;
+            }
+          });
+          return tiene ? suma : null;
+        });
+        datosEmpresas.percapitaTotalPais = fechasOrdenadas.map((f, idx) => {
+          const v = datosEmpresas.totalPais[idx];
+          const p = datosEmpresas.poblacionTotalPais[idx];
+          return Number.isFinite(v) && Number.isFinite(p) && p > 0 ? (v / p) * 1000 : null;
+        });
+        datosEmpresas.politicoTotalPais = fechasOrdenadas.map(() => '');
+      }
 
       idxInicioLT = 0;
       idxFinLT = Math.max(0, fechasOrdenadas.length - 1);
     }
 
+    let metricaEmpresas = 'nominal';
     let modoEmpresas = 'patagonia';
     let jurisdiccionSeleccionada = null;
     let hitPuntosEmpresas = [];
     let hitSegmentosEmpresas = [];
     let hitLeyendaEmpresas = [];
+    let periodosPoliticosActuales = [];
 
     function obtenerRangoEmpresas() {
       if (!datosEmpresas.fechas.length) {
-        return { fechas: [], totalPais: [], porJurisdiccion: {} };
+        return {
+          fechas: [],
+          totalPais: [],
+          percapitaTotalPais: [],
+          politicoTotalPais: [],
+          porJurisdiccion: {},
+          percapitaPorJurisdiccion: {},
+          politicoPorJurisdiccion: {}
+        };
       }
       const start = Math.max(0, Math.min(idxInicioLT, idxFinLT));
       const end = Math.min(datosEmpresas.fechas.length - 1, Math.max(idxInicioLT, idxFinLT)) + 1;
 
       const porJurisFiltrado = {};
+      const percJurisFiltrado = {};
+      const polJurisFiltrado = {};
       Object.entries(datosEmpresas.porJurisdiccion).forEach(([juris, arr]) => {
         porJurisFiltrado[juris] = arr.slice(start, end);
+        percJurisFiltrado[juris] = (datosEmpresas.percapitaPorJurisdiccion[juris] || []).slice(start, end);
+        polJurisFiltrado[juris] = (datosEmpresas.politicoPorJurisdiccion[juris] || []).slice(start, end);
       });
 
       return {
         fechas: datosEmpresas.fechas.slice(start, end),
         totalPais: datosEmpresas.totalPais.slice(start, end),
-        porJurisdiccion: porJurisFiltrado
+        percapitaTotalPais: datosEmpresas.percapitaTotalPais.slice(start, end),
+        politicoTotalPais: datosEmpresas.politicoTotalPais.slice(start, end),
+        porJurisdiccion: porJurisFiltrado,
+        percapitaPorJurisdiccion: percJurisFiltrado,
+        politicoPorJurisdiccion: polJurisFiltrado
       };
     }
 
-    function construirSeriesEmpresas(modo, source) {
+    function esJurisdiccionEspecial(nombre) {
+      const low = String(nombre || '').trim().toLowerCase();
+      return low === 'sin datos' || low === 'pais' || low === 'país' || low.startsWith('total');
+    }
+
+    function construirSeriesEmpresas(modo, source, metrica = metricaEmpresas) {
       if (!source.fechas.length) return [];
+      const esPerc = metrica === 'percapita';
 
       if (modo === 'total') {
-        return [{ nombre: 'Total país', datos: source.totalPais, color: '#2d3436' }];
+        const datos = esPerc ? source.percapitaTotalPais : source.totalPais;
+        return [{ nombre: 'Total país', datos, color: '#1f8a5b' }];
       }
 
       if (modo === 'patagonia') {
         return provinciasPatagonia
-          .filter(p => source.porJurisdiccion[p])
-          .map((p, idx) => ({
+          .filter(p => (esPerc ? source.percapitaPorJurisdiccion[p] : source.porJurisdiccion[p]))
+          .map((p) => ({
             nombre: p,
-            datos: source.porJurisdiccion[p],
-            color: coloresPatagonia[p] || paletaExtra[idx % paletaExtra.length]
+            datos: esPerc ? source.percapitaPorJurisdiccion[p] : source.porJurisdiccion[p],
+            color: coloresPatagonia[p] || '#0984e3'
           }));
       }
 
-      return Object.entries(source.porJurisdiccion)
-        .filter(([juris]) => juris.toLowerCase() !== 'sin datos')
+      const fuenteDict = esPerc ? source.percapitaPorJurisdiccion : source.porJurisdiccion;
+      return Object.entries(fuenteDict)
+        .filter(([juris]) => !esJurisdiccionEspecial(juris))
         .map(([juris, datos], idx) => ({
           nombre: juris,
           datos,
@@ -554,63 +704,229 @@
         }));
     }
 
-    function actualizarAnalisisEmpresas(modo, rango) {
+    function partirNombreEnLineas(nombre, maxAncho, maxLineas = 2) {
+      const palabras = String(nombre || '').trim().split(/\s+/).filter(Boolean);
+      if (!palabras.length) return [];
+      if (palabras.length === 1) return [palabras[0]];
+
+      const lineas = [];
+      let actual = '';
+
+      for (const palabra of palabras) {
+        const prueba = actual ? `${actual} ${palabra}` : palabra;
+        if (!actual || ctxEmpresas.measureText(prueba).width <= maxAncho) {
+          actual = prueba;
+        } else {
+          lineas.push(actual);
+          actual = palabra;
+        }
+      }
+      if (actual) lineas.push(actual);
+
+      if (lineas.length <= maxLineas) return lineas;
+
+      const fijadas = lineas.slice(0, maxLineas - 1);
+      fijadas.push(lineas.slice(maxLineas - 1).join(' '));
+      return fijadas;
+    }
+
+    function construirPeriodosPoliticos(politicosArr, fechasArr, xInicio, xFin, anchoGrafico) {
+      const n = fechasArr.length;
+      if (!n || !politicosArr || politicosArr.length !== n) return [];
+
+      const segmentos = [];
+      let actual = null;
+
+      for (let i = 0; i < n; i++) {
+        const pol = (politicosArr[i] || '').trim();
+        if (!pol) {
+          if (actual) {
+            actual.endIdx = i - 1;
+            segmentos.push(actual);
+            actual = null;
+          }
+          continue;
+        }
+        if (!actual || actual.nombre !== pol) {
+          if (actual) {
+            actual.endIdx = i - 1;
+            segmentos.push(actual);
+          }
+          actual = {
+            nombre: pol,
+            startIdx: i,
+            endIdx: i
+          };
+        } else {
+          actual.endIdx = i;
+        }
+      }
+      if (actual) {
+        segmentos.push(actual);
+      }
+
+      const escalaX = (idx) => {
+        if (n <= 1) return xInicio + anchoGrafico / 2;
+        return xInicio + (idx / (n - 1)) * anchoGrafico;
+      };
+
+      return segmentos.map((seg, sIdx) => {
+        const left = seg.startIdx === 0
+          ? xInicio
+          : (escalaX(seg.startIdx - 1) + escalaX(seg.startIdx)) / 2;
+        const right = seg.endIdx === n - 1
+          ? xFin
+          : (escalaX(seg.endIdx) + escalaX(seg.endIdx + 1)) / 2;
+
+        return {
+          nombre: seg.nombre,
+          x1: Math.max(xInicio, left),
+          x2: Math.min(xFin, right),
+          conFondoAlternado: sIdx % 2 === 1,
+          visibleEnFondo: false
+        };
+      });
+    }
+
+    function dibujarFondoPeriodosPoliticos(periodos, margen, anchoGrafico, altoGrafico) {
+      if (!periodos || !periodos.length) return;
+
+      ctxEmpresas.save();
+      periodos.forEach((p, idx) => {
+        const w = Math.max(0, p.x2 - p.x1);
+        if (w <= 0) return;
+
+        if (p.conFondoAlternado) {
+          ctxEmpresas.fillStyle = 'rgba(226, 232, 240, 0.36)';
+          ctxEmpresas.fillRect(p.x1, margen.top, w, altoGrafico);
+        }
+
+        if (idx > 0) {
+          ctxEmpresas.beginPath();
+          ctxEmpresas.setLineDash([4, 4]);
+          ctxEmpresas.moveTo(p.x1, margen.top);
+          ctxEmpresas.lineTo(p.x1, margen.top + altoGrafico);
+          ctxEmpresas.strokeStyle = 'rgba(148, 163, 184, 0.75)';
+          ctxEmpresas.lineWidth = 1.2;
+          ctxEmpresas.stroke();
+          ctxEmpresas.setLineDash([]);
+        }
+
+        const centroX = p.x1 + w / 2;
+        const maxAnchoTexto = Math.max(14, w - 6);
+        const tamFuente = w >= 68 ? 14 : 12.5;
+        const altoLinea = tamFuente + 2;
+
+        ctxEmpresas.font = `${tamFuente}px "Patrick Hand", sans-serif`;
+        ctxEmpresas.textAlign = 'center';
+        ctxEmpresas.fillStyle = '#475569';
+
+        const lineas = partirNombreEnLineas(p.nombre, maxAnchoTexto, 2);
+        const cabeTodo = lineas.length > 0 && lineas.every(ln => ctxEmpresas.measureText(ln).width <= maxAnchoTexto);
+
+        if (cabeTodo && w >= 26) {
+          p.visibleEnFondo = true;
+          lineas.forEach((ln, lIdx) => {
+            const yLinea = margen.top + 16 + lIdx * altoLinea;
+            ctxEmpresas.fillText(ln, centroX, yLinea);
+          });
+        } else {
+          p.visibleEnFondo = false;
+        }
+      });
+      ctxEmpresas.restore();
+    }
+
+    function obtenerPoliticosActivosEnGrafico1(modo, rango) {
+      if (modo === 'total') {
+        return {
+          etiquetaAmbito: 'Total país',
+          politicos: rango.politicoTotalPais
+        };
+      }
+      if (modo === 'patagonia' && jurisdiccionSeleccionada && provinciasPatagonia.includes(jurisdiccionSeleccionada)) {
+        return {
+          etiquetaAmbito: jurisdiccionSeleccionada,
+          politicos: rango.politicoPorJurisdiccion[jurisdiccionSeleccionada] || []
+        };
+      }
+      return null;
+    }
+
+    function actualizarAnalisisEmpresas(modo, rango, metrica = metricaEmpresas) {
       if (!rango.fechas.length) {
-        analisisEmpresasEl.textContent = 'Sin datos disponibles en Empresas.csv.';
+        analisisEmpresasEl.textContent = 'Sin datos disponibles en EmpresasProvincias.csv.';
         return;
       }
 
+      const esPerc = metrica === 'percapita';
       const fInicio = formatearFechaEmpresas(rango.fechas[0]);
       const fFin = formatearFechaEmpresas(rango.fechas[rango.fechas.length - 1]);
+      const unidad = esPerc ? 'empresas cada 1.000 habitantes' : 'empresas';
 
       if (jurisdiccionSeleccionada) {
-        const serieElegida = construirSeriesEmpresas(modo, rango).find(s => s.nombre === jurisdiccionSeleccionada);
+        const serieElegida = construirSeriesEmpresas(modo, rango, metrica).find(s => s.nombre === jurisdiccionSeleccionada);
         if (serieElegida && serieElegida.datos.length) {
-          const ini = serieElegida.datos[0] || 0;
-          const fin = serieElegida.datos[serieElegida.datos.length - 1] || 0;
+          const validos = serieElegida.datos.filter(v => Number.isFinite(v));
+          const ini = validos[0] ?? 0;
+          const fin = validos[validos.length - 1] ?? 0;
           const varPct = ini > 0 ? ((fin - ini) / ini) * 100 : 0;
+          const notaPol = (modo === 'patagonia' && provinciasPatagonia.includes(serieElegida.nombre))
+            ? ' con sus gestiones provinciales marcadas en el fondo.'
+            : '.';
           analisisEmpresasEl.innerHTML =
-            `<strong>Jurisdicción resaltada — ${serieElegida.nombre}:</strong> Entre ${fInicio} y ${fFin}, pasó de <strong>${formatearNumero(ini)}</strong> a <strong>${formatearNumero(fin)}</strong> empresas (<strong>${formatearSignoDecimal(varPct)}</strong>). <em>Hacé clic fuera de la línea o nuevamente sobre la jurisdicción para volver a todas las líneas.</em>`;
+            `<strong>Jurisdicción resaltada — ${serieElegida.nombre} (${esPerc ? 'Cada 1.000 hab.' : 'Nominal'}):</strong> Entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>)${notaPol} <em>Hacé clic fuera de la línea o nuevamente sobre la jurisdicción para volver a todas las líneas.</em>`;
           return;
         }
       }
 
       if (modo === 'total') {
-        const ini = rango.totalPais[0] || 0;
-        const fin = rango.totalPais[rango.totalPais.length - 1] || 0;
+        const arr = esPerc ? rango.percapitaTotalPais : rango.totalPais;
+        const validos = arr.filter(v => Number.isFinite(v));
+        const ini = validos[0] ?? 0;
+        const fin = validos[validos.length - 1] ?? 0;
         const varPct = ini > 0 ? ((fin - ini) / ini) * 100 : 0;
         analisisEmpresasEl.innerHTML =
-          `<strong>Análisis (Total país):</strong> Entre ${fInicio} y ${fFin}, el total nacional pasó de <strong>${formatearNumero(ini)}</strong> a <strong>${formatearNumero(fin)}</strong> empresas (<strong>${formatearSignoDecimal(varPct)}</strong>).`;
+          `<strong>Análisis (Total país · ${esPerc ? 'Cada 1.000 habitantes' : 'Cantidades Nominales'}):</strong> Tomando el dato nacional de <em>EmpresasProvincias.csv</em> entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>), con franjas de gestión presidencial en el fondo.`;
         return;
       }
 
       if (modo === 'patagonia') {
         const resumenPat = provinciasPatagonia
-          .filter(p => rango.porJurisdiccion[p])
+          .filter(p => (esPerc ? rango.percapitaPorJurisdiccion[p] : rango.porJurisdiccion[p]))
           .map(p => {
-            const arr = rango.porJurisdiccion[p];
-            return { nombre: p, ini: arr[0] || 0, fin: arr[arr.length - 1] || 0 };
+            const arr = (esPerc ? rango.percapitaPorJurisdiccion[p] : rango.porJurisdiccion[p]).filter(v => Number.isFinite(v));
+            return { nombre: p, ini: arr[0] ?? 0, fin: arr[arr.length - 1] ?? 0 };
           })
           .sort((a, b) => b.fin - a.fin);
 
         const lider = resumenPat[0];
         const segunda = resumenPat[1];
-        const totPatIni = resumenPat.reduce((s, x) => s + x.ini, 0);
-        const totPatFin = resumenPat.reduce((s, x) => s + x.fin, 0);
-        const varPat = totPatIni > 0 ? ((totPatFin - totPatIni) / totPatIni) * 100 : 0;
 
-        analisisEmpresasEl.innerHTML =
-          `<strong>Análisis (Patagonia):</strong> En conjunto, las cinco provincias pasaron de <strong>${formatearNumero(totPatIni)}</strong> empresas en ${fInicio} a <strong>${formatearNumero(totPatFin)}</strong> en ${fFin} (<strong>${formatearSignoDecimal(varPat)}</strong>). Al cierre encabezan <strong>${lider?.nombre}</strong> (${formatearNumero(lider?.fin || 0)}) y <strong>${segunda?.nombre}</strong> (${formatearNumero(segunda?.fin || 0)}). <em>Tip: hacé clic en una provincia de la leyenda o en su línea para resaltarla.</em>`;
+        if (esPerc) {
+          analisisEmpresasEl.innerHTML =
+            `<strong>Análisis (Patagonia · Cada 1.000 habitantes):</strong> Entre ${fInicio} y ${fFin}, los mayores valores de empresas cada 1.000 habitantes al cierre corresponden a <strong>${lider?.nombre}</strong> (${formatearCadaMil(lider?.fin ?? 0)}) y <strong>${segunda?.nombre}</strong> (${formatearCadaMil(segunda?.fin ?? 0)}). <em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
+        } else {
+          const totPatIni = resumenPat.reduce((s, x) => s + x.ini, 0);
+          const totPatFin = resumenPat.reduce((s, x) => s + x.fin, 0);
+          const varPat = totPatIni > 0 ? ((totPatFin - totPatIni) / totPatIni) * 100 : 0;
+          analisisEmpresasEl.innerHTML =
+            `<strong>Análisis (Patagonia · Cantidades Nominales):</strong> En conjunto, las cinco provincias pasaron de <strong>${formatearNumero(totPatIni)}</strong> empresas en ${fInicio} a <strong>${formatearNumero(totPatFin)}</strong> en ${fFin} (<strong>${formatearSignoDecimal(varPat)}</strong>). Al cierre encabezan <strong>${lider?.nombre}</strong> (${formatearNumero(lider?.fin || 0)}) y <strong>${segunda?.nombre}</strong> (${formatearNumero(segunda?.fin || 0)}). <em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
+        }
         return;
       }
 
-      const todas = Object.entries(rango.porJurisdiccion)
-        .filter(([j]) => j.toLowerCase() !== 'sin datos')
-        .map(([nombre, arr]) => ({ nombre, fin: arr[arr.length - 1] || 0 }))
+      const fuenteDict = esPerc ? rango.percapitaPorJurisdiccion : rango.porJurisdiccion;
+      const todas = Object.entries(fuenteDict)
+        .filter(([j]) => !esJurisdiccionEspecial(j))
+        .map(([nombre, arr]) => {
+          const validos = arr.filter(v => Number.isFinite(v));
+          return { nombre, fin: validos[validos.length - 1] ?? 0 };
+        })
         .sort((a, b) => b.fin - a.fin);
 
       analisisEmpresasEl.innerHTML =
-        `<strong>Análisis (Todas las jurisdicciones):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> del país desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearNumero(todas[0]?.fin || 0)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearNumero(todas[1]?.fin || 0)}). <em>Tip: hacé clic en una jurisdicción o en su línea para resaltarla.</em>`;
+        `<strong>Análisis (Todas las jurisdicciones · ${esPerc ? 'Cada 1.000 habitantes' : 'Cantidades Nominales'}):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearValorEmpresas(todas[0]?.fin ?? 0, metrica)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearValorEmpresas(todas[1]?.fin ?? 0, metrica)}). <em>Tip: hacé clic en una jurisdicción o en su línea para resaltarla.</em>`;
     }
 
     function dibujarLeyendaCentradaEmpresas(seriesActivas, yInicial, anchoTotal, esTodas) {
@@ -712,7 +1028,7 @@
       return mejorJuris;
     }
 
-    const brushGeom = { left: 90, right: 80, top: 8, bottom: 22 };
+    const brushGeom = { left: 95, right: 86, top: 8, bottom: 22 };
     let estadoArrastreBrush = null;
 
     function dibujarBrushEmpresas() {
@@ -742,18 +1058,27 @@
         roughness: 1.1
       });
 
-      const seriesCompletas = construirSeriesEmpresas(modoEmpresas, datosEmpresas);
-      const todosVal = seriesCompletas.flatMap(s => s.datos || []);
-      const maxVal = Math.max(...todosVal, 1);
+      const seriesCompletas = construirSeriesEmpresas(modoEmpresas, datosEmpresas, metricaEmpresas);
+      const todosVal = seriesCompletas.flatMap(s => (s.datos || []).filter(Number.isFinite));
+      const maxVal = Math.max(...todosVal, metricaEmpresas === 'percapita' ? 5 : 1);
 
       seriesCompletas.forEach(serie => {
         ctxBrush.save();
         ctxBrush.beginPath();
+        let started = false;
         serie.datos.forEach((v, idx) => {
+          if (!Number.isFinite(v)) {
+            started = false;
+            return;
+          }
           const x = bLeft + (idx / (n - 1)) * bWidth;
           const y = bBottom - 3 - (v / maxVal) * (bHeight - 6);
-          if (idx === 0) ctxBrush.moveTo(x, y);
-          else ctxBrush.lineTo(x, y);
+          if (!started) {
+            ctxBrush.moveTo(x, y);
+            started = true;
+          } else {
+            ctxBrush.lineTo(x, y);
+          }
         });
         ctxBrush.strokeStyle = serie.color;
         ctxBrush.globalAlpha = 0.55;
@@ -827,7 +1152,7 @@
         estadoArrastreBrush = { tipo: 'new', anchorIdx: idxClic };
         idxInicioLT = idxClic;
         idxFinLT = idxClic;
-        dibujarGraficoEmpresas(modoEmpresas);
+        dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
       }
     });
 
@@ -861,7 +1186,7 @@
         if (idxFinLT === idxInicioLT && idxFinLT < n - 1) idxFinLT += 1;
       }
 
-      dibujarGraficoEmpresas(modoEmpresas);
+      dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
     });
 
     window.addEventListener('mouseup', () => {
@@ -891,7 +1216,7 @@
       if (!datosEmpresas.fechas.length) return;
       idxInicioLT = 0;
       idxFinLT = datosEmpresas.fechas.length - 1;
-      dibujarGraficoEmpresas(modoEmpresas);
+      dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
     });
 
     btnResetLineaTiempo.addEventListener('click', () => {
@@ -899,51 +1224,58 @@
       idxInicioLT = 0;
       idxFinLT = datosEmpresas.fechas.length - 1;
       ocultarTooltip();
-      dibujarGraficoEmpresas(modoEmpresas);
+      dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
     });
 
-    function dibujarGraficoEmpresas(modo) {
+    function dibujarGraficoEmpresas(modo, metrica = metricaEmpresas) {
       ctxEmpresas.clearRect(0, 0, canvasEmpresas.width, canvasEmpresas.height);
       hitPuntosEmpresas = [];
       hitSegmentosEmpresas = [];
       hitLeyendaEmpresas = [];
+      periodosPoliticosActuales = [];
 
+      const esPerc = metrica === 'percapita';
       const rango = obtenerRangoEmpresas();
       const fechas = rango.fechas;
       if (!fechas.length) {
-        subtituloEmpresas.textContent = 'Sin datos disponibles en Empresas.csv';
-        actualizarAnalisisEmpresas(modo, rango);
+        subtituloEmpresas.textContent = 'Sin datos disponibles en EmpresasProvincias.csv';
+        actualizarAnalisisEmpresas(modo, rango, metrica);
         return;
       }
 
       const fInicio = formatearFechaEmpresas(fechas[0]);
       const fFin = formatearFechaEmpresas(fechas[fechas.length - 1]);
+      const etiqMetrica = esPerc ? 'Empresas cada 1.000 habitantes' : 'Serie mensual';
 
       if (modo === 'total') {
-        subtituloEmpresas.textContent = `Total país — Serie mensual (${fInicio} – ${fFin})`;
+        subtituloEmpresas.textContent = `Total país — ${etiqMetrica} (${fInicio} – ${fFin})`;
       } else if (modo === 'todas') {
-        subtituloEmpresas.textContent = `Todas las jurisdicciones — Serie mensual (${fInicio} – ${fFin})`;
+        subtituloEmpresas.textContent = `Todas las jurisdicciones — ${etiqMetrica} (${fInicio} – ${fFin})`;
+      } else if (jurisdiccionSeleccionada && provinciasPatagonia.includes(jurisdiccionSeleccionada)) {
+        subtituloEmpresas.textContent = `Patagonia (${jurisdiccionSeleccionada}) — ${etiqMetrica} (${fInicio} – ${fFin})`;
       } else {
-        subtituloEmpresas.textContent = `Patagonia — Serie mensual (${fInicio} – ${fFin})`;
+        subtituloEmpresas.textContent = `Patagonia — ${etiqMetrica} (${fInicio} – ${fFin})`;
       }
 
-      const seriesActivas = construirSeriesEmpresas(modo, rango);
+      const seriesActivas = construirSeriesEmpresas(modo, rango, metrica);
       if (jurisdiccionSeleccionada && !seriesActivas.some(s => s.nombre === jurisdiccionSeleccionada)) {
         jurisdiccionSeleccionada = null;
       }
 
-      const valores = seriesActivas.flatMap(s => s.datos || []);
-      const maxDato = Math.max(...valores, 1000);
+      const valores = seriesActivas.flatMap(s => (s.datos || []).filter(Number.isFinite));
+      const maxDato = Math.max(...valores, esPerc ? 5 : 1000);
       const maxConMargen = maxDato * 1.08;
 
-      const pasoY = modo === 'total'
-        ? 100000
-        : modo === 'todas'
-          ? 25000
-          : Math.max(1000, Math.ceil((maxConMargen / 5) / 1000) * 1000);
+      const pasoY = esPerc
+        ? Math.max(1, Math.ceil((maxConMargen / 5) / 1) * 1)
+        : (modo === 'total'
+          ? 100000
+          : modo === 'todas'
+            ? 25000
+            : Math.max(1000, Math.ceil((maxConMargen / 5) / 1000) * 1000));
       const maxValor = Math.ceil(maxConMargen / pasoY) * pasoY;
 
-      const margenLateral = 90;
+      const margenLateral = 95;
       const anchoUtilLeyenda = canvasEmpresas.width - margenLateral * 2;
       const { cantFilas, altoFila } = dibujarLeyendaCentradaEmpresas(
         seriesActivas,
@@ -954,12 +1286,24 @@
 
       const margen = {
         top: 24 + cantFilas * altoFila + 18,
-        right: modo === 'todas' ? 42 : 80,
+        right: modo === 'todas' ? 54 : 86,
         bottom: 50,
         left: margenLateral
       };
       const anchoGrafico = canvasEmpresas.width - margen.left - margen.right;
       const altoGrafico = canvasEmpresas.height - margen.top - margen.bottom;
+
+      const infoPoliticosFondo = obtenerPoliticosActivosEnGrafico1(modo, rango);
+      if (infoPoliticosFondo) {
+        periodosPoliticosActuales = construirPeriodosPoliticos(
+          infoPoliticosFondo.politicos,
+          fechas,
+          margen.left,
+          margen.left + anchoGrafico,
+          anchoGrafico
+        );
+        dibujarFondoPeriodosPoliticos(periodosPoliticosActuales, margen, anchoGrafico, altoGrafico);
+      }
 
       ctxEmpresas.font = '18px "Patrick Hand", sans-serif';
       for (let v = 0; v <= maxValor; v += pasoY) {
@@ -973,7 +1317,7 @@
         }
         ctxEmpresas.textAlign = 'right';
         ctxEmpresas.fillStyle = '#2d3436';
-        ctxEmpresas.fillText(formatearNumero(v), margen.left - 12, y + 5);
+        ctxEmpresas.fillText(formatearValorEmpresas(v, metrica), margen.left - 12, y + 5);
       }
 
       rcEmpresas.line(margen.left, margen.top, margen.left, margen.top + altoGrafico, {
@@ -1024,14 +1368,19 @@
         const colorLinea = esDestacada ? serie.color : '#cbd5e1';
         const anchoLinea = haySeleccion
           ? (esDestacada ? 4.2 : 1.8)
-          : (modo === 'todas' ? 2 : 2.8);
+          : (modo === 'total' ? 3.2 : modo === 'todas' ? 2 : 2.8);
 
-        const pts = serie.datos.map((val, i) => ({
-          x: margen.left + pasoX * i,
-          y: margen.top + altoGrafico - (val / maxValor) * altoGrafico,
-          val,
-          fecha: fechas[i]
-        }));
+        const pts = serie.datos
+          .map((val, i) => Number.isFinite(val) ? ({
+            x: margen.left + pasoX * i,
+            y: margen.top + altoGrafico - (val / maxValor) * altoGrafico,
+            val,
+            fecha: fechas[i],
+            politico: infoPoliticosFondo?.politicos?.[i] || ''
+          }) : null)
+          .filter(Boolean);
+
+        if (!pts.length) return;
 
         ctxEmpresas.save();
         ctxEmpresas.globalAlpha = esDestacada ? 1 : 0.65;
@@ -1063,7 +1412,8 @@
               y: pt.y,
               jurisdiccion: serie.nombre,
               fecha: pt.fecha,
-              valor: pt.val
+              valor: pt.val,
+              politico: pt.politico
             });
           }
         });
@@ -1088,7 +1438,7 @@
           etiquetasFinales.push({
             x: ptFin.x + 8,
             y: ptFin.y + 4,
-            texto: formatearNumero(ptFin.val),
+            texto: formatearValorEmpresas(ptFin.val, metrica),
             destacada: esDestacada
           });
         }
@@ -1112,7 +1462,7 @@
       });
 
       dibujarBrushEmpresas();
-      actualizarAnalisisEmpresas(modo, rango);
+      actualizarAnalisisEmpresas(modo, rango, metrica);
     }
 
     canvasEmpresas.addEventListener('click', (e) => {
@@ -1127,7 +1477,7 @@
         return;
       }
 
-      dibujarGraficoEmpresas(modoEmpresas);
+      dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
     });
 
     canvasEmpresas.addEventListener('mousemove', (e) => {
@@ -1159,24 +1509,44 @@
 
       if (encontrado) {
         canvasEmpresas.style.cursor = 'pointer';
-        mostrarTooltip(
-          e,
-          encontrado.jurisdiccion,
-          `${formatearFechaEmpresas(encontrado.fecha)}: <strong>${formatearNumero(encontrado.valor)} empresas</strong>`
-        );
-      } else {
-        const segmentosCandidatos = jurisdiccionSeleccionada
-          ? hitSegmentosEmpresas.filter(seg => seg.jurisdiccion === jurisdiccionSeleccionada)
-          : hitSegmentosEmpresas;
-        const sobreSegmento = segmentosCandidatos.some(
-          seg => distanciaPuntoASegmento(pos.x, pos.y, seg.x1, seg.y1, seg.x2, seg.y2) <= 8
-        );
-        canvasEmpresas.style.cursor = sobreSegmento ? 'pointer' : 'default';
-        ocultarTooltip();
+        const valStr = metricaEmpresas === 'percapita'
+          ? `<strong>${formatearCadaMil(encontrado.valor)}</strong> empresas cada 1.000 habitantes`
+          : `<strong>${formatearNumero(encontrado.valor)} empresas</strong>`;
+        const extraPol = encontrado.politico ? `<br>Gestión: <strong>${encontrado.politico}</strong>` : '';
+        mostrarTooltip(e, encontrado.jurisdiccion, `${formatearFechaEmpresas(encontrado.fecha)}: ${valStr}${extraPol}`);
+        return;
       }
+
+      const periodoOculto = periodosPoliticosActuales.find(
+        p => !p.visibleEnFondo && pos.x >= p.x1 && pos.x <= p.x2
+      );
+      if (periodoOculto) {
+        canvasEmpresas.style.cursor = 'default';
+        mostrarTooltip(e, 'Gestión', `<strong>${periodoOculto.nombre}</strong>`);
+        return;
+      }
+
+      const segmentosCandidatos = jurisdiccionSeleccionada
+        ? hitSegmentosEmpresas.filter(seg => seg.jurisdiccion === jurisdiccionSeleccionada)
+        : hitSegmentosEmpresas;
+      const sobreSegmento = segmentosCandidatos.some(
+        seg => distanciaPuntoASegmento(pos.x, pos.y, seg.x1, seg.y1, seg.x2, seg.y2) <= 8
+      );
+      canvasEmpresas.style.cursor = sobreSegmento ? 'pointer' : 'default';
+      ocultarTooltip();
     });
 
     canvasEmpresas.addEventListener('mouseleave', ocultarTooltip);
+
+    document.querySelectorAll('.btn-filtro-metrica').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-filtro-metrica').forEach(b => b.classList.remove('activo'));
+        this.classList.add('activo');
+        ocultarTooltip();
+        metricaEmpresas = this.getAttribute('data-metrica-empresas');
+        dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
+      });
+    });
 
     document.querySelectorAll('.btn-filtro-empresas').forEach(btn => {
       btn.addEventListener('click', function () {
@@ -1185,7 +1555,7 @@
         ocultarTooltip();
         jurisdiccionSeleccionada = null;
         modoEmpresas = this.getAttribute('data-modo-empresas');
-        dibujarGraficoEmpresas(modoEmpresas);
+        dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
       });
     });
 
@@ -1824,7 +2194,6 @@
 
       lineas.slice(1).forEach(linea => {
         const cols = linea.split(sep);
-        // Ubicamos la celda de fecha para no rompernos si el sector contiene ';' en su nombre
         const idxFec = cols.findIndex((c, i) => i >= 1 && i <= 5 && patronFecha.test(c.trim()));
         if (idxFec < 2 || idxFec + 1 >= cols.length) return;
 
@@ -2163,18 +2532,18 @@
 
     try {
       await Promise.all([
-        cargarEmpresasCSV(),
+        cargarEmpresasProvinciasCSV(),
         cargarEmpresasPresidenteCSV(),
         cargarEmpresasTipoCSV()
       ]);
     } catch (err) {
       seccionEmpresas.insertAdjacentHTML(
         'afterbegin',
-        `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo CSV: ${err.message}. Verificá que existan <strong>Datos/Empresas/Empresas.csv</strong>, <strong>Datos/Empresas/EmpresasPresidente.csv</strong> y <strong>Datos/Empresas/EmpresasTIPO.csv</strong>.</p></div>`
+        `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo CSV: ${err.message}. Verificá que existan <strong>Datos/Empresas/EmpresasProvincias.csv</strong>, <strong>Datos/Empresas/EmpresasPresidente.csv</strong> y <strong>Datos/Empresas/EmpresasTIPO.csv</strong>.</p></div>`
       );
     }
 
-    dibujarGraficoEmpresas(modoEmpresas);
+    dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
     dibujarGraficoBase100(filtroBase100, provinciaBase100);
     renderizarSelectGestionesSectores();
     dibujarGraficosSectores();
