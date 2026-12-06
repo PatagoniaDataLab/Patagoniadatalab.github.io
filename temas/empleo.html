@@ -9,6 +9,13 @@
     padding: 24px 20px 40px 20px;
     background-color: #fdfbf7;
     font-family: 'Patrick Hand', cursive, sans-serif;
+    box-sizing: border-box;
+  }
+
+  .seccion-rough *,
+  .seccion-rough *::before,
+  .seccion-rough *::after {
+    box-sizing: border-box;
   }
 
   .nav-provincias-analisis {
@@ -16,7 +23,7 @@
     top: var(--offset-sticky-provincias);
     z-index: 900;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 10px;
@@ -28,7 +35,21 @@
     border: 2px solid #222;
     max-width: 1020px;
     width: 100%;
-    box-sizing: border-box;
+  }
+
+  .nav-fila-principal,
+  .nav-fila-patagonia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    width: 100%;
+  }
+
+  .nav-fila-patagonia {
+    padding-top: 8px;
+    border-top: 1.5px dashed #cbd5e1;
   }
 
   .nav-provincias-label {
@@ -37,6 +58,7 @@
     margin-right: 4px;
   }
 
+  .btn-nav-ambito,
   .btn-nav-provincia {
     border: 1.5px solid #2d3436;
     background: #fffdfa;
@@ -49,12 +71,14 @@
     transition: all 0.15s ease;
   }
 
+  .btn-nav-ambito:hover,
   .btn-nav-provincia:hover {
     background: #eef2f6;
   }
 
+  .btn-nav-ambito.activo,
   .btn-nav-provincia.activo {
-    background: #2d3436;
+    background: #5c9292;
     border-color: #2d3436;
     color: #ffffff;
   }
@@ -67,7 +91,6 @@
     border: 2px solid #222;
     max-width: 1020px;
     width: 100%;
-    box-sizing: border-box;
     text-align: center;
   }
 
@@ -106,12 +129,13 @@
     color: #0f172a;
   }
 
-  .controles-ramas {
+  .controles-ramas,
+  .controles-ocupacional {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 12px 16px;
     margin-bottom: 18px;
   }
 
@@ -122,7 +146,8 @@
     gap: 8px;
   }
 
-  .selector-ciudad-mt {
+  .selector-ciudad-mt,
+  .selector-ocupacional {
     border: 1.5px solid #2d3436;
     background: #fffdfa;
     color: #2d3436;
@@ -131,7 +156,19 @@
     font-family: 'Patrick Hand', cursive, sans-serif;
     font-size: 16px;
     cursor: pointer;
+  }
+
+  .selector-ciudad-mt {
     margin-bottom: 16px;
+  }
+
+  .etiqueta-filtro-ocup {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    color: #1f2937;
   }
 
   .btn-filtro-rama {
@@ -204,7 +241,7 @@
     line-height: 1.35;
     text-align: left;
     display: none;
-    max-width: 300px;
+    max-width: 320px;
   }
 
   #tooltipRough .tt-titulo {
@@ -217,19 +254,43 @@
 <div id="tooltipRough"></div>
 
 <div class="seccion-rough" id="seccionRough">
-  <!-- NAV DE LAS 5 PROVINCIAS PARA TODO EL ANÁLISIS -->
-  <nav class="nav-provincias-analisis" id="navProvinciasAnalisis" aria-label="Seleccionar provincia para el análisis">
-    <span class="nav-provincias-label">Provincia:</span>
-    <button type="button" class="btn-nav-provincia activo" data-provincia="Santa Cruz">Santa Cruz</button>
-    <button type="button" class="btn-nav-provincia" data-provincia="Chubut">Chubut</button>
-    <button type="button" class="btn-nav-provincia" data-provincia="Neuquén">Neuquén</button>
-    <button type="button" class="btn-nav-provincia" data-provincia="Río Negro">Río Negro</button>
-    <button type="button" class="btn-nav-provincia" data-provincia="Tierra del Fuego">Tierra del Fuego</button>
+  <!-- NAV PATAGONIA / PAÍS CON DESPLEGABLE DE LAS 5 PROVINCIAS -->
+  <nav class="nav-provincias-analisis" id="navProvinciasAnalisis" aria-label="Seleccionar ámbito o provincia para el análisis">
+    <div class="nav-fila-principal">
+      <span class="nav-provincias-label">Ámbito:</span>
+      <button type="button" class="btn-nav-ambito activo" id="btnNavPatagonia" data-ambito="patagonia">Patagonia</button>
+      <button type="button" class="btn-nav-ambito" id="btnNavPais" data-ambito="pais">País</button>
+    </div>
+
+    <div class="nav-fila-patagonia" id="subnavPatagonia">
+      <span class="nav-provincias-label">Provincia:</span>
+      <button type="button" class="btn-nav-provincia activo" data-provincia="Santa Cruz">Santa Cruz</button>
+      <button type="button" class="btn-nav-provincia" data-provincia="Chubut">Chubut</button>
+      <button type="button" class="btn-nav-provincia" data-provincia="Neuquén">Neuquén</button>
+      <button type="button" class="btn-nav-provincia" data-provincia="Río Negro">Río Negro</button>
+      <button type="button" class="btn-nav-provincia" data-provincia="Tierra del Fuego">Tierra del Fuego</button>
+    </div>
   </nav>
 
-  <!-- 0. PRIMER GRÁFICO: EVOLUCIÓN POR RAMA DE ACTIVIDAD (DESDE EMPLEO.CSV) -->
+  <!-- 0. PRIMER GRÁFICO: SITUACIÓN OCUPACIONAL — ÁRBOL (SITUACION OCUPACIONAL.CSV) -->
   <div class="tarjeta">
-    <h1>Evolución por Rama de Actividad</h1>
+    <h1 id="tituloSituacionOcupacional">Situación ocupacional de la población urbana</h1>
+    <p class="subtitulo-grafico" id="subtituloSituacionOcupacional">Cargando datos de Situacion Ocupacional.csv...</p>
+
+    <div class="controles-ocupacional" id="controlesOcupacional">
+      <label class="etiqueta-filtro-ocup" for="selectPeriodoOcupacional">
+        <strong>Período:</strong>
+        <select id="selectPeriodoOcupacional" class="selector-ocupacional"></select>
+      </label>
+    </div>
+
+    <canvas id="graficoSituacionOcupacional" width="960" height="770"></canvas>
+    <p class="analisis-grafico" id="analisisSituacionOcupacional"></p>
+  </div>
+
+  <!-- 1. SEGUNDO GRÁFICO: EVOLUCIÓN POR RAMA DE ACTIVIDAD (DESDE EMPLEO.CSV) -->
+  <div class="tarjeta">
+    <h2>Evolución por Rama de Actividad</h2>
     <p class="subtitulo-grafico" id="subtituloRamas">Cargando datos de Empleo.csv...</p>
 
     <div class="controles-ramas">
@@ -244,15 +305,15 @@
     <p class="analisis-grafico" id="analisisRamas"></p>
   </div>
 
-  <!-- 1. SEGUNDO GRÁFICO: BARRAS LADO A LADO POR SECTOR ECONÓMICO (DESDE EMPLEO.CSV: LOCAL/NOLOCAL) -->
+  <!-- 2. TERCER GRÁFICO: BARRAS LADO A LADO POR SECTOR ECONÓMICO (DESDE EMPLEO.CSV: LOCAL/NOLOCAL) -->
   <div class="tarjeta">
-    <h1>Distribución por Sector Económico</h1>
+    <h2>Distribución por Sector Económico</h2>
     <p class="subtitulo-grafico" id="subtituloLocalNoLocal">Cargando datos de Empleo.csv...</p>
     <canvas id="graficoRough" width="960" height="500"></canvas>
     <p class="analisis-grafico" id="analisisLocalNoLocal"></p>
   </div>
 
-  <!-- 2. TERCER GRÁFICO: DONUTS POR PROVINCIA (DESDE EMPLEO.CSV: TIPO = DONUT) -->
+  <!-- 3. CUARTO GRÁFICO: DONUTS POR PROVINCIA (DESDE EMPLEO.CSV: TIPO = DONUT) -->
   <div class="tarjeta">
     <h2 id="tituloDonuts">Porcentaje de mano de obra no local</h2>
     <p class="subtitulo-grafico" id="subtituloDonuts">Cargando datos de Empleo.csv...</p>
@@ -260,7 +321,7 @@
     <p class="analisis-grafico" id="analisisDonuts"></p>
   </div>
 
-  <!-- 3. CUARTO GRÁFICO: MERCADO DE TRABAJO POR SEXO (DESDE EMPLEO.CSV) -->
+  <!-- 4. QUINTO GRÁFICO: MERCADO DE TRABAJO POR SEXO (DESDE EMPLEO.CSV) -->
   <div class="tarjeta">
     <h2 id="tituloMercadoTrabajo">Mercado de Trabajo</h2>
     <p class="subtitulo-grafico" id="subtituloMercadoTrabajo">Cargando datos de Empleo.csv...</p>
@@ -362,6 +423,15 @@
       return Number.isFinite(num) ? num : 0;
     }
 
+    function normalizarTexto(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function normalizarTituloNoLocal(texto) {
       const limpio = String(texto || '').trim();
       if (!limpio) return 'Porcentaje de mano de obra no local';
@@ -371,6 +441,7 @@
       return limpio;
     }
 
+    const analisisSituacionOcupEl = document.getElementById('analisisSituacionOcupacional');
     const analisisRamasEl = document.getElementById('analisisRamas');
     const analisisLocalNoLocalEl = document.getElementById('analisisLocalNoLocal');
     const analisisDonutsEl = document.getElementById('analisisDonuts');
@@ -407,6 +478,45 @@
     const datosLocalNoLocal = {};
     const datosDonuts = { titulo: 'Porcentaje de mano de obra no local', items: [] };
     const datosMercadoTrabajo = {};
+    const datosSituacionOcupacional = {};
+
+    function crearNodoOcup(titulo, nominal, porcFmt, baseLabel = '', tooltipTitulo = '') {
+      return {
+        titulo,
+        tooltipTitulo: tooltipTitulo || titulo,
+        nominal,
+        nominalFmt: formatearNominalOcup(nominal),
+        porcFmt,
+        baseLabel
+      };
+    }
+
+    const respaldoSituacionOcupacionalPais = {
+      '4° Trim 2025': {
+        estructura: 'pais',
+        poblacion: crearNodoOcup('Población', 43337, '100%'),
+        inactiva: crearNodoOcup('Población Económicamente Inactiva', 22752, '52,5%', 'Población'),
+        activa: crearNodoOcup('Población Económicamente Activa', 20586, '47,5%', 'Población'),
+        ocupados: crearNodoOcup('Ocupados', 19299, '93,7%', 'Población Económicamente Activa'),
+        desocupados: crearNodoOcup('Desocupados', 1287, '6,3%', 'Población Económicamente Activa'),
+        privado: crearNodoOcup('Sector Privado', 16052, '83,2%', 'Ocupados'),
+        publico: crearNodoOcup('Sector Público', 3092, '16,0%', 'Ocupados'),
+        planes: crearNodoOcup('Beneficiarios Planes de Empleo', 155, '0,8%', 'Ocupados'),
+        asalariados: crearNodoOcup('Asalariados', 10422, '64,9%', 'Sector Privado'),
+        patron: crearNodoOcup('Patrón', 703, '4,4%', 'Sector Privado'),
+        ctaPropia: crearNodoOcup('Trabajador por cuenta propia', 4850, '30,2%', 'Sector Privado'),
+        fliar: crearNodoOcup(
+          'Trabajador fliar sin remuneración',
+          77,
+          '0,5%',
+          'Sector Privado',
+          'Trabajador Familiar sin remuneración'
+        ),
+        registrados: crearNodoOcup('Registrados', 5203, '49,9%', 'Asalariados'),
+        noRegistrados: crearNodoOcup('No registrados', 3937, '37,8%', 'Asalariados'),
+        trabajoDom: crearNodoOcup('Trabajo doméstico', 1281, '12,3%', 'Asalariados')
+      }
+    };
 
     function parsearCSV(texto) {
       const textoLimpio = texto.replace(/^\uFEFF/, '');
@@ -434,6 +544,21 @@
       if (palabras.length <= 2) return [texto];
       const mitad = Math.ceil(palabras.length / 2);
       return [palabras.slice(0, mitad).join(' '), palabras.slice(mitad).join(' ')];
+    }
+
+    function resolverAmbitoEnDiccionario(diccionario, ambito, prov) {
+      if (!diccionario) return null;
+      if (ambito === 'pais') {
+        const clavesPais = ['País', 'Pais', 'Total', 'Total país', 'Total Pais', 'Argentina'];
+        for (const c of clavesPais) {
+          if (diccionario[c]) return { clave: c, valor: diccionario[c] };
+        }
+        const match = Object.keys(diccionario).find(k => /^(pais|total|argentina)/i.test(normalizarTexto(k)));
+        return match ? { clave: match, valor: diccionario[match] } : null;
+      }
+      if (diccionario[prov]) return { clave: prov, valor: diccionario[prov] };
+      const matchProv = Object.keys(diccionario).find(k => normalizarTexto(k) === normalizarTexto(prov));
+      return matchProv ? { clave: matchProv, valor: diccionario[matchProv] } : null;
     }
 
     async function cargarEmpleoCSV() {
@@ -529,19 +654,250 @@
         });
     }
 
+    function formatearNominalOcup(num) {
+      if (num === null || num === undefined || !Number.isFinite(num)) return '—';
+      if (Math.abs(num % 1) > 0.001) {
+        return num.toFixed(1).replace('.', ',');
+      }
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatearPorcentualOcup(rawPorc, nominalVal, baseNominalVal) {
+      const txt = String(rawPorc ?? '').trim();
+      if (txt) {
+        return txt.endsWith('%') ? txt : `${txt}%`;
+      }
+      if (Number.isFinite(nominalVal) && Number.isFinite(baseNominalVal) && baseNominalVal > 0) {
+        return `${Math.round((nominalVal / baseNominalVal) * 100)}%`;
+      }
+      return '—';
+    }
+
+    function esClavePais(str) {
+      return /^(pais|total|argentina)/i.test(normalizarTexto(str));
+    }
+
+    function obtenerTooltipTituloOcup(titulo) {
+      return /fliar\s+sin\s+remuneraci[oó]n/i.test(String(titulo || ''))
+        ? 'Trabajador Familiar sin remuneración'
+        : titulo;
+    }
+
+    async function cargarSituacionOcupacionalCSV() {
+      const rutas = [
+        'Situacion Ocupacional.csv',
+        'Datos/Empleo/Situacion Ocupacional.csv'
+      ];
+      let texto = null;
+      for (const ruta of rutas) {
+        try {
+          const r = await fetch(encodeURI(ruta));
+          if (r.ok) {
+            texto = await r.text();
+            break;
+          }
+        } catch (_) {}
+      }
+      if (!texto) throw new Error('No se encontró Situacion Ocupacional.csv');
+
+      const filas = parsearCSV(texto);
+      const grupos = {};
+
+      filas.forEach(fila => {
+        const prov = (fila['Provincia'] || fila['provincia'] || '').trim();
+        const per = (fila['Periodo'] || fila['Período'] || fila['periodo'] || '').trim();
+        const sit = (fila['Situacion'] || fila['Situación'] || fila['situacion'] || '').trim();
+        const tipo = normalizarTexto(fila['Tipo'] || fila['tipo'] || '');
+        const valorRaw = (fila['Valor'] || fila['valor'] || '').trim();
+
+        if (!prov || !per || !sit || !valorRaw) return;
+        if (!grupos[prov]) grupos[prov] = {};
+        if (!grupos[prov][per]) grupos[prov][per] = [];
+
+        grupos[prov][per].push({
+          sit,
+          sitNorm: normalizarTexto(sit),
+          tipo,
+          valorRaw
+        });
+      });
+
+      Object.entries(grupos).forEach(([prov, mapaPeriodos]) => {
+        datosSituacionOcupacional[prov] = {};
+        const esPais = esClavePais(prov);
+
+        Object.entries(mapaPeriodos).forEach(([per, items]) => {
+          const mapaActual = {};
+          let contForm = 0;
+          let contInf = 0;
+
+          items.forEach(item => {
+            let slot = item.sitNorm;
+            if (item.sitNorm === 'formales') {
+              if (item.tipo.includes('nom') && mapaActual['formal_asal']?.nominal != null && mapaActual['formal_cta']?.nominal == null) {
+                contForm = 2;
+              } else if (item.tipo.includes('nom') && mapaActual['formal_asal']?.nominal == null) {
+                contForm = 1;
+              }
+              slot = contForm >= 2 ? 'formal_cta' : 'formal_asal';
+            } else if (item.sitNorm === 'informales') {
+              if (item.tipo.includes('nom') && mapaActual['informal_asal']?.nominal != null && mapaActual['informal_cta']?.nominal == null) {
+                contInf = 2;
+              } else if (item.tipo.includes('nom') && mapaActual['informal_asal']?.nominal == null) {
+                contInf = 1;
+              }
+              slot = contInf >= 2 ? 'informal_cta' : 'informal_asal';
+            }
+
+            if (!mapaActual[slot]) {
+              mapaActual[slot] = { label: item.sit, nominal: null, porcRaw: '' };
+            }
+            if (item.tipo.includes('porc') || item.valorRaw.includes('%')) {
+              mapaActual[slot].porcRaw = item.valorRaw;
+            } else {
+              const num = parsearValorNumerico(item.valorRaw);
+              mapaActual[slot].nominal = num;
+            }
+          });
+
+          const buscar = (aliases) => {
+            for (const a of aliases) {
+              if (mapaActual[a]) return mapaActual[a];
+            }
+            return null;
+          };
+
+          const armar = (nodo, baseNodo, defecto) => {
+            const nom = nodo?.nominal ?? null;
+            const baseNom = baseNodo?.nominal ?? null;
+            const titulo = nodo?.label || defecto;
+            return {
+              titulo,
+              tooltipTitulo: obtenerTooltipTituloOcup(titulo),
+              nominal: nom,
+              nominalFmt: formatearNominalOcup(nom),
+              porcFmt: formatearPorcentualOcup(nodo?.porcRaw, nom, baseNom),
+              baseLabel: baseNodo?.label || ''
+            };
+          };
+
+          const poblacion = buscar(['poblacion']);
+          const inactiva = buscar(['poblacion economicamente inactiva', 'inactiva']);
+          const activa = buscar(['poblacion economicamente activa', 'pea', 'activa']);
+
+          if (esPais) {
+            const ocupados = buscar(['ocupados', 'poblacion ocupada']);
+            const desocupados = buscar(['desocupados', 'poblacion desocupada']);
+            const privado = buscar(['sector privado', 'privado']);
+            const publico = buscar(['sector publico', 'publico']);
+            const planes = buscar(['beneficiarios planes de empleo', 'planes de empleo', 'beneficiarios planes']);
+            const asalariados = buscar(['asalariados', 'asalariado']);
+            const patron = buscar(['patron', 'empleadores', 'empleador']);
+            const ctaPropia = buscar(['trabajador por cuenta propia', 'cuenta propia']);
+            const fliar = buscar(['trabajador fliar sin remuneracion', 'trabajador familiar sin remuneracion', 'familiar sin remuneracion', 'fliar sin remuneracion']);
+            const registrados = buscar(['registrados', 'formales']);
+            const noRegistrados = buscar(['no registrados', 'informales']);
+            const trabajoDom = buscar(['trabajo domestico', 'servicio domestico', 'casas particulares']);
+
+            datosSituacionOcupacional[prov][per] = {
+              estructura: 'pais',
+              poblacion: armar(poblacion, null, 'Población'),
+              inactiva: armar(inactiva, poblacion, 'Población Económicamente Inactiva'),
+              activa: armar(activa, poblacion, 'Población Económicamente Activa'),
+              ocupados: armar(ocupados, activa, 'Ocupados'),
+              desocupados: armar(desocupados, activa, 'Desocupados'),
+              privado: armar(privado, ocupados, 'Sector Privado'),
+              publico: armar(publico, ocupados, 'Sector Público'),
+              planes: armar(planes, ocupados, 'Beneficiarios Planes de Empleo'),
+              asalariados: armar(asalariados, privado, 'Asalariados'),
+              patron: armar(patron, privado, 'Patrón'),
+              ctaPropia: armar(ctaPropia, privado, 'Trabajador por cuenta propia'),
+              fliar: armar(fliar, privado, 'Trabajador fliar sin remuneración'),
+              registrados: armar(registrados, asalariados, 'Registrados'),
+              noRegistrados: armar(noRegistrados, asalariados, 'No registrados'),
+              trabajoDom: armar(trabajoDom, asalariados, 'Trabajo doméstico')
+            };
+          } else {
+            const ocupada = buscar(['poblacion ocupada', 'ocupados']);
+            const desocupada = buscar(['poblacion desocupada', 'desocupados']);
+            const privado = buscar(['sector privado', 'privado']);
+            const publico = buscar(['sector publico', 'publico']);
+            const asalariados = buscar(['asalariados', 'asalariado']);
+            const empleadores = buscar(['empleadores', 'empleador', 'patron']);
+            const ctaPropia = buscar(['trabajador por cuenta propia', 'cuenta propia']);
+            const formAsal = buscar(['formal_asal']);
+            const infAsal = buscar(['informal_asal']);
+            const formCta = buscar(['formal_cta']);
+            const infCta = buscar(['informal_cta']);
+
+            datosSituacionOcupacional[prov][per] = {
+              estructura: 'provincia',
+              poblacion: armar(poblacion, null, 'Población'),
+              inactiva: armar(inactiva, poblacion, 'Población Económicamente Inactiva'),
+              activa: armar(activa, poblacion, 'Población Económicamente Activa'),
+              ocupada: armar(ocupada, activa, 'Población ocupada'),
+              desocupada: armar(desocupada, activa, 'Población desocupada'),
+              privado: armar(privado, ocupada, 'Sector Privado'),
+              publico: armar(publico, ocupada, 'Sector Público'),
+              asalariados: armar(asalariados, privado, 'Asalariados'),
+              empleadores: armar(empleadores, privado, 'Empleadores'),
+              ctaPropia: armar(ctaPropia, privado, 'Trabajador por cuenta propia'),
+              formAsal: armar(formAsal, asalariados, 'Formales'),
+              infAsal: armar(infAsal, asalariados, 'Informales'),
+              formCta: armar(formCta, ctaPropia, 'Formales'),
+              infCta: armar(infCta, ctaPropia, 'Informales')
+            };
+          }
+        });
+      });
+
+      const clavePaisExistente = Object.keys(datosSituacionOcupacional).find(esClavePais);
+      if (!clavePaisExistente) {
+        datosSituacionOcupacional['País'] = respaldoSituacionOcupacionalPais;
+      } else {
+        Object.entries(respaldoSituacionOcupacionalPais).forEach(([per, objRespaldo]) => {
+          if (!datosSituacionOcupacional[clavePaisExistente][per]) {
+            datosSituacionOcupacional[clavePaisExistente][per] = objRespaldo;
+          } else {
+            const actual = datosSituacionOcupacional[clavePaisExistente][per];
+            Object.entries(objRespaldo).forEach(([k, v]) => {
+              if (k !== 'estructura' && actual[k] && actual[k].nominal === null) {
+                actual[k] = v;
+              }
+            });
+          }
+        });
+      }
+    }
+
     try {
-      await cargarEmpleoCSV();
+      await Promise.all([
+        cargarEmpleoCSV(),
+        cargarSituacionOcupacionalCSV().catch(() => {
+          datosSituacionOcupacional['País'] = respaldoSituacionOcupacionalPais;
+        })
+      ]);
     } catch (err) {
+      if (!Object.keys(datosSituacionOcupacional).length) {
+        datosSituacionOcupacional['País'] = respaldoSituacionOcupacionalPais;
+      }
       seccionRough.insertAdjacentHTML(
         'afterbegin',
         `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo CSV: ${err.message}. Verificá que la carpeta <strong>Datos/Empleo/</strong> exista y que abras la página desde un servidor local.</p></div>`
       );
     }
 
-    function actualizarAnalisisRamas(prov, modo) {
-      const mapaProv = datosPorProvincia[prov];
+    function obtenerEtiquetaAmbito(ambito, prov) {
+      return ambito === 'pais' ? 'País' : prov;
+    }
+
+    function actualizarAnalisisRamas(ambito, prov, modo) {
+      const resuelto = resolverAmbitoEnDiccionario(datosPorProvincia, ambito, prov);
+      const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
+      const mapaProv = resuelto?.valor;
+
       if (!mapaProv) {
-        analisisRamasEl.textContent = `Sin datos en Empleo.csv para ${prov}.`;
+        analisisRamasEl.textContent = `Sin datos en Empleo.csv para ${etiqAmbito}.`;
         return;
       }
 
@@ -580,13 +936,16 @@
           : 'En la vista <em>Principales ramas</em> se destacan los sectores de mayor peso.';
 
       analisisRamasEl.innerHTML =
-        `<strong>Análisis (${prov}):</strong> El total agregado registró ${tendenciaTexto}. ${liderTexto} ${notaVista}`;
+        `<strong>Análisis (${etiqAmbito}):</strong> El total agregado registró ${tendenciaTexto}. ${liderTexto} ${notaVista}`;
     }
 
-    function actualizarAnalisisLocalNoLocal(prov) {
-      const infoProv = datosLocalNoLocal[prov];
+    function actualizarAnalisisLocalNoLocal(ambito, prov) {
+      const resuelto = resolverAmbitoEnDiccionario(datosLocalNoLocal, ambito, prov);
+      const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
+      const infoProv = resuelto?.valor;
+
       if (!infoProv) {
-        analisisLocalNoLocalEl.textContent = `Sin datos Local/NoLocal en Empleo.csv para ${prov}.`;
+        analisisLocalNoLocalEl.textContent = `Sin datos Local/NoLocal en Empleo.csv para ${etiqAmbito}.`;
         return;
       }
 
@@ -606,10 +965,10 @@
         : '';
 
       analisisLocalNoLocalEl.innerHTML =
-        `<strong>Análisis (${prov}):</strong> En total se contabilizan <strong>${formatearNumero(infoProv.totalLocal)}</strong> trabajadores <em>Locales</em> y <strong>${formatearNumero(infoProv.totalNoLocal)}</strong> <em>No Locales</em>. ${comparativaSectores} ${sectorLiderLocal}`;
+        `<strong>Análisis (${etiqAmbito}):</strong> En total se contabilizan <strong>${formatearNumero(infoProv.totalLocal)}</strong> trabajadores <em>Locales</em> y <strong>${formatearNumero(infoProv.totalNoLocal)}</strong> <em>No Locales</em>. ${comparativaSectores} ${sectorLiderLocal}`;
     }
 
-    function actualizarAnalisisDonuts(provSeleccionada) {
+    function actualizarAnalisisDonuts(ambito, provSeleccionada) {
       const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
       const items = [...(datosDonuts.items || [])].sort((a, b) => b.porcentaje - a.porcentaje);
       if (!items.length) {
@@ -620,22 +979,26 @@
       const minProv = items[items.length - 1];
       const actualItem = items.find(i => i.nombre === provSeleccionada);
 
-      const actualTexto = actualItem
-        ? `<strong>${actualItem.nombre}</strong> registra un <strong>${formatearDecimal(actualItem.porcentaje)}%</strong> de mano de obra no local`
-        : `<strong>${provSeleccionada}</strong>`;
+      const actualTexto = ambito === 'pais'
+        ? `se muestra la comparación provincial de la Patagonia bajo el ámbito <strong>País</strong>`
+        : (actualItem
+          ? `<strong>${actualItem.nombre}</strong> registra un <strong>${formatearDecimal(actualItem.porcentaje)}%</strong> de mano de obra no local`
+          : `<strong>${provSeleccionada}</strong>`);
 
       const extTexto = `La mayor proporción de mano de obra no local se da en <strong>${maxProv.nombre}</strong> (${formatearDecimal(maxProv.porcentaje)}%) y la menor en <strong>${minProv.nombre}</strong> (${formatearDecimal(minProv.porcentaje)}%).`;
 
       analisisDonutsEl.innerHTML =
-        `<strong>Análisis (${provSeleccionada}):</strong> Bajo el indicador <em>${tituloIndicador}</em>, ${actualTexto}. ${extTexto}`;
+        `<strong>Análisis (${obtenerEtiquetaAmbito(ambito, provSeleccionada)}):</strong> Bajo el indicador <em>${tituloIndicador}</em>, ${actualTexto}. ${extTexto}`;
     }
 
-    function actualizarAnalisisMercadoTrabajo(prov, ciudad) {
-      const ciudadesObj = datosMercadoTrabajo[prov] || {};
+    function actualizarAnalisisMercadoTrabajo(ambito, prov, ciudad) {
+      const resuelto = resolverAmbitoEnDiccionario(datosMercadoTrabajo, ambito, prov);
+      const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
+      const ciudadesObj = resuelto?.valor || {};
       const ciudadActiva = ciudadesObj[ciudad] ? ciudad : Object.keys(ciudadesObj)[0];
       const mapaActiv = ciudadesObj[ciudadActiva];
       if (!mapaActiv) {
-        analisisMercadoTrabajoEl.textContent = `Sin datos de Mercado de Trabajo en Empleo.csv para ${prov}.`;
+        analisisMercadoTrabajoEl.textContent = `Sin datos de Mercado de Trabajo en Empleo.csv para ${etiqAmbito}.`;
         return;
       }
 
@@ -647,21 +1010,365 @@
       const infV = mapaActiv['Tasa de informalidad total']?.Varones ?? 0;
 
       analisisMercadoTrabajoEl.innerHTML =
-        `<strong>Análisis (${prov} — ${ciudadActiva}):</strong> En actividad se observa <strong>${formatearDecimal(actM)}%</strong> en Mujeres frente a <strong>${formatearDecimal(actV)}%</strong> en Varones; en desocupación, <strong>${formatearDecimal(desM)}%</strong> vs. <strong>${formatearDecimal(desV)}%</strong>; y en informalidad total, <strong>${formatearDecimal(infM)}%</strong> vs. <strong>${formatearDecimal(infV)}%</strong>.`;
+        `<strong>Análisis (${etiqAmbito} — ${ciudadActiva}):</strong> En actividad se observa <strong>${formatearDecimal(actM)}%</strong> en Mujeres frente a <strong>${formatearDecimal(actV)}%</strong> en Varones; en desocupación, <strong>${formatearDecimal(desM)}%</strong> vs. <strong>${formatearDecimal(desV)}%</strong>; y en informalidad total, <strong>${formatearDecimal(infM)}%</strong> vs. <strong>${formatearDecimal(infV)}%</strong>.`;
     }
 
-    // 0. GRÁFICO DE LÍNEAS: RAMAS DE ACTIVIDAD
+    // 0. PRIMER GRÁFICO: ÁRBOL DE SITUACIÓN OCUPACIONAL (SITUACION OCUPACIONAL.CSV)
+    const canvasOcup = document.getElementById('graficoSituacionOcupacional');
+    const ctxOcup = canvasOcup.getContext('2d');
+    const rcOcup = rough.canvas(canvasOcup);
+    const tituloOcupEl = document.getElementById('tituloSituacionOcupacional');
+    const subtituloOcupEl = document.getElementById('subtituloSituacionOcupacional');
+    const selectPerOcup = document.getElementById('selectPeriodoOcupacional');
+
+    let provOcupActiva = '';
+    let perOcupActiva = '';
+    let hitCajasOcup = [];
+
+    function sincronizarAmbitoOcupacional(ambito, prov) {
+      const resuelto = resolverAmbitoEnDiccionario(datosSituacionOcupacional, ambito, prov);
+      const disponibles = Object.keys(datosSituacionOcupacional);
+
+      if (resuelto?.clave) {
+        provOcupActiva = resuelto.clave;
+      } else if (ambito === 'pais') {
+        const clavePais = disponibles.find(esClavePais);
+        provOcupActiva = clavePais || 'País';
+      } else if (!provOcupActiva || !datosSituacionOcupacional[provOcupActiva]) {
+        provOcupActiva = disponibles.includes('Santa Cruz') ? 'Santa Cruz' : (disponibles[0] || '');
+      }
+
+      const periodos = Object.keys(datosSituacionOcupacional[provOcupActiva] || {});
+      selectPerOcup.innerHTML = '';
+      periodos.forEach(per => {
+        const opt = document.createElement('option');
+        opt.value = per;
+        opt.textContent = per;
+        selectPerOcup.appendChild(opt);
+      });
+
+      if (!periodos.length) {
+        perOcupActiva = '';
+        return;
+      }
+      if (!perOcupActiva || !periodos.includes(perOcupActiva)) {
+        perOcupActiva = periodos[periodos.length - 1];
+      }
+      selectPerOcup.value = perOcupActiva;
+    }
+
+    function partirLineasCajaOcup(texto, maxAncho, maxLineas = 2) {
+      const palabras = String(texto || '').trim().split(/\s+/).filter(Boolean);
+      if (!palabras.length) return [''];
+      const lineas = [];
+      let actual = '';
+      for (const p of palabras) {
+        const prueba = actual ? `${actual} ${p}` : p;
+        if (!actual || ctxOcup.measureText(prueba).width <= maxAncho) {
+          actual = prueba;
+        } else {
+          lineas.push(actual);
+          actual = p;
+        }
+      }
+      if (actual) lineas.push(actual);
+      if (lineas.length <= maxLineas) return lineas;
+      const res = lineas.slice(0, maxLineas - 1);
+      res.push(lineas.slice(maxLineas - 1).join(' '));
+      return res;
+    }
+
+    function dibujarPuntaFlechaOcup(x, y) {
+      const w = 6;
+      const h = 6;
+      ctxOcup.save();
+      ctxOcup.strokeStyle = '#222222';
+      ctxOcup.lineWidth = 2;
+      ctxOcup.lineJoin = 'round';
+      ctxOcup.lineCap = 'round';
+      ctxOcup.beginPath();
+      ctxOcup.moveTo(x - w, y - h);
+      ctxOcup.lineTo(x, y);
+      ctxOcup.lineTo(x + w, y - h);
+      ctxOcup.stroke();
+      ctxOcup.restore();
+    }
+
+    function dibujarGrupoHijosOcup(cajaPadre, cajasHijas, yQuiebre, xTroncoOverride = null) {
+      if (!cajasHijas.length) return;
+      const xPadre = xTroncoOverride !== null ? xTroncoOverride : (cajaPadre.x + cajaPadre.w / 2);
+      const yPadreBottom = cajaPadre.y + cajaPadre.h;
+
+      const centrosX = cajasHijas.map(c => c.x + c.w / 2);
+      const xMin = Math.min(xPadre, ...centrosX);
+      const xMax = Math.max(xPadre, ...centrosX);
+
+      ctxOcup.save();
+      ctxOcup.strokeStyle = '#222222';
+      ctxOcup.lineWidth = 2;
+      ctxOcup.lineJoin = 'round';
+      ctxOcup.lineCap = 'round';
+
+      ctxOcup.beginPath();
+      ctxOcup.moveTo(xPadre, yPadreBottom);
+      ctxOcup.lineTo(xPadre, yQuiebre);
+      ctxOcup.stroke();
+
+      ctxOcup.beginPath();
+      ctxOcup.moveTo(xMin, yQuiebre);
+      ctxOcup.lineTo(xMax, yQuiebre);
+      ctxOcup.stroke();
+
+      cajasHijas.forEach((hijo, idx) => {
+        const cxHijo = centrosX[idx];
+        ctxOcup.beginPath();
+        ctxOcup.moveTo(cxHijo, yQuiebre);
+        ctxOcup.lineTo(cxHijo, hijo.y);
+        ctxOcup.stroke();
+      });
+      ctxOcup.restore();
+
+      cajasHijas.forEach((hijo, idx) => {
+        dibujarPuntaFlechaOcup(centrosX[idx], hijo.y);
+      });
+    }
+
+    function dibujarCajaOcup(caja) {
+      const { x, y, w, h, data, borde } = caja;
+      rcOcup.rectangle(x, y, w, h, {
+        fill: '#ffffff',
+        fillStyle: 'solid',
+        stroke: borde || '#222222',
+        strokeWidth: 2,
+        roughness: 1.05
+      });
+
+      const cx = x + w / 2;
+      ctxOcup.save();
+      ctxOcup.textAlign = 'center';
+
+      ctxOcup.font = 'bold 15px "Patrick Hand", sans-serif';
+      ctxOcup.fillStyle = '#111827';
+      const lineas = partirLineasCajaOcup(data.titulo, w - 12, 2);
+      const yTit = lineas.length > 1 ? y + 18 : y + 22;
+      lineas.forEach((ln, idx) => {
+        ctxOcup.fillText(ln, cx, yTit + idx * 16);
+      });
+
+      const yNom = lineas.length > 1 ? y + 52 : y + 46;
+      ctxOcup.font = 'bold 17px "Patrick Hand", sans-serif';
+      ctxOcup.fillStyle = '#1f2937';
+      ctxOcup.fillText(data.nominalFmt, cx, yNom);
+
+      ctxOcup.font = 'italic 15px "Patrick Hand", sans-serif';
+      ctxOcup.fillStyle = '#4b5563';
+      ctxOcup.fillText(data.porcFmt, cx, yNom + 19);
+
+      ctxOcup.restore();
+      hitCajasOcup.push({ x, y, w, h, data });
+    }
+
+    function dibujarSituacionOcupacional() {
+      ctxOcup.clearRect(0, 0, canvasOcup.width, canvasOcup.height);
+      hitCajasOcup = [];
+
+      const esModoPais = ambitoActual === 'pais';
+      const etiqTitulo = esModoPais ? 'País' : provinciaActual;
+      const d = datosSituacionOcupacional[provOcupActiva]?.[perOcupActiva]
+        || (esModoPais ? respaldoSituacionOcupacionalPais['4° Trim 2025'] : null);
+
+      if (!d) {
+        tituloOcupEl.textContent = `Situación ocupacional de la población urbana — ${etiqTitulo}`;
+        subtituloOcupEl.textContent = 'Sin datos disponibles en Situacion Ocupacional.csv';
+        analisisSituacionOcupEl.textContent = `Agregá filas para ${provinciaActual} en Situacion Ocupacional.csv para visualizar este árbol.`;
+        return;
+      }
+
+      tituloOcupEl.textContent = `Situación ocupacional de la población urbana de ${etiqTitulo}`;
+      subtituloOcupEl.textContent = esModoPais
+        ? `${perOcupActiva || '4° Trim 2025'} (valores en miles de personas)`
+        : perOcupActiva;
+
+      const W = canvasOcup.width;
+      const hCaja = 80;
+
+      if (d.estructura === 'pais' || esModoPais) {
+        const w1 = 210;
+        const cPob = { x: (W - w1) / 2, y: 14, w: w1, h: hCaja, data: d.poblacion, borde: '#1e3a5f' };
+
+        const w2 = 240;
+        const gap2 = 60;
+        const startX2 = (W - (w2 * 2 + gap2)) / 2;
+        const y2 = 128;
+        const cInac = { x: startX2, y: y2, w: w2, h: hCaja, data: d.inactiva };
+        const cAct = { x: startX2 + w2 + gap2, y: y2, w: w2, h: hCaja, data: d.activa };
+
+        const w3 = 195;
+        const gap3 = 36;
+        const cxAct = cAct.x + cAct.w / 2;
+        const startX3 = cxAct - (w3 * 2 + gap3) / 2;
+        const y3 = 244;
+        const cOcup = { x: startX3, y: y3, w: w3, h: hCaja, data: d.ocupados };
+        const cDes = { x: startX3 + w3 + gap3, y: y3, w: w3, h: hCaja, data: d.desocupados };
+
+        const w4 = 225;
+        const gap4 = 34;
+        const startX4 = (W - (w4 * 3 + gap4 * 2)) / 2;
+        const y4 = 360;
+        const cPriv = { x: startX4, y: y4, w: w4, h: hCaja, data: d.privado };
+        const cPub = { x: startX4 + w4 + gap4, y: y4, w: w4, h: hCaja, data: d.publico };
+        const cPlanes = { x: startX4 + (w4 + gap4) * 2, y: y4, w: w4, h: hCaja, data: d.planes };
+
+        const w5 = 214;
+        const gap5 = 20;
+        const startX5 = (W - (w5 * 4 + gap5 * 3)) / 2;
+        const y5 = 482;
+        const cAsal = { x: startX5, y: y5, w: w5, h: hCaja, data: d.asalariados };
+        const cPatron = { x: startX5 + w5 + gap5, y: y5, w: w5, h: hCaja, data: d.patron };
+        const cCta = { x: startX5 + (w5 + gap5) * 2, y: y5, w: w5, h: hCaja, data: d.ctaPropia };
+        const cFliar = { x: startX5 + (w5 + gap5) * 3, y: y5, w: w5, h: hCaja, data: d.fliar };
+
+        const w6 = 185;
+        const gap6 = 22;
+        const cxAsal = cAsal.x + cAsal.w / 2;
+        const totalW6 = w6 * 3 + gap6 * 2;
+        const startX6 = Math.max(16, Math.min(W - totalW6 - 16, cxAsal - totalW6 / 2));
+        const y6 = 612;
+        const cReg = { x: startX6, y: y6, w: w6, h: hCaja, data: d.registrados, borde: '#222222' };
+        const cNoReg = { x: startX6 + w6 + gap6, y: y6, w: w6, h: hCaja, data: d.noRegistrados, borde: '#222222' };
+        const cDom = { x: startX6 + (w6 + gap6) * 2, y: y6, w: w6, h: hCaja, data: d.trabajoDom, borde: '#222222' };
+
+        dibujarGrupoHijosOcup(cPob, [cInac, cAct], 111);
+        dibujarGrupoHijosOcup(cAct, [cOcup, cDes], 226);
+        dibujarGrupoHijosOcup(cOcup, [cPriv, cPub, cPlanes], 342);
+        dibujarGrupoHijosOcup(cPriv, [cAsal, cPatron, cCta, cFliar], 462);
+        dibujarGrupoHijosOcup(cAsal, [cReg, cNoReg, cDom], 590);
+
+        [
+          cPob, cInac, cAct,
+          cOcup, cDes,
+          cPriv, cPub, cPlanes,
+          cAsal, cPatron, cCta, cFliar,
+          cReg, cNoReg, cDom
+        ].forEach(dibujarCajaOcup);
+
+        analisisSituacionOcupEl.innerHTML =
+          `<strong>País (${perOcupActiva || '4° Trim 2025'} — valores en miles de personas):</strong> Población urbana de <strong>${d.poblacion.nominalFmt}</strong>, con <strong>${d.activa.nominalFmt}</strong> activos (<strong>${d.activa.porcFmt}</strong>) e inactivos (<strong>${d.inactiva.nominalFmt}</strong> / <strong>${d.inactiva.porcFmt}</strong>). ` +
+          `Entre los activos, <strong>${d.ocupados.nominalFmt}</strong> están ocupados (<strong>${d.ocupados.porcFmt}</strong>) y <strong>${d.desocupados.nominalFmt}</strong> desocupados (<strong>${d.desocupados.porcFmt}</strong>).`;
+        return;
+      }
+
+      const w1 = 210;
+      const cPob = { x: (W - w1) / 2, y: 16, w: w1, h: hCaja, data: d.poblacion, borde: '#1e3a5f' };
+
+      const w2 = 240;
+      const gap2 = 60;
+      const startX2 = (W - (w2 * 2 + gap2)) / 2;
+      const y2 = 132;
+      const cInac = { x: startX2, y: y2, w: w2, h: hCaja, data: d.inactiva };
+      const cAct = { x: startX2 + w2 + gap2, y: y2, w: w2, h: hCaja, data: d.activa };
+
+      const w3 = 200;
+      const gap3 = 36;
+      const cxAct = cAct.x + cAct.w / 2;
+      const startX3 = cxAct - (w3 * 2 + gap3) / 2;
+      const y3 = 250;
+      const cOcup = { x: startX3, y: y3, w: w3, h: hCaja, data: d.ocupada };
+      const cDes = { x: startX3 + w3 + gap3, y: y3, w: w3, h: hCaja, data: d.desocupada };
+
+      const w4 = 175;
+      const gap4 = 30;
+      const cxOcup = cOcup.x + cOcup.w / 2;
+      const startX4 = Math.max(16, cxOcup - (w4 * 2 + gap4) / 2);
+      const y4 = 368;
+      const cPriv = { x: startX4, y: y4, w: w4, h: hCaja, data: d.privado };
+      const cPub = { x: startX4 + w4 + gap4, y: y4, w: w4, h: hCaja, data: d.publico };
+
+      const w5 = 195;
+      const gap5 = 32;
+      const startX5 = (W - (w5 * 3 + gap5 * 2)) / 2;
+      const y5 = 486;
+      const cAsal = { x: startX5, y: y5, w: w5, h: hCaja, data: d.asalariados };
+      const cEmp = { x: startX5 + w5 + gap5, y: y5, w: w5, h: hCaja, data: d.empleadores };
+      const cCta = { x: startX5 + (w5 + gap5) * 2, y: y5, w: w5, h: hCaja, data: d.ctaPropia };
+
+      const w6 = 128;
+      const gap6 = 14;
+      const y6 = 614;
+      const wPar6 = w6 * 2 + gap6;
+
+      const cxAsal = cAsal.x + cAsal.w / 2;
+      const startX6Asal = Math.max(14, cxAsal - wPar6 / 2);
+      const cFormAsal = { x: startX6Asal, y: y6, w: w6, h: hCaja, data: d.formAsal, borde: '#222222' };
+      const cInfAsal = { x: startX6Asal + w6 + gap6, y: y6, w: w6, h: hCaja, data: d.infAsal, borde: '#222222' };
+
+      const cxCta = cCta.x + cCta.w / 2;
+      const startX6Cta = Math.min(W - wPar6 - 14, cxCta - wPar6 / 2);
+      const cFormCta = { x: startX6Cta, y: y6, w: w6, h: hCaja, data: d.formCta, borde: '#222222' };
+      const cInfCta = { x: startX6Cta + w6 + gap6, y: y6, w: w6, h: hCaja, data: d.infCta, borde: '#222222' };
+
+      dibujarGrupoHijosOcup(cPob, [cInac, cAct], 114);
+      dibujarGrupoHijosOcup(cAct, [cOcup, cDes], 231);
+      dibujarGrupoHijosOcup(cOcup, [cPriv, cPub], 349);
+      dibujarGrupoHijosOcup(cPriv, [cAsal, cEmp, cCta], 468);
+      dibujarGrupoHijosOcup(cAsal, [cFormAsal, cInfAsal], 592);
+      dibujarGrupoHijosOcup(cCta, [cFormCta, cInfCta], 592);
+
+      [
+        cPob, cInac, cAct,
+        cOcup, cDes,
+        cPriv, cPub,
+        cAsal, cEmp, cCta,
+        cFormAsal, cInfAsal, cFormCta, cInfCta
+      ].forEach(dibujarCajaOcup);
+
+      analisisSituacionOcupEl.innerHTML =
+        `<strong>${etiqTitulo} (${perOcupActiva}):</strong> Población urbana de <strong>${d.poblacion.nominalFmt}</strong>, compuesta por <strong>${d.activa.nominalFmt}</strong> activos (<strong>${d.activa.porcFmt}</strong>) e inactivos (<strong>${d.inactiva.nominalFmt}</strong> / <strong>${d.inactiva.porcFmt}</strong>). ` +
+        `De los activos, <strong>${d.ocupada.nominalFmt}</strong> están ocupados (<strong>${d.ocupada.porcFmt}</strong>) y <strong>${d.desocupada.nominalFmt}</strong> desocupados (<strong>${d.desocupada.porcFmt}</strong>).`;
+    }
+
+    canvasOcup.addEventListener('mousemove', (e) => {
+      const pos = obtenerCoordCanvas(canvasOcup, e);
+      const caja = hitCajasOcup.find(
+        c => pos.x >= c.x && pos.x <= c.x + c.w && pos.y >= c.y && pos.y <= c.y + c.h
+      );
+      if (caja) {
+        const tituloTt = caja.data.tooltipTitulo || obtenerTooltipTituloOcup(caja.data.titulo);
+        const baseTxt = caja.data.baseLabel
+          ? `<br>Proporción sobre: <strong>${caja.data.baseLabel}</strong>`
+          : '';
+        const unidadTxt = ambitoActual === 'pais' ? ' (miles de personas)' : '';
+        mostrarTooltip(
+          e,
+          tituloTt,
+          `Valor: <strong>${caja.data.nominalFmt}</strong>${unidadTxt} (${caja.data.porcFmt})${baseTxt}`
+        );
+      } else {
+        ocultarTooltip();
+      }
+    });
+
+    canvasOcup.addEventListener('mouseleave', ocultarTooltip);
+
+    selectPerOcup.addEventListener('change', function () {
+      perOcupActiva = this.value;
+      dibujarSituacionOcupacional();
+    });
+
+    // 1. GRÁFICO DE LÍNEAS: RAMAS DE ACTIVIDAD
     const canvasLineas = document.getElementById('graficoRamasLineas');
     const ctxLineas = canvasLineas.getContext('2d');
     const rcLineas = rough.canvas(canvasLineas);
     const subtituloRamas = document.getElementById('subtituloRamas');
 
     let modoActual = 'principales';
+    let ambitoActual = 'patagonia';
     let provinciaActual = 'Santa Cruz';
     let hitPuntosLineas = [];
 
-    function construirSeriesRamas(prov, modo) {
-      const mapaProv = datosPorProvincia[prov] || {};
+    function construirSeriesRamas(ambito, prov, modo) {
+      const resuelto = resolverAmbitoEnDiccionario(datosPorProvincia, ambito, prov);
+      const mapaProv = resuelto?.valor || {};
 
       if (modo === 'total') {
         const valsTotal = mapaProv['Total'] ||
@@ -705,39 +1412,40 @@
       const maxConMargen = maxDato * 1.08;
 
       if (modo === 'total') {
-        const paso = maxConMargen > 100000 ? 20000 : 10000;
+        const paso = maxConMargen > 500000 ? 100000 : maxConMargen > 100000 ? 20000 : 10000;
         const techo = Math.ceil(maxConMargen / paso) * paso;
         return { maxValor: techo, pasoY: paso };
       }
 
-      const paso = maxConMargen > 20000 ? 5000 : maxConMargen > 10000 ? 4000 : 2000;
+      const paso = maxConMargen > 100000 ? 25000 : maxConMargen > 20000 ? 5000 : maxConMargen > 10000 ? 4000 : 2000;
       const techo = Math.ceil(maxConMargen / paso) * paso;
       return { maxValor: techo, pasoY: paso };
     }
 
-    function dibujarGraficoRamas(modo, prov) {
+    function dibujarGraficoRamas(modo, ambito, prov) {
       ctxLineas.clearRect(0, 0, canvasLineas.width, canvasLineas.height);
       hitPuntosLineas = [];
 
-      const seriesActivas = construirSeriesRamas(prov, modo);
+      const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
+      const seriesActivas = construirSeriesRamas(ambito, prov, modo);
       if (!seriesActivas.length || !seriesActivas[0].datos.length) {
-        subtituloRamas.textContent = `${prov} — Sin datos disponibles`;
-        actualizarAnalisisRamas(prov, modo);
+        subtituloRamas.textContent = `${etiqAmbito} — Sin datos disponibles`;
+        actualizarAnalisisRamas(ambito, prov, modo);
         return;
       }
 
       const { maxValor, pasoY } = calcularEscalaEjeY(seriesActivas, modo);
 
       if (modo === 'total') {
-        subtituloRamas.textContent = `${prov} — Total general de ramas (4° Trim 2020 – 1° Trim 2026)`;
+        subtituloRamas.textContent = `${etiqAmbito} — Total general de ramas (4° Trim 2020 – 1° Trim 2026)`;
       } else if (modo === 'todas') {
-        subtituloRamas.textContent = `${prov} — Todas las ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
+        subtituloRamas.textContent = `${etiqAmbito} — Todas las ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
       } else {
-        subtituloRamas.textContent = `${prov} — Principales ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
+        subtituloRamas.textContent = `${etiqAmbito} — Principales ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
       }
 
       const margenTop = modo === 'todas' ? 115 : 80;
-      const margen = { top: margenTop, right: 35, bottom: 55, left: 85 };
+      const margen = { top: margenTop, right: 35, bottom: 55, left: 92 };
       const anchoGrafico = canvasLineas.width - margen.left - margen.right;
       const altoGrafico = canvasLineas.height - margen.top - margen.bottom;
 
@@ -838,7 +1546,7 @@
             x: pt.x,
             y: pt.y,
             r: radio + 7,
-            provincia: prov,
+            provincia: etiqAmbito,
             categoria: serie.nombre,
             periodo: pt.periodo,
             valor: pt.val
@@ -857,7 +1565,7 @@
         });
       });
 
-      actualizarAnalisisRamas(prov, modo);
+      actualizarAnalisisRamas(ambito, prov, modo);
     }
 
     canvasLineas.addEventListener('mousemove', (e) => {
@@ -892,11 +1600,11 @@
         this.classList.add('activo');
         ocultarTooltip();
         modoActual = this.getAttribute('data-modo');
-        dibujarGraficoRamas(modoActual, provinciaActual);
+        dibujarGraficoRamas(modoActual, ambitoActual, provinciaActual);
       });
     });
 
-    // 1. GRÁFICO DE BARRAS LADO A LADO (LOCAL/NOLOCAL)
+    // 2. GRÁFICO DE BARRAS LADO A LADO (LOCAL/NOLOCAL)
     const canvas = document.getElementById('graficoRough');
     const ctx = canvas.getContext('2d');
     const rc = rough.canvas(canvas);
@@ -909,26 +1617,29 @@
 
     let hitBarras = [];
 
-    function dibujarGraficoLocalNoLocal(prov) {
+    function dibujarGraficoLocalNoLocal(ambito, prov) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       hitBarras = [];
 
-      const infoProv = datosLocalNoLocal[prov];
+      const resuelto = resolverAmbitoEnDiccionario(datosLocalNoLocal, ambito, prov);
+      const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
+      const infoProv = resuelto?.valor;
+
       if (!infoProv || !infoProv.actividades.length) {
-        subtituloLocalNoLocal.textContent = `${prov} — Sin datos Local/NoLocal disponibles`;
-        actualizarAnalisisLocalNoLocal(prov);
+        subtituloLocalNoLocal.textContent = `${etiqAmbito} — Sin datos Local/NoLocal disponibles`;
+        actualizarAnalisisLocalNoLocal(ambito, prov);
         return;
       }
 
       const actividades = infoProv.actividades;
       subtituloLocalNoLocal.textContent =
-        `${prov} — Comparación entre "No Local" y "Local" (Total: ${formatearNumero(infoProv.totalNoLocal)} No Local / ${formatearNumero(infoProv.totalLocal)} Local)`;
+        `${etiqAmbito} — Comparación entre "No Local" y "Local" (Total: ${formatearNumero(infoProv.totalNoLocal)} No Local / ${formatearNumero(infoProv.totalLocal)} Local)`;
 
       const maxDato = Math.max(...actividades.flatMap(a => [a.local || 0, a.noLocal || 0]), 10000);
       const maxValorY = Math.ceil(maxDato / 10000) * 10000;
       const pasoY = Math.max(2000, Math.round(maxValorY / 5 / 2000) * 2000);
 
-      const margen = { top: 65, right: 30, bottom: 75, left: 85 };
+      const margen = { top: 65, right: 30, bottom: 75, left: 92 };
       const anchoGrafico = canvas.width - margen.left - margen.right;
       const altoGrafico = canvas.height - margen.top - margen.bottom;
 
@@ -1002,7 +1713,7 @@
             y: yBarra,
             w: anchoBarra,
             h: altoBarra,
-            provincia: prov,
+            provincia: etiqAmbito,
             categoria: itemAct.activ,
             serie: serie.nombre,
             valor
@@ -1035,7 +1746,7 @@
         roughness: 1.5
       });
 
-      actualizarAnalisisLocalNoLocal(prov);
+      actualizarAnalisisLocalNoLocal(ambito, prov);
     }
 
     canvas.addEventListener('mousemove', (e) => {
@@ -1057,7 +1768,7 @@
 
     canvas.addEventListener('mouseleave', ocultarTooltip);
 
-    // 2. GRÁFICOS DE DONUT POR PROVINCIA
+    // 3. GRÁFICOS DE DONUT POR PROVINCIA
     const tituloDonuts = document.getElementById('tituloDonuts');
     const subtituloDonuts = document.getElementById('subtituloDonuts');
     const contenedorDonuts = document.getElementById('contenedorDonuts');
@@ -1082,20 +1793,22 @@
       ].join(' ');
     }
 
-    function dibujarDonuts(provSeleccionada) {
+    function dibujarDonuts(ambito, provSeleccionada) {
       const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
       tituloDonuts.textContent = tituloIndicador;
-      subtituloDonuts.textContent = `Provincias de la Patagonia — Seleccionada: ${provSeleccionada}`;
+      subtituloDonuts.textContent = ambito === 'pais'
+        ? 'Provincias de la Patagonia — Ámbito: País'
+        : `Provincias de la Patagonia — Seleccionada: ${provSeleccionada}`;
       contenedorDonuts.innerHTML = '';
 
       const listaDonuts = [...(datosDonuts.items || [])].sort((a, b) => b.porcentaje - a.porcentaje);
       if (!listaDonuts.length) {
-        actualizarAnalisisDonuts(provSeleccionada);
+        actualizarAnalisisDonuts(ambito, provSeleccionada);
         return;
       }
 
       listaDonuts.forEach((prov) => {
-        const esSeleccionada = prov.nombre === provSeleccionada;
+        const esSeleccionada = ambito === 'patagonia' && prov.nombre === provSeleccionada;
 
         const card = document.createElement('div');
         card.className = 'item-donut' + (esSeleccionada ? ' destacada' : '');
@@ -1159,13 +1872,13 @@
         });
 
         cDonut.addEventListener('mouseleave', ocultarTooltip);
-        card.addEventListener('click', () => aplicarProvinciaGlobal(prov.nombre));
+        card.addEventListener('click', () => aplicarAmbitoYProvincia('patagonia', prov.nombre));
       });
 
-      actualizarAnalisisDonuts(provSeleccionada);
+      actualizarAnalisisDonuts(ambito, provSeleccionada);
     }
 
-    // 3. MERCADO DE TRABAJO
+    // 4. MERCADO DE TRABAJO
     const canvasMT = document.getElementById('graficoMercadoTrabajo');
     const ctxMT = canvasMT.getContext('2d');
     const rcMT = rough.canvas(canvasMT);
@@ -1190,8 +1903,9 @@
 
     let hitBarrasMT = [];
 
-    function actualizarSelectorCiudadMT(prov) {
-      const ciudadesObj = datosMercadoTrabajo[prov] || {};
+    function actualizarSelectorCiudadMT(ambito, prov) {
+      const resuelto = resolverAmbitoEnDiccionario(datosMercadoTrabajo, ambito, prov);
+      const ciudadesObj = resuelto?.valor || {};
       const ciudades = Object.keys(ciudadesObj);
 
       selectCiudadMT.innerHTML = '';
@@ -1203,26 +1917,28 @@
       });
 
       selectCiudadMT.style.display = ciudades.length > 1 ? 'inline-block' : 'none';
-      return ciudades[0] || prov;
+      return ciudades[0] || obtenerEtiquetaAmbito(ambito, prov);
     }
 
-    function dibujarGraficoMercadoTrabajo(prov, ciudad) {
+    function dibujarGraficoMercadoTrabajo(ambito, prov, ciudad) {
       ctxMT.clearRect(0, 0, canvasMT.width, canvasMT.height);
       hitBarrasMT = [];
 
-      const ciudadesObj = datosMercadoTrabajo[prov] || {};
+      const resuelto = resolverAmbitoEnDiccionario(datosMercadoTrabajo, ambito, prov);
+      const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
+      const ciudadesObj = resuelto?.valor || {};
       const ciudadActiva = ciudadesObj[ciudad] ? ciudad : Object.keys(ciudadesObj)[0];
       const mapaActiv = ciudadesObj[ciudadActiva];
 
       if (!mapaActiv) {
-        tituloMT.textContent = `Mercado de Trabajo — ${prov}`;
+        tituloMT.textContent = `Mercado de Trabajo — ${etiqAmbito}`;
         subtituloMT.textContent = 'Sin datos disponibles en Empleo.csv';
-        actualizarAnalisisMercadoTrabajo(prov, ciudadActiva);
+        actualizarAnalisisMercadoTrabajo(ambito, prov, ciudadActiva);
         return;
       }
 
       tituloMT.textContent = `Mercado de Trabajo — ${ciudadActiva} (Cuarto trimestre 2025)`;
-      subtituloMT.textContent = `${prov} — Tasas específicas de 16 años y más según sexo (%)`;
+      subtituloMT.textContent = `${etiqAmbito} — Tasas específicas de 16 años y más según sexo (%)`;
 
       const indicadoresMT = definicionIndicadoresMT.map((def) => {
         const vals = mapaActiv[def.nombre] || { Mujeres: 0, Varones: 0 };
@@ -1341,7 +2057,7 @@
         roughness: 1.5
       });
 
-      actualizarAnalisisMercadoTrabajo(prov, ciudadActiva);
+      actualizarAnalisisMercadoTrabajo(ambito, prov, ciudadActiva);
     }
 
     canvasMT.addEventListener('mousemove', (e) => {
@@ -1365,30 +2081,55 @@
 
     selectCiudadMT.addEventListener('change', function () {
       ocultarTooltip();
-      dibujarGraficoMercadoTrabajo(provinciaActual, this.value);
+      dibujarGraficoMercadoTrabajo(ambitoActual, provinciaActual, this.value);
     });
 
-    function aplicarProvinciaGlobal(prov) {
-      provinciaActual = prov;
-      ocultarTooltip();
+    // NAVEGADOR PATAGONIA / PAÍS + DESPLEGABLE DE 5 PROVINCIAS
+    const btnNavPatagonia = document.getElementById('btnNavPatagonia');
+    const btnNavPais = document.getElementById('btnNavPais');
+    const subnavPatagonia = document.getElementById('subnavPatagonia');
+
+    function actualizarEstadoNav() {
+      const esPatagonia = ambitoActual === 'patagonia';
+      btnNavPatagonia.classList.toggle('activo', esPatagonia);
+      btnNavPais.classList.toggle('activo', !esPatagonia);
+      subnavPatagonia.style.display = esPatagonia ? 'flex' : 'none';
 
       document.querySelectorAll('.btn-nav-provincia').forEach(btn => {
-        btn.classList.toggle('activo', btn.getAttribute('data-provincia') === prov);
+        btn.classList.toggle('activo', esPatagonia && btn.getAttribute('data-provincia') === provinciaActual);
       });
-
-      dibujarGraficoRamas(modoActual, provinciaActual);
-      dibujarGraficoLocalNoLocal(provinciaActual);
-      dibujarDonuts(provinciaActual);
-      const ciudadDefecto = actualizarSelectorCiudadMT(provinciaActual);
-      dibujarGraficoMercadoTrabajo(provinciaActual, ciudadDefecto);
     }
+
+    function aplicarAmbitoYProvincia(ambito, prov) {
+      ambitoActual = ambito;
+      if (prov) provinciaActual = prov;
+      ocultarTooltip();
+      actualizarEstadoNav();
+
+      sincronizarAmbitoOcupacional(ambitoActual, provinciaActual);
+      dibujarSituacionOcupacional();
+
+      dibujarGraficoRamas(modoActual, ambitoActual, provinciaActual);
+      dibujarGraficoLocalNoLocal(ambitoActual, provinciaActual);
+      dibujarDonuts(ambitoActual, provinciaActual);
+      const ciudadDefecto = actualizarSelectorCiudadMT(ambitoActual, provinciaActual);
+      dibujarGraficoMercadoTrabajo(ambitoActual, provinciaActual, ciudadDefecto);
+    }
+
+    btnNavPatagonia.addEventListener('click', () => {
+      aplicarAmbitoYProvincia('patagonia', provinciaActual);
+    });
+
+    btnNavPais.addEventListener('click', () => {
+      aplicarAmbitoYProvincia('pais', provinciaActual);
+    });
 
     document.querySelectorAll('.btn-nav-provincia').forEach(btn => {
       btn.addEventListener('click', function () {
-        aplicarProvinciaGlobal(this.getAttribute('data-provincia'));
+        aplicarAmbitoYProvincia('patagonia', this.getAttribute('data-provincia'));
       });
     });
 
-    aplicarProvinciaGlobal('Santa Cruz');
+    aplicarAmbitoYProvincia('patagonia', 'Santa Cruz');
   })();
 </script>
