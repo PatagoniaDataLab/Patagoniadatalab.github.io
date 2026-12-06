@@ -9,12 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 0;
       background-color: #fdfbf7;
       font-family: 'Patrick Hand', cursive, sans-serif;
       color: #1f2937;
+      overflow-x: hidden;
     }
 
     .seccion-rough {
@@ -22,45 +27,49 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 32px;
-      padding: 24px 20px 40px 20px;
+      gap: clamp(20px, 3.2vw, 32px);
+      padding: clamp(14px, 2.5vw, 24px) clamp(10px, 2.2vw, 20px) clamp(28px, 4vw, 44px) clamp(10px, 2.2vw, 20px);
       background-color: #fdfbf7;
       font-family: 'Patrick Hand', cursive, sans-serif;
+      width: 100%;
     }
 
     .seccion-rough .tarjeta {
       background: #ffffff;
-      padding: 30px;
+      padding: clamp(16px, 3vw, 30px);
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       border: 2px solid #222;
       max-width: 1180px;
       width: 100%;
-      box-sizing: border-box;
       text-align: center;
     }
 
     .seccion-rough h1,
     .seccion-rough h2 {
       margin: 0 0 8px 0;
-      font-size: 36px;
+      font-size: clamp(24px, 3.4vw, 36px);
+      line-height: 1.15;
       color: #1f2937;
     }
 
     .seccion-rough .subtitulo-grafico {
       margin: 0 0 18px 0;
-      font-size: 20px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.3;
       color: #4b5563;
     }
 
     .seccion-rough canvas {
+      display: block;
+      width: 100%;
       max-width: 100%;
       height: auto;
       cursor: pointer;
     }
 
     .brush-contenedor {
-      margin: 6px auto 4px auto;
+      margin: 8px auto 4px auto;
       width: 100%;
       max-width: 1056px;
       display: flex;
@@ -73,12 +82,13 @@
       width: 100%;
       max-width: 902px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      font-size: 16px;
+      gap: 8px;
+      font-size: clamp(14px, 1.7vw, 16px);
       color: #4b5563;
       padding: 0 4px;
-      box-sizing: border-box;
     }
 
     .btn-reset-brush {
@@ -88,7 +98,7 @@
       border-radius: 16px;
       padding: 2px 12px;
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: 15px;
+      font-size: clamp(14px, 1.6vw, 15px);
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -99,12 +109,12 @@
 
     .analisis-grafico {
       margin: 16px auto 0 auto;
-      padding: 14px 18px;
+      padding: clamp(11px, 1.8vw, 14px) clamp(13px, 2vw, 18px);
       background-color: #fffdfa;
       border: 1.5px dashed #94a3b8;
       border-radius: 12px;
       text-align: left;
-      font-size: 19px;
+      font-size: clamp(16px, 1.9vw, 19px);
       line-height: 1.45;
       color: #1f2937;
     }
@@ -120,6 +130,7 @@
       justify-content: center;
       gap: 10px;
       margin-bottom: 18px;
+      width: 100%;
     }
 
     .fila-controles-ramas {
@@ -127,7 +138,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px 10px;
+      width: 100%;
     }
 
     .filtros-empresas,
@@ -146,11 +158,12 @@
       background: #fffdfa;
       color: #2d3436;
       border-radius: 20px;
-      padding: 6px 15px;
+      padding: 6px 14px;
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: 17px;
+      font-size: clamp(15px, 1.8vw, 17px);
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .btn-filtro-metrica:hover,
@@ -170,9 +183,11 @@
     .selector-provincia-wrap,
     .selector-gestion-wrap {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      font-size: 18px;
+      justify-content: center;
+      gap: 6px 8px;
+      font-size: clamp(16px, 1.8vw, 18px);
       color: #1f2937;
     }
 
@@ -182,17 +197,23 @@
       background: #fffdfa;
       color: #2d3436;
       border-radius: 20px;
-      padding: 5px 15px;
+      padding: 5px 14px;
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: 17px;
+      font-size: clamp(15px, 1.7vw, 17px);
       cursor: pointer;
+      max-width: 100%;
     }
 
+    /* Cabecera centrada sobre cada panel en Gráficos 3 y 4 */
     .fila-cabecera-sectores {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-bottom: 8px;
+      margin: 0 auto 8px auto;
+      width: 100%;
+      max-width: 1060px;
+      min-height: 68px;
       align-items: end;
     }
 
@@ -202,19 +223,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 6px;
     }
 
     .badge-variacion-total {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       padding: 4px 14px;
       border-radius: 12px;
-      font-size: 17px;
+      font-size: clamp(15px, 1.75vw, 17px);
+      line-height: 1.25;
       border: 1.5px solid #2d3436;
       background: #fffdfa;
+      text-align: center;
     }
 
     .badge-variacion-total.positiva {
@@ -233,18 +257,18 @@
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      background: rgba(31, 41, 55, 0.95);
+      background: rgba(31, 41, 55, 0.96);
       color: #ffffff;
       padding: 8px 12px;
       border-radius: 10px;
       border: 1.5px solid #fdfbf7;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: 17px;
+      font-size: clamp(15px, 1.8vw, 17px);
       line-height: 1.35;
       text-align: left;
       display: none;
-      max-width: 340px;
+      max-width: min(380px, calc(100vw - 20px));
     }
 
     #tooltipRough .tt-titulo {
@@ -253,9 +277,37 @@
       margin-bottom: 2px;
     }
 
+    #tooltipRough .tt-creacion {
+      color: #4ade80;
+      font-weight: bold;
+    }
+
+    #tooltipRough .tt-destruccion {
+      color: #f87171;
+      font-weight: bold;
+    }
+
     @media (max-width: 768px) {
       .fila-cabecera-sectores {
         grid-template-columns: 1fr;
+        gap: 14px;
+        min-height: 0;
+      }
+
+      .columna-cabecera-izq,
+      .columna-cabecera-der {
+        position: static !important;
+        transform: none !important;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn-filtro-metrica,
+      .btn-filtro-empresas,
+      .btn-filtro-base100 {
+        padding: 5px 11px;
+        white-space: normal;
       }
     }
   </style>
@@ -331,11 +383,11 @@
       <h2>Variación de Empresas por Sector Económico</h2>
       <p class="subtitulo-grafico" id="subtituloSectores">Cargando datos de EmpresasTIPO.csv...</p>
 
-      <div class="fila-cabecera-sectores">
-        <div class="columna-cabecera-izq">
+      <div class="fila-cabecera-sectores" id="cabeceraSectores">
+        <div class="columna-cabecera-izq" id="colBadgeSectoresIA">
           <span class="badge-variacion-total" id="badgeVariacionInteranual">Cantidad de empresas: —</span>
         </div>
-        <div class="columna-cabecera-der">
+        <div class="columna-cabecera-der" id="colBadgeSectoresGest">
           <label class="selector-gestion-wrap" for="selectGestionSectores">
             <strong>Elija por gestión:</strong>
             <select id="selectGestionSectores" class="selector-gestion"></select>
@@ -353,11 +405,11 @@
       <h2>Variación de Empresas por Provincia</h2>
       <p class="subtitulo-grafico" id="subtituloProvinciasDiv">Cargando datos de EmpresasProvincias.csv...</p>
 
-      <div class="fila-cabecera-sectores">
-        <div class="columna-cabecera-izq">
+      <div class="fila-cabecera-sectores" id="cabeceraProvincias">
+        <div class="columna-cabecera-izq" id="colBadgeProvIA">
           <span class="badge-variacion-total" id="badgeProvinciasInteranual">Cantidad de empresas: —</span>
         </div>
-        <div class="columna-cabecera-der">
+        <div class="columna-cabecera-der" id="colBadgeProvGest">
           <label class="selector-gestion-wrap" for="selectGestionProvincias">
             <strong>Elija por gestión:</strong>
             <select id="selectGestionProvincias" class="selector-gestion"></select>
@@ -375,6 +427,64 @@
     (async function iniciarTemaEmpresas() {
       const tooltip = document.getElementById('tooltipRough');
       const seccionEmpresas = document.getElementById('seccionEmpresas');
+
+      function esVistaMovil() {
+        return window.innerWidth <= 768;
+      }
+
+      // Alinea los badges exactamente al centro real de cada panel (teniendo en cuenta el ancho de etiquetas izquierdo)
+      function posicionarCabeceraPaneles(cabeceraId, colIzqId, colDerId, canvasEl, margenLeftEtq, gapPaneles, margenRight) {
+        const cabecera = document.getElementById(cabeceraId);
+        const colIzq = document.getElementById(colIzqId);
+        const colDer = document.getElementById(colDerId);
+        if (!cabecera || !colIzq || !colDer || !canvasEl) return;
+
+        if (esVistaMovil()) {
+          cabecera.style.display = 'flex';
+          cabecera.style.flexDirection = 'column';
+          cabecera.style.alignItems = 'center';
+          cabecera.style.gap = '14px';
+          cabecera.style.minHeight = '0';
+
+          [colIzq, colDer].forEach(col => {
+            col.style.position = 'static';
+            col.style.left = '';
+            col.style.top = '';
+            col.style.transform = 'none';
+            col.style.width = '100%';
+          });
+          return;
+        }
+
+        const rectCanvas = canvasEl.getBoundingClientRect();
+        const rectCab = cabecera.getBoundingClientRect();
+        if (!rectCanvas.width || !rectCab.width) return;
+
+        const scale = rectCanvas.width / canvasEl.width;
+        const p1X = margenLeftEtq * scale;
+        const anchoPanel = ((canvasEl.width - margenLeftEtq - gapPaneles - margenRight) / 2) * scale;
+        const p2X = (margenLeftEtq + (canvasEl.width - margenLeftEtq - gapPaneles - margenRight) / 2 + gapPaneles) * scale;
+
+        const centroPanel1EnCab = (rectCanvas.left - rectCab.left) + p1X + anchoPanel / 2;
+        const centroPanel2EnCab = (rectCanvas.left - rectCab.left) + p2X + anchoPanel / 2;
+
+        cabecera.style.display = 'block';
+        cabecera.style.minHeight = '72px';
+
+        colIzq.style.position = 'absolute';
+        colIzq.style.bottom = '0px';
+        colIzq.style.left = `${centroPanel1EnCab}px`;
+        colIzq.style.transform = 'translateX(-50%)';
+        colIzq.style.width = 'max-content';
+        colIzq.style.maxWidth = `${Math.max(180, anchoPanel + 40)}px`;
+
+        colDer.style.position = 'absolute';
+        colDer.style.bottom = '0px';
+        colDer.style.left = `${centroPanel2EnCab}px`;
+        colDer.style.transform = 'translateX(-50%)';
+        colDer.style.width = 'max-content';
+        colDer.style.maxWidth = `${Math.max(200, anchoPanel + 40)}px`;
+      }
 
       function mostrarTooltip(e, titulo, detalle) {
         tooltip.innerHTML = `<div class="tt-titulo">${titulo}</div><div>${detalle}</div>`;
@@ -541,6 +651,11 @@
         sep: 'Sep', sept: 'Sep', oct: 'Oct', nov: 'Nov', dic: 'Dic'
       };
 
+      const MAPA_MESES_NUM = {
+        ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6,
+        jul: 7, ago: 8, sep: 9, sept: 9, oct: 10, nov: 11, dic: 12
+      };
+
       function formatearFechaEmpresas(str) {
         if (!str) return '';
         const limpio = str.trim();
@@ -562,6 +677,75 @@
           return `${mesFmt} ${yyyy}`;
         }
         return limpio;
+      }
+
+      function parsearFechaADate(str, finDeMes = false) {
+        if (!str) return null;
+        const limpio = str.trim().toLowerCase();
+
+        const mCorto = limpio.match(/^([a-z]{3,4})[-/](\d{2,4})$/);
+        if (mCorto) {
+          const mes = MAPA_MESES_NUM[mCorto[1]];
+          const yRaw = parseInt(mCorto[2], 10);
+          if (mes && Number.isFinite(yRaw)) {
+            const anio = mCorto[2].length === 2 ? (yRaw >= 90 ? 1900 + yRaw : 2000 + yRaw) : yRaw;
+            return finDeMes ? new Date(anio, mes, 0) : new Date(anio, mes - 1, 1);
+          }
+        }
+
+        const mLargo = limpio.match(/^([a-z]+)[/\s]+(\d{4})$/);
+        if (mLargo) {
+          const mapaMesLargo = {
+            enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6,
+            julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11, diciembre: 12
+          };
+          const mes = mapaMesLargo[mLargo[1]] || MAPA_MESES_NUM[mLargo[1].slice(0, 3)];
+          const anio = parseInt(mLargo[2], 10);
+          if (mes && Number.isFinite(anio)) {
+            return finDeMes ? new Date(anio, mes, 0) : new Date(anio, mes - 1, 1);
+          }
+        }
+
+        return null;
+      }
+
+      function calcularRitmoDiarioGestion(politicoNombre, fechasArr, valoresNominalesArr, politicosArr) {
+        if (!politicoNombre || !Array.isArray(politicosArr) || !Array.isArray(valoresNominalesArr)) return null;
+
+        const indices = [];
+        for (let i = 0; i < politicosArr.length; i++) {
+          if ((politicosArr[i] || '').trim() === politicoNombre && Number.isFinite(valoresNominalesArr[i])) {
+            indices.push(i);
+          }
+        }
+        if (!indices.length) return null;
+
+        const idxIni = indices[0];
+        const idxFin = indices[indices.length - 1];
+        const valIni = valoresNominalesArr[idxIni];
+        const valFin = valoresNominalesArr[idxFin];
+
+        const dIni = parsearFechaADate(fechasArr[idxIni], false);
+        const dFin = parsearFechaADate(fechasArr[idxFin], true);
+
+        let dias = 30;
+        if (dIni && dFin) {
+          const diffMs = dFin.getTime() - dIni.getTime();
+          dias = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)) + 1);
+        } else {
+          dias = Math.max(1, (idxFin - idxIni + 1) * 30);
+        }
+
+        const diffNeta = valFin - valIni;
+        const porDia = diffNeta / dias;
+
+        return {
+          diffNeta,
+          dias,
+          porDia,
+          fIni: formatearFechaEmpresas(fechasArr[idxIni]),
+          fFin: formatearFechaEmpresas(fechasArr[idxFin])
+        };
       }
 
       function formatearValorEmpresas(val, metrica) {
@@ -1560,7 +1744,32 @@
             ? `<strong>${formatearCadaMil(encontrado.valor)}</strong> empresas cada 1.000 habitantes`
             : `<strong>${formatearNumero(encontrado.valor)} empresas</strong>`;
           const extraPol = encontrado.politico ? `<br>Gestión: <strong>${encontrado.politico}</strong>` : '';
-          mostrarTooltip(e, encontrado.jurisdiccion, `${formatearFechaEmpresas(encontrado.fecha)}: ${valStr}${extraPol}`);
+
+          let extraRitmoDiario = '';
+          if (encontrado.politico) {
+            const serieNom = modoEmpresas === 'total'
+              ? datosEmpresas.totalPais
+              : datosEmpresas.porJurisdiccion[encontrado.jurisdiccion];
+            const polSerie = modoEmpresas === 'total'
+              ? datosEmpresas.politicoTotalPais
+              : datosEmpresas.politicoPorJurisdiccion[encontrado.jurisdiccion];
+            const infoRitmo = calcularRitmoDiarioGestion(
+              encontrado.politico,
+              datosEmpresas.fechas,
+              serieNom,
+              polSerie
+            );
+            if (infoRitmo) {
+              const esDestruccion = infoRitmo.porDia < 0;
+              const claseColor = esDestruccion ? 'tt-destruccion' : 'tt-creacion';
+              const verboAccion = esDestruccion ? 'se destruyeron' : 'se crearon';
+              const ritmoAbsFmt = Math.abs(infoRitmo.porDia).toFixed(2).replace('.', ',');
+              const netasAbsFmt = formatearNumero(Math.abs(infoRitmo.diffNeta));
+              extraRitmoDiario = `<br>Ritmo diario (${infoRitmo.fIni}–${infoRitmo.fFin}, ${infoRitmo.dias} días): <span class="${claseColor}">${verboAccion} ${ritmoAbsFmt} empresas por día</span> (${netasAbsFmt} netas)`;
+            }
+          }
+
+          mostrarTooltip(e, encontrado.jurisdiccion, `${formatearFechaEmpresas(encontrado.fecha)}: ${valStr}${extraPol}${extraRitmoDiario}`);
           return;
         }
 
@@ -2146,6 +2355,8 @@
       const badgeVariacionInteranual = document.getElementById('badgeVariacionInteranual');
       const badgeVariacionGestion = document.getElementById('badgeVariacionGestion');
 
+      const MARGEN_SECTORES = { top: 54, bottom: 48, leftLabels: 215, gapPaneles: 36, right: 24 };
+
       const MAPA_MESES = {
         ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6,
         jul: 7, ago: 8, sep: 9, sept: 9, oct: 10, nov: 11, dic: 12
@@ -2260,7 +2471,6 @@
 
         const todasClaves = Array.from(fechasMapaSectores.keys()).sort((a, b) => a - b);
 
-        // Si en el CSV ya viene un tramo explícito de Milei, lo tomamos; si no, lo derivamos desde Dic-23 (202312) hasta el último mes disponible
         const polMileiExpl = ordenPoliticosSector.find(p => p.toLowerCase().includes('milei'));
         const mesesMileiExpl = polMileiExpl ? Array.from(setsMeses[polMileiExpl] || []).sort((a, b) => a - b) : [];
         const clavesMilei = mesesMileiExpl.length
@@ -2360,6 +2570,16 @@
         ctxSectores.clearRect(0, 0, canvasSectores.width, canvasSectores.height);
         hitBarrasSectores = [];
 
+        posicionarCabeceraPaneles(
+          'cabeceraSectores',
+          'colBadgeSectoresIA',
+          'colBadgeSectoresGest',
+          canvasSectores,
+          MARGEN_SECTORES.leftLabels,
+          MARGEN_SECTORES.gapPaneles,
+          MARGEN_SECTORES.right
+        );
+
         const clavesOrdenadas = Array.from(fechasMapaSectores.keys()).sort((a, b) => a - b);
         if (!clavesOrdenadas.length) {
           subtituloSectores.textContent = 'No se encontraron datos válidos en EmpresasTIPO.csv';
@@ -2426,7 +2646,7 @@
         const filasG1 = [...filasCalculadas].sort((a, b) => b.varIA - a.varIA);
         const filasG2 = [...filasCalculadas].sort((a, b) => b.varPol - a.varPol);
 
-        const margen = { top: 54, bottom: 48, leftLabels: 215, gapPaneles: 36, right: 24 };
+        const margen = MARGEN_SECTORES;
         const anchoDisponible = canvasSectores.width - margen.leftLabels - margen.gapPaneles - margen.right;
         const anchoPanel = anchoDisponible / 2;
         const altoPlot = canvasSectores.height - margen.top - margen.bottom;
@@ -2620,6 +2840,8 @@
       const badgeProvIA = document.getElementById('badgeProvinciasInteranual');
       const badgeProvGest = document.getElementById('badgeProvinciasGestion');
 
+      const MARGEN_PROV = { top: 54, bottom: 48, leftLabels: 185, gapPaneles: 36, right: 24 };
+
       const datosPorProvincia = {};
       const mapaFechasProv = new Map();
       const gestionesProv = {};
@@ -2749,6 +2971,16 @@
         ctxProv.clearRect(0, 0, canvasProv.width, canvasProv.height);
         hitBarrasProv = [];
 
+        posicionarCabeceraPaneles(
+          'cabeceraProvincias',
+          'colBadgeProvIA',
+          'colBadgeProvGest',
+          canvasProv,
+          MARGEN_PROV.leftLabels,
+          MARGEN_PROV.gapPaneles,
+          MARGEN_PROV.right
+        );
+
         const clavesOrdenadas = Array.from(mapaFechasProv.keys()).sort((a, b) => a - b);
         if (!clavesOrdenadas.length) {
           subtituloProvEl.textContent = 'No se encontraron datos válidos en EmpresasProvincias.csv';
@@ -2820,7 +3052,7 @@
         const filasG1 = [...filasCalculadas].sort((a, b) => b.varIA - a.varIA);
         const filasG2 = [...filasCalculadas].sort((a, b) => b.varGest - a.varGest);
 
-        const margen = { top: 54, bottom: 48, leftLabels: 185, gapPaneles: 36, right: 24 };
+        const margen = MARGEN_PROV;
         const anchoPanel = (canvasProv.width - margen.leftLabels - margen.gapPaneles - margen.right) / 2;
         const altoPlot = canvasProv.height - margen.top - margen.bottom;
         const nFilas = filasG1.length;
@@ -3003,6 +3235,29 @@
         dibujarGraficoProvinciasDivergente();
       });
 
+      function reajustarResponsive() {
+        posicionarCabeceraPaneles(
+          'cabeceraSectores',
+          'colBadgeSectoresIA',
+          'colBadgeSectoresGest',
+          canvasSectores,
+          MARGEN_SECTORES.leftLabels,
+          MARGEN_SECTORES.gapPaneles,
+          MARGEN_SECTORES.right
+        );
+        posicionarCabeceraPaneles(
+          'cabeceraProvincias',
+          'colBadgeProvIA',
+          'colBadgeProvGest',
+          canvasProv,
+          MARGEN_PROV.leftLabels,
+          MARGEN_PROV.gapPaneles,
+          MARGEN_PROV.right
+        );
+      }
+
+      window.addEventListener('resize', reajustarResponsive);
+
       try {
         await Promise.all([
           cargarEmpresasProvinciasCSV(),
@@ -3023,6 +3278,7 @@
       dibujarGraficosSectores();
       renderizarSelectGestionesProv();
       dibujarGraficoProvinciasDivergente();
+      reajustarResponsive();
     })();
   </script>
 </body>
