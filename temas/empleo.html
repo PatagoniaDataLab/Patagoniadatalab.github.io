@@ -1,14 +1,17 @@
 <style>
   .seccion-rough {
+    --ancho-pagina: 1180px;
     --offset-sticky-provincias: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 32px;
-    padding: 24px 20px 40px 20px;
+    gap: clamp(18px, 3vw, 32px);
+    padding: clamp(14px, 2.5vw, 24px) clamp(10px, 2.2vw, 20px) clamp(28px, 4vw, 44px) clamp(10px, 2.2vw, 20px);
     background-color: #fdfbf7;
     font-family: 'Patrick Hand', cursive, sans-serif;
+    width: 100%;
+    overflow-x: clip;
     box-sizing: border-box;
   }
 
@@ -26,15 +29,16 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: clamp(6px, 1.2vw, 10px);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(6px);
-    padding: 12px 18px;
+    padding: clamp(8px, 1.5vw, 12px) clamp(10px, 2vw, 18px);
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     border: 2px solid #222;
-    max-width: 1020px;
+    max-width: var(--ancho-pagina);
     width: 100%;
+    min-width: 0;
   }
 
   .nav-fila-principal,
@@ -43,7 +47,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px 10px;
+    gap: clamp(6px, 1vw, 10px);
     width: 100%;
   }
 
@@ -53,9 +57,9 @@
   }
 
   .nav-provincias-label {
-    font-size: 18px;
+    font-size: clamp(15px, 1.9vw, 19px);
     color: #374151;
-    margin-right: 4px;
+    margin-right: 2px;
   }
 
   .btn-nav-ambito,
@@ -64,9 +68,10 @@
     background: #fffdfa;
     color: #2d3436;
     border-radius: 20px;
-    padding: 6px 16px;
+    padding: clamp(4px, 0.8vw, 6px) clamp(11px, 1.6vw, 16px);
     font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 17px;
+    font-size: clamp(14px, 1.8vw, 18px);
+    line-height: 1.2;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -85,42 +90,49 @@
 
   .seccion-rough .tarjeta {
     background: #ffffff;
-    padding: 30px;
+    padding: clamp(14px, 3vw, 30px);
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     border: 2px solid #222;
-    max-width: 1020px;
+    max-width: var(--ancho-pagina);
     width: 100%;
+    min-width: 0;
     text-align: center;
   }
 
   .seccion-rough h1,
   .seccion-rough h2 {
     margin: 0 0 8px 0;
-    font-size: 32px;
+    font-size: clamp(22px, 3.3vw, 35px);
+    line-height: 1.15;
     color: #1f2937;
+    text-align: center;
   }
 
   .seccion-rough .subtitulo-grafico {
-    margin: 0 0 18px 0;
-    font-size: 18px;
+    margin: 0 0 clamp(12px, 2vw, 18px) 0;
+    font-size: clamp(15px, 2vw, 20px);
+    line-height: 1.3;
     color: #4b5563;
+    text-align: center;
   }
 
   .seccion-rough canvas {
+    display: block;
+    width: 100%;
     max-width: 100%;
     height: auto;
     cursor: pointer;
   }
 
   .analisis-grafico {
-    margin: 18px auto 0 auto;
-    padding: 14px 18px;
+    margin: clamp(12px, 2vw, 18px) auto 0 auto;
+    padding: clamp(10px, 1.8vw, 14px) clamp(12px, 2vw, 18px);
     background-color: #fffdfa;
     border: 1.5px dashed #94a3b8;
     border-radius: 12px;
     text-align: left;
-    font-size: 18px;
+    font-size: clamp(15px, 1.9vw, 19px);
     line-height: 1.45;
     color: #1f2937;
   }
@@ -135,15 +147,16 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px 16px;
-    margin-bottom: 18px;
+    gap: clamp(8px, 1.4vw, 16px);
+    margin-bottom: clamp(12px, 2vw, 18px);
+    width: 100%;
   }
 
   .filtros-ramas {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: clamp(6px, 1vw, 8px);
   }
 
   .selector-ciudad-mt,
@@ -154,20 +167,22 @@
     border-radius: 20px;
     padding: 5px 14px;
     font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
+    font-size: clamp(14px, 1.75vw, 17px);
     cursor: pointer;
+    max-width: 100%;
   }
 
   .selector-ciudad-mt {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .etiqueta-filtro-ocup {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    font-size: 18px;
+    font-size: clamp(15px, 1.9vw, 19px);
     color: #1f2937;
   }
 
@@ -176,9 +191,10 @@
     background: #fffdfa;
     color: #2d3436;
     border-radius: 20px;
-    padding: 5px 14px;
+    padding: clamp(5px, 0.8vw, 6px) clamp(11px, 1.5vw, 15px);
     font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
+    font-size: clamp(14px, 1.75vw, 17px);
+    line-height: 1.2;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -197,20 +213,25 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 18px;
-    margin-top: 15px;
+    gap: clamp(10px, 1.8vw, 18px);
+    margin-top: 12px;
   }
 
   .item-donut {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 170px;
-    padding: 12px 8px;
+    width: clamp(132px, 20vw, 170px);
+    padding: clamp(8px, 1.4vw, 12px) 8px;
     border: 1.5px dashed #cbd5e1;
     border-radius: 12px;
     background-color: #fffdfa;
     transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .item-donut canvas {
+    width: clamp(104px, 16vw, 150px);
+    height: auto;
   }
 
   .item-donut.destacada {
@@ -221,7 +242,8 @@
 
   .item-donut h3 {
     margin: 6px 0 0 0;
-    font-size: 21px;
+    font-size: clamp(17px, 2.2vw, 22px);
+    line-height: 1.2;
     color: #1f2937;
     font-weight: normal;
   }
@@ -230,24 +252,35 @@
     position: fixed;
     pointer-events: none;
     z-index: 9999;
-    background: rgba(31, 41, 55, 0.95);
+    background: rgba(31, 41, 55, 0.96);
     color: #ffffff;
     padding: 8px 12px;
     border-radius: 10px;
     border: 1.5px solid #fdfbf7;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     font-family: 'Patrick Hand', cursive, sans-serif;
-    font-size: 16px;
+    font-size: clamp(14px, 1.8vw, 17px);
     line-height: 1.35;
     text-align: left;
     display: none;
-    max-width: 320px;
+    max-width: min(320px, calc(100vw - 20px));
   }
 
   #tooltipRough .tt-titulo {
     font-weight: bold;
     color: #55efc4;
     margin-bottom: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .nav-provincias-analisis {
+      border-radius: 14px;
+    }
+
+    .item-donut {
+      width: calc(50% - 6px);
+      max-width: 170px;
+    }
   }
 </style>
 
@@ -284,14 +317,14 @@
       </label>
     </div>
 
-    <canvas id="graficoSituacionOcupacional" width="960" height="770"></canvas>
+    <canvas id="graficoSituacionOcupacional" width="1120" height="770"></canvas>
     <p class="analisis-grafico" id="analisisSituacionOcupacional"></p>
   </div>
 
-  <!-- 1. SEGUNDO GRÁFICO: EVOLUCIÓN POR RAMA DE ACTIVIDAD (DESDE EMPLEO.CSV) -->
+  <!-- 1. SEGUNDO GRÁFICO: EVOLUCIÓN POR RAMA DE ACTIVIDAD (DESDE EVOL RAMA POR ACT.CSV) -->
   <div class="tarjeta">
     <h2>Evolución por Rama de Actividad</h2>
-    <p class="subtitulo-grafico" id="subtituloRamas">Cargando datos de Empleo.csv...</p>
+    <p class="subtitulo-grafico" id="subtituloRamas">Cargando datos de Evol Rama por Act.csv...</p>
 
     <div class="controles-ramas">
       <div class="filtros-ramas" id="filtrosRamas">
@@ -301,32 +334,32 @@
       </div>
     </div>
 
-    <canvas id="graficoRamasLineas" width="960" height="520"></canvas>
+    <canvas id="graficoRamasLineas" width="1120" height="540"></canvas>
     <p class="analisis-grafico" id="analisisRamas"></p>
   </div>
 
-  <!-- 2. TERCER GRÁFICO: BARRAS LADO A LADO POR SECTOR ECONÓMICO (DESDE EMPLEO.CSV: LOCAL/NOLOCAL) -->
+  <!-- 2. TERCER GRÁFICO: BARRAS LADO A LADO POR SECTOR ECONÓMICO (DESDE LOCAL-NOLOCAL.CSV) -->
   <div class="tarjeta">
     <h2>Distribución por Sector Económico</h2>
-    <p class="subtitulo-grafico" id="subtituloLocalNoLocal">Cargando datos de Empleo.csv...</p>
-    <canvas id="graficoRough" width="960" height="500"></canvas>
+    <p class="subtitulo-grafico" id="subtituloLocalNoLocal">Cargando datos de Local-NoLocal.csv...</p>
+    <canvas id="graficoRough" width="1120" height="500"></canvas>
     <p class="analisis-grafico" id="analisisLocalNoLocal"></p>
   </div>
 
-  <!-- 3. CUARTO GRÁFICO: DONUTS POR PROVINCIA (DESDE EMPLEO.CSV: TIPO = DONUT) -->
+  <!-- 3. CUARTO GRÁFICO: DONUTS POR PROVINCIA / PAÍS (DESDE DONUT.CSV) -->
   <div class="tarjeta">
     <h2 id="tituloDonuts">Porcentaje de mano de obra no local</h2>
-    <p class="subtitulo-grafico" id="subtituloDonuts">Cargando datos de Empleo.csv...</p>
+    <p class="subtitulo-grafico" id="subtituloDonuts">Cargando datos de Donut.csv...</p>
     <div class="grid-donuts" id="contenedorDonuts"></div>
     <p class="analisis-grafico" id="analisisDonuts"></p>
   </div>
 
-  <!-- 4. QUINTO GRÁFICO: MERCADO DE TRABAJO POR SEXO (DESDE EMPLEO.CSV) -->
+  <!-- 4. QUINTO GRÁFICO: MERCADO DE TRABAJO POR SEXO (DESDE MERC TRABAJO POR CIUDAD.CSV) -->
   <div class="tarjeta">
     <h2 id="tituloMercadoTrabajo">Mercado de Trabajo</h2>
-    <p class="subtitulo-grafico" id="subtituloMercadoTrabajo">Cargando datos de Empleo.csv...</p>
+    <p class="subtitulo-grafico" id="subtituloMercadoTrabajo">Cargando datos de Merc trabajo por ciudad.csv...</p>
     <select id="selectCiudadMT" class="selector-ciudad-mt" aria-label="Seleccionar aglomerado o ciudad" style="display: none;"></select>
-    <canvas id="graficoMercadoTrabajo" width="960" height="520"></canvas>
+    <canvas id="graficoMercadoTrabajo" width="1120" height="520"></canvas>
     <p class="analisis-grafico" id="analisisMercadoTrabajo"></p>
   </div>
 </div>
@@ -428,6 +461,7 @@
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[°º]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -474,7 +508,7 @@
       'Servicios Comunitarios, Sociales Y Personales N.C.P.': { corta: 'Serv. comunitarios', color: '#636e72', principal: false }
     };
 
-    const datosPorProvincia = {};
+    const datosEvolRamas = {};
     const datosLocalNoLocal = {};
     const datosDonuts = { titulo: 'Porcentaje de mano de obra no local', items: [] };
     const datosMercadoTrabajo = {};
@@ -535,6 +569,37 @@
       });
     }
 
+    function parsearCSVPrimeras3Columnas(texto) {
+      const textoLimpio = texto.replace(/^\uFEFF/, '');
+      const lineas = textoLimpio.split(/\r?\n/).filter(l => l.trim() !== '');
+      if (lineas.length < 2) return [];
+      const sep = lineas[0].includes(';') ? ';' : ',';
+
+      return lineas.slice(1).map(linea => {
+        const celdas = linea.split(sep);
+        return {
+          provincia: (celdas[0] || '').trim(),
+          tipo: (celdas[1] || '').trim(),
+          valor: (celdas[2] || '').trim()
+        };
+      });
+    }
+
+    async function leerPrimerCSVDisponible(rutas) {
+      for (const ruta of rutas) {
+        try {
+          const r = await fetch(encodeURI(ruta));
+          if (r.ok) {
+            const txt = await r.text();
+            if (txt && txt.trim().length > 0 && !txt.trim().toLowerCase().startsWith('<!doctype')) {
+              return txt;
+            }
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
     function partirEtiquetaActiv(activStr) {
       const texto = activStr.replace(/petroleo/i, 'petróleo');
       if (texto === 'Agricultura, ganadería y pesca') return ['Agricultura,', 'ganadería y', 'pesca'];
@@ -561,97 +626,197 @@
       return matchProv ? { clave: matchProv, valor: diccionario[matchProv] } : null;
     }
 
-    async function cargarEmpleoCSV() {
-      const resp = await fetch('Datos/Empleo/Empleo.csv');
-      if (!resp.ok) throw new Error('No se pudo cargar Datos/Empleo/Empleo.csv');
-      const texto = await resp.text();
+    async function cargarEvolRamaPorActCSV() {
+      const texto = await leerPrimerCSVDisponible([
+        'Empleo/Evol Rama por Act.csv',
+        'Datos/Empleo/Evol Rama por Act.csv',
+        'Evol Rama por Act.csv'
+      ]);
+      if (!texto) return;
+
       const filas = parsearCSV(texto);
+      const acumulado = {};
+      const trimestresNorm = trimestresCols.map(normalizarTexto);
 
-      filas
-        .filter(f => f['Tipo'] === 'Ramas de actividad')
-        .forEach(fila => {
-          const prov = fila['Provincia'];
-          const ramaRaw = fila['Ramas de actividad'];
-          if (!prov || !ramaRaw) return;
-          if (!datosPorProvincia[prov]) datosPorProvincia[prov] = {};
-          datosPorProvincia[prov][ramaRaw] = trimestresCols.map(col => parsearValorNumerico(fila[col]));
-        });
+      filas.forEach(fila => {
+        const prov = (fila['Provincia'] || fila['provincia'] || '').trim();
+        const ramaRaw = fila['Ramas de actividad'] || fila['ramas de actividad'] || '';
+        const fechaNorm = normalizarTexto(fila['fecha'] || fila['Fecha'] || '');
+        const val = parsearValorNumerico(fila['Valor'] ?? fila['valor']);
 
-      const tempLNL = {};
-      filas
-        .filter(f => f['Tipo'] === 'Local/NoLocal')
-        .forEach(fila => {
-          const prov = fila['Provincia'];
-          const activ = fila['Activ'];
-          const genero = fila['Genero'];
-          const num = parsearValorNumerico(fila['valor']);
-          if (!prov || !activ || !genero) return;
+        if (!prov || !ramaRaw.trim() || !fechaNorm) return;
+        const idxFecha = trimestresNorm.indexOf(fechaNorm);
+        if (idxFecha === -1) return;
 
-          if (!tempLNL[prov]) {
-            tempLNL[prov] = { porActiv: {}, totalLocal: 0, totalNoLocal: 0, tieneTotal: false };
-          }
-          if (activ.trim().toLowerCase() === 'total') {
-            tempLNL[prov].tieneTotal = true;
-            if (genero === 'Local') tempLNL[prov].totalLocal = num;
-            if (genero === 'No Local') tempLNL[prov].totalNoLocal = num;
-            return;
-          }
-          if (!tempLNL[prov].porActiv[activ]) {
-            tempLNL[prov].porActiv[activ] = { activ, local: 0, noLocal: 0 };
-          }
-          if (genero === 'Local') tempLNL[prov].porActiv[activ].local = num;
-          if (genero === 'No Local') tempLNL[prov].porActiv[activ].noLocal = num;
-        });
-
-      Object.entries(tempLNL).forEach(([prov, info]) => {
-        const listaActiv = Object.values(info.porActiv).map(item => ({
-          activ: item.activ,
-          lineas: partirEtiquetaActiv(item.activ),
-          noLocal: item.noLocal,
-          local: item.local
-        }));
-        const sumLocal = listaActiv.reduce((acc, item) => acc + item.local, 0);
-        const sumNoLocal = listaActiv.reduce((acc, item) => acc + item.noLocal, 0);
-
-        datosLocalNoLocal[prov] = {
-          actividades: listaActiv,
-          totalLocal: info.tieneTotal ? info.totalLocal : sumLocal,
-          totalNoLocal: info.tieneTotal ? info.totalNoLocal : sumNoLocal
-        };
+        if (!acumulado[prov]) acumulado[prov] = {};
+        if (!acumulado[prov][ramaRaw]) {
+          acumulado[prov][ramaRaw] = new Array(trimestresCols.length).fill(0);
+        }
+        acumulado[prov][ramaRaw][idxFecha] = val;
       });
 
-      const filasDonut = filas.filter(f => f['Tipo'] === 'Donut');
-      if (filasDonut.length) {
-        const paletaDonut = ['#55efc4', '#74b9ff', '#a29bfe', '#fab1a0', '#ffeaa7'];
-        const activTitulo = filasDonut.find(f => f['Activ'] && f['Activ'].trim() !== '')?.['Activ']?.trim();
-        datosDonuts.titulo = normalizarTituloNoLocal(activTitulo);
-        datosDonuts.items = filasDonut
-          .filter(f => f['Provincia'])
-          .map((fila, idx) => ({
-            nombre: fila['Provincia'],
-            porcentaje: parsearValorNumerico(fila['valor']),
-            color: paletaDonut[idx % paletaDonut.length]
-          }))
-          .sort((a, b) => b.porcentaje - a.porcentaje);
+      if (Object.keys(acumulado).length > 0) {
+        Object.keys(datosEvolRamas).forEach(k => delete datosEvolRamas[k]);
+        Object.assign(datosEvolRamas, acumulado);
       }
+    }
 
-      filas
-        .filter(f => f['Tipo'] === 'Mercado de Trabajo')
-        .forEach(fila => {
-          const prov = fila['Provincia'];
-          const ciudad = fila['Ciudad'] || prov;
-          const activ = fila['Activ'];
-          const genero = fila['Genero'];
-          const num = parsearValorNumerico(fila['valor']);
-          if (!prov || !activ || !genero) return;
+    async function cargarLocalNoLocalCSV() {
+      const texto = await leerPrimerCSVDisponible([
+        'Empleo/Local-NoLocal.csv',
+        'Datos/Empleo/Local-NoLocal.csv',
+        'Local-NoLocal.csv'
+      ]);
+      if (!texto) return;
 
-          if (!datosMercadoTrabajo[prov]) datosMercadoTrabajo[prov] = {};
-          if (!datosMercadoTrabajo[prov][ciudad]) datosMercadoTrabajo[prov][ciudad] = {};
-          if (!datosMercadoTrabajo[prov][ciudad][activ]) {
-            datosMercadoTrabajo[prov][ciudad][activ] = { Mujeres: 0, Varones: 0 };
-          }
-          datosMercadoTrabajo[prov][ciudad][activ][genero] = num;
+      const filas = parsearCSV(texto);
+      const tempLNL = {};
+
+      filas.forEach(fila => {
+        const prov = (fila['Provincia'] || fila['provincia'] || '').trim();
+        const activ = (fila['Activ'] || fila['activ'] || '').trim();
+        const generoRaw = normalizarTexto(fila['Genero'] || fila['genero'] || '');
+        const num = parsearValorNumerico(fila['valor'] ?? fila['Valor']);
+        if (!prov || !activ || !generoRaw) return;
+
+        const esNoLocal = generoRaw.includes('no local') || generoRaw.includes('nolocal');
+        const esLocal = !esNoLocal && generoRaw.includes('local');
+        if (!esLocal && !esNoLocal) return;
+
+        if (!tempLNL[prov]) {
+          tempLNL[prov] = { porActiv: {}, totalLocal: 0, totalNoLocal: 0, tieneTotal: false };
+        }
+        if (activ.toLowerCase() === 'total') {
+          tempLNL[prov].tieneTotal = true;
+          if (esLocal) tempLNL[prov].totalLocal = num;
+          if (esNoLocal) tempLNL[prov].totalNoLocal = num;
+          return;
+        }
+        if (!tempLNL[prov].porActiv[activ]) {
+          tempLNL[prov].porActiv[activ] = { activ, local: 0, noLocal: 0 };
+        }
+        if (esLocal) tempLNL[prov].porActiv[activ].local = num;
+        if (esNoLocal) tempLNL[prov].porActiv[activ].noLocal = num;
+      });
+
+      if (Object.keys(tempLNL).length > 0) {
+        Object.keys(datosLocalNoLocal).forEach(k => delete datosLocalNoLocal[k]);
+        Object.entries(tempLNL).forEach(([prov, info]) => {
+          const listaActiv = Object.values(info.porActiv).map(item => ({
+            activ: item.activ,
+            lineas: partirEtiquetaActiv(item.activ),
+            noLocal: item.noLocal,
+            local: item.local
+          }));
+          const sumLocal = listaActiv.reduce((acc, item) => acc + item.local, 0);
+          const sumNoLocal = listaActiv.reduce((acc, item) => acc + item.noLocal, 0);
+
+          datosLocalNoLocal[prov] = {
+            actividades: listaActiv,
+            totalLocal: info.tieneTotal ? info.totalLocal : sumLocal,
+            totalNoLocal: info.tieneTotal ? info.totalNoLocal : sumNoLocal
+          };
         });
+      }
+    }
+
+    async function cargarDonutCSV() {
+      const texto = await leerPrimerCSVDisponible([
+        'Datos/Empleo/Donut.csv',
+        'Empleo/Donut.csv',
+        'Donut.csv'
+      ]);
+      if (!texto) return false;
+
+      const filas = parsearCSVPrimeras3Columnas(texto);
+      const porLugar = {};
+      const ordenLugar = [];
+
+      filas.forEach(fila => {
+        if (!fila.provincia || !fila.tipo || !fila.valor) return;
+
+        const nombreLugar = esClavePais(fila.provincia) ? 'País' : fila.provincia;
+        if (!porLugar[nombreLugar]) {
+          porLugar[nombreLugar] = {
+            nombre: nombreLugar,
+            esPais: esClavePais(fila.provincia),
+            noLocal: null,
+            local: null
+          };
+          ordenLugar.push(nombreLugar);
+        }
+
+        const tipoNorm = normalizarTexto(fila.tipo);
+        const val = parsearValorNumerico(fila.valor);
+        if (tipoNorm.includes('no local') || tipoNorm.includes('nolocal')) {
+          porLugar[nombreLugar].noLocal = val;
+        } else if (tipoNorm.includes('local')) {
+          porLugar[nombreLugar].local = val;
+        }
+      });
+
+      const lista = ordenLugar
+        .map(nombre => {
+          const item = porLugar[nombre];
+          const noLocal = item.noLocal ?? (item.local !== null ? Math.max(0, 100 - item.local) : 0);
+          const local = item.local ?? Math.max(0, 100 - noLocal);
+          return {
+            nombre: item.nombre,
+            esPais: item.esPais,
+            porcentaje: noLocal,
+            porcentajeLocal: local
+          };
+        })
+        .sort((a, b) => b.porcentaje - a.porcentaje);
+
+      if (!lista.length) return false;
+
+      const paletaDonut = ['#74b9ff', '#fab1a0', '#55efc4', '#ffeaa7', '#a29bfe', '#81ecec'];
+      datosDonuts.titulo = 'Porcentaje de mano de obra no local';
+      datosDonuts.items = lista.map((item, idx) => ({
+        ...item,
+        color: paletaDonut[idx % paletaDonut.length]
+      }));
+      return true;
+    }
+
+    async function cargarMercTrabajoPorCiudadCSV() {
+      const texto = await leerPrimerCSVDisponible([
+        'Datos/Empleo/Merc trabajo por ciudad.csv',
+        'Empleo/Merc trabajo por ciudad.csv',
+        'Merc trabajo por ciudad.csv'
+      ]);
+      if (!texto) return;
+
+      const filas = parsearCSV(texto);
+      Object.keys(datosMercadoTrabajo).forEach(k => delete datosMercadoTrabajo[k]);
+
+      filas.forEach(fila => {
+        const prov = (fila['Provincia'] || fila['provincia'] || '').trim();
+        const fecha = (fila['Fecha'] || fila['fecha'] || '').trim();
+        const ciudad = (fila['Ciudad'] || fila['ciudad'] || prov).trim();
+        const activ = (fila['Activ'] || fila['activ'] || '').trim();
+        const generoRaw = (fila['Genero'] || fila['genero'] || '').trim();
+        const num = parsearValorNumerico(fila['valor'] ?? fila['Valor']);
+        if (!prov || !ciudad || !activ || !generoRaw) return;
+
+        const generoNorm = normalizarTexto(generoRaw);
+        const sexo = generoNorm.startsWith('mujer')
+          ? 'Mujeres'
+          : (generoNorm.startsWith('varon') || generoNorm.startsWith('hombre') ? 'Varones' : generoRaw);
+
+        if (!datosMercadoTrabajo[prov]) datosMercadoTrabajo[prov] = {};
+        if (!datosMercadoTrabajo[prov][ciudad]) {
+          datosMercadoTrabajo[prov][ciudad] = { fecha: fecha || 'dic-25', indicadores: {} };
+        }
+        if (fecha) {
+          datosMercadoTrabajo[prov][ciudad].fecha = fecha;
+        }
+        if (!datosMercadoTrabajo[prov][ciudad].indicadores[activ]) {
+          datosMercadoTrabajo[prov][ciudad].indicadores[activ] = { Mujeres: 0, Varones: 0 };
+        }
+        datosMercadoTrabajo[prov][ciudad].indicadores[activ][sexo] = num;
+      });
     }
 
     function formatearNominalOcup(num) {
@@ -684,21 +849,15 @@
     }
 
     async function cargarSituacionOcupacionalCSV() {
-      const rutas = [
+      const texto = await leerPrimerCSVDisponible([
+        'Empleo/Situacion Ocupacional.csv',
         'Situacion Ocupacional.csv',
         'Datos/Empleo/Situacion Ocupacional.csv'
-      ];
-      let texto = null;
-      for (const ruta of rutas) {
-        try {
-          const r = await fetch(encodeURI(ruta));
-          if (r.ok) {
-            texto = await r.text();
-            break;
-          }
-        } catch (_) {}
+      ]);
+      if (!texto) {
+        datosSituacionOcupacional['País'] = respaldoSituacionOcupacionalPais;
+        return;
       }
-      if (!texto) throw new Error('No se encontró Situacion Ocupacional.csv');
 
       const filas = parsearCSV(texto);
       const grupos = {};
@@ -870,34 +1029,25 @@
       }
     }
 
-    try {
-      await Promise.all([
-        cargarEmpleoCSV(),
-        cargarSituacionOcupacionalCSV().catch(() => {
-          datosSituacionOcupacional['País'] = respaldoSituacionOcupacionalPais;
-        })
-      ]);
-    } catch (err) {
-      if (!Object.keys(datosSituacionOcupacional).length) {
-        datosSituacionOcupacional['País'] = respaldoSituacionOcupacionalPais;
-      }
-      seccionRough.insertAdjacentHTML(
-        'afterbegin',
-        `<div class="tarjeta"><p class="subtitulo-grafico" style="margin:0;color:#b91c1c;">Error leyendo CSV: ${err.message}. Verificá que la carpeta <strong>Datos/Empleo/</strong> exista y que abras la página desde un servidor local.</p></div>`
-      );
-    }
+    await Promise.allSettled([
+      cargarEvolRamaPorActCSV(),
+      cargarLocalNoLocalCSV(),
+      cargarDonutCSV(),
+      cargarMercTrabajoPorCiudadCSV(),
+      cargarSituacionOcupacionalCSV()
+    ]);
 
     function obtenerEtiquetaAmbito(ambito, prov) {
       return ambito === 'pais' ? 'País' : prov;
     }
 
     function actualizarAnalisisRamas(ambito, prov, modo) {
-      const resuelto = resolverAmbitoEnDiccionario(datosPorProvincia, ambito, prov);
+      const resuelto = resolverAmbitoEnDiccionario(datosEvolRamas, ambito, prov);
       const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
       const mapaProv = resuelto?.valor;
 
       if (!mapaProv) {
-        analisisRamasEl.textContent = `Sin datos en Empleo.csv para ${etiqAmbito}.`;
+        analisisRamasEl.textContent = `Sin datos en Evol Rama por Act.csv para ${etiqAmbito}.`;
         return;
       }
 
@@ -929,14 +1079,12 @@
         ? `Al 1° Trim 2026, las ramas con mayor volumen son <strong>${top1.corta}</strong> (${formatearNumero(top1.ultimo)}) y <strong>${top2.corta}</strong> (${formatearNumero(top2.ultimo)}).`
         : '';
 
-      const notaVista = modo === 'total'
-        ? 'En la vista <em>Total general</em> se observa el movimiento agregado de la serie.'
-        : modo === 'todas'
-          ? 'En la vista <em>Todas las ramas</em> se contrastan las 14 actividades en simultáneo.'
-          : 'En la vista <em>Principales ramas</em> se destacan los sectores de mayor peso.';
+      const seleccionTexto = ramaSeleccionadaClave
+        ? ` Rama seleccionada: <strong>${(estiloRamas[ramaSeleccionadaClave] || { corta: ramaSeleccionadaClave.trim() }).corta}</strong> (clic fuera de la línea o del título para quitar la selección).`
+        : ' Hacé clic en una rama de la leyenda o sobre la línea para resaltarla y ver todos sus valores.';
 
       analisisRamasEl.innerHTML =
-        `<strong>Análisis (${etiqAmbito}):</strong> El total agregado registró ${tendenciaTexto}. ${liderTexto} ${notaVista}`;
+        `<strong>Análisis (${etiqAmbito}):</strong> El total agregado registró ${tendenciaTexto}. ${liderTexto}${seleccionTexto}`;
     }
 
     function actualizarAnalisisLocalNoLocal(ambito, prov) {
@@ -945,7 +1093,7 @@
       const infoProv = resuelto?.valor;
 
       if (!infoProv) {
-        analisisLocalNoLocalEl.textContent = `Sin datos Local/NoLocal en Empleo.csv para ${etiqAmbito}.`;
+        analisisLocalNoLocalEl.textContent = `Sin datos en Local-NoLocal.csv para ${etiqAmbito}.`;
         return;
       }
 
@@ -965,25 +1113,37 @@
         : '';
 
       analisisLocalNoLocalEl.innerHTML =
-        `<strong>Análisis (${etiqAmbito}):</strong> En total se contabilizan <strong>${formatearNumero(infoProv.totalLocal)}</strong> trabajadores <em>Locales</em> y <strong>${formatearNumero(infoProv.totalNoLocal)}</strong> <em>No Locales</em>. ${comparativaSectores} ${sectorLiderLocal}`;
+        `<strong>Análisis (${etiqAmbito} — Diciembre de 2025):</strong> En total se contabilizan <strong>${formatearNumero(infoProv.totalLocal)}</strong> trabajadores <em>Locales</em> (DNI registrados en la provincia donde realizan la actividad) y <strong>${formatearNumero(infoProv.totalNoLocal)}</strong> <em>No Locales</em> (Pasaporte o DNI en otra localidad fuera de la provincia). ${comparativaSectores} ${sectorLiderLocal}`;
     }
 
     function actualizarAnalisisDonuts(ambito, provSeleccionada) {
       const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
       const items = [...(datosDonuts.items || [])].sort((a, b) => b.porcentaje - a.porcentaje);
       if (!items.length) {
-        analisisDonutsEl.textContent = 'Sin datos Donut en Empleo.csv.';
+        analisisDonutsEl.textContent = 'Sin datos en Donut.csv.';
         return;
       }
-      const maxProv = items[0];
-      const minProv = items[items.length - 1];
-      const actualItem = items.find(i => i.nombre === provSeleccionada);
 
-      const actualTexto = ambito === 'pais'
-        ? `se muestra la comparación provincial de la Patagonia bajo el ámbito <strong>País</strong>`
-        : (actualItem
-          ? `<strong>${actualItem.nombre}</strong> registra un <strong>${formatearDecimal(actualItem.porcentaje)}%</strong> de mano de obra no local`
-          : `<strong>${provSeleccionada}</strong>`);
+      if (ambito === 'pais') {
+        const itemPais = items.find(i => i.esPais);
+        if (itemPais) {
+          analisisDonutsEl.innerHTML =
+            `<strong>Análisis (País):</strong> Bajo el indicador <em>${tituloIndicador}</em>, <strong>País</strong> registra un <strong>${formatearDecimal(itemPais.porcentaje)}%</strong> de mano de obra no local y un <strong>${formatearDecimal(itemPais.porcentajeLocal)}%</strong> de mano de obra local.`;
+        } else {
+          analisisDonutsEl.innerHTML =
+            `<strong>Análisis (País):</strong> Sin registro nacional en <em>Donut.csv</em>.`;
+        }
+        return;
+      }
+
+      const itemsProv = items.filter(i => !i.esPais);
+      const maxProv = itemsProv[0] || items[0];
+      const minProv = itemsProv[itemsProv.length - 1] || items[itemsProv.length - 1];
+      const actualItem = itemsProv.find(i => i.nombre === provSeleccionada);
+
+      const actualTexto = actualItem
+        ? `<strong>${actualItem.nombre}</strong> registra un <strong>${formatearDecimal(actualItem.porcentaje)}%</strong> de mano de obra no local (${formatearDecimal(actualItem.porcentajeLocal)}% local)`
+        : `<strong>${provSeleccionada}</strong>`;
 
       const extTexto = `La mayor proporción de mano de obra no local se da en <strong>${maxProv.nombre}</strong> (${formatearDecimal(maxProv.porcentaje)}%) y la menor en <strong>${minProv.nombre}</strong> (${formatearDecimal(minProv.porcentaje)}%).`;
 
@@ -996,9 +1156,10 @@
       const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
       const ciudadesObj = resuelto?.valor || {};
       const ciudadActiva = ciudadesObj[ciudad] ? ciudad : Object.keys(ciudadesObj)[0];
-      const mapaActiv = ciudadesObj[ciudadActiva];
+      const registroCiudad = ciudadesObj[ciudadActiva];
+      const mapaActiv = registroCiudad?.indicadores;
       if (!mapaActiv) {
-        analisisMercadoTrabajoEl.textContent = `Sin datos de Mercado de Trabajo en Empleo.csv para ${etiqAmbito}.`;
+        analisisMercadoTrabajoEl.textContent = `Sin datos de Mercado de Trabajo en Merc trabajo por ciudad.csv para ${etiqAmbito}.`;
         return;
       }
 
@@ -1008,9 +1169,10 @@
       const desV = mapaActiv['Tasa de desocupación']?.Varones ?? 0;
       const infM = mapaActiv['Tasa de informalidad total']?.Mujeres ?? 0;
       const infV = mapaActiv['Tasa de informalidad total']?.Varones ?? 0;
+      const fechaTxt = registroCiudad.fecha || 'dic-25';
 
       analisisMercadoTrabajoEl.innerHTML =
-        `<strong>Análisis (${etiqAmbito} — ${ciudadActiva}):</strong> En actividad se observa <strong>${formatearDecimal(actM)}%</strong> en Mujeres frente a <strong>${formatearDecimal(actV)}%</strong> en Varones; en desocupación, <strong>${formatearDecimal(desM)}%</strong> vs. <strong>${formatearDecimal(desV)}%</strong>; y en informalidad total, <strong>${formatearDecimal(infM)}%</strong> vs. <strong>${formatearDecimal(infV)}%</strong>.`;
+        `<strong>Análisis (${etiqAmbito} — ${ciudadActiva}, ${fechaTxt}):</strong> En actividad se observa <strong>${formatearDecimal(actM)}%</strong> en Mujeres frente a <strong>${formatearDecimal(actV)}%</strong> en Varones; en desocupación, <strong>${formatearDecimal(desM)}%</strong> vs. <strong>${formatearDecimal(desV)}%</strong>; y en informalidad total, <strong>${formatearDecimal(infM)}%</strong> vs. <strong>${formatearDecimal(infV)}%</strong>.`;
     }
 
     // 0. PRIMER GRÁFICO: ÁRBOL DE SITUACIÓN OCUPACIONAL (SITUACION OCUPACIONAL.CSV)
@@ -1193,34 +1355,34 @@
       const hCaja = 80;
 
       if (d.estructura === 'pais' || esModoPais) {
-        const w1 = 210;
+        const w1 = 220;
         const cPob = { x: (W - w1) / 2, y: 14, w: w1, h: hCaja, data: d.poblacion, borde: '#1e3a5f' };
 
-        const w2 = 240;
-        const gap2 = 60;
+        const w2 = 255;
+        const gap2 = 76;
         const startX2 = (W - (w2 * 2 + gap2)) / 2;
         const y2 = 128;
         const cInac = { x: startX2, y: y2, w: w2, h: hCaja, data: d.inactiva };
         const cAct = { x: startX2 + w2 + gap2, y: y2, w: w2, h: hCaja, data: d.activa };
 
-        const w3 = 195;
-        const gap3 = 36;
+        const w3 = 210;
+        const gap3 = 44;
         const cxAct = cAct.x + cAct.w / 2;
         const startX3 = cxAct - (w3 * 2 + gap3) / 2;
         const y3 = 244;
         const cOcup = { x: startX3, y: y3, w: w3, h: hCaja, data: d.ocupados };
         const cDes = { x: startX3 + w3 + gap3, y: y3, w: w3, h: hCaja, data: d.desocupados };
 
-        const w4 = 225;
-        const gap4 = 34;
+        const w4 = 250;
+        const gap4 = 42;
         const startX4 = (W - (w4 * 3 + gap4 * 2)) / 2;
         const y4 = 360;
         const cPriv = { x: startX4, y: y4, w: w4, h: hCaja, data: d.privado };
         const cPub = { x: startX4 + w4 + gap4, y: y4, w: w4, h: hCaja, data: d.publico };
         const cPlanes = { x: startX4 + (w4 + gap4) * 2, y: y4, w: w4, h: hCaja, data: d.planes };
 
-        const w5 = 214;
-        const gap5 = 20;
+        const w5 = 240;
+        const gap5 = 28;
         const startX5 = (W - (w5 * 4 + gap5 * 3)) / 2;
         const y5 = 482;
         const cAsal = { x: startX5, y: y5, w: w5, h: hCaja, data: d.asalariados };
@@ -1228,11 +1390,11 @@
         const cCta = { x: startX5 + (w5 + gap5) * 2, y: y5, w: w5, h: hCaja, data: d.ctaPropia };
         const cFliar = { x: startX5 + (w5 + gap5) * 3, y: y5, w: w5, h: hCaja, data: d.fliar };
 
-        const w6 = 185;
-        const gap6 = 22;
+        const w6 = 205;
+        const gap6 = 28;
         const cxAsal = cAsal.x + cAsal.w / 2;
         const totalW6 = w6 * 3 + gap6 * 2;
-        const startX6 = Math.max(16, Math.min(W - totalW6 - 16, cxAsal - totalW6 / 2));
+        const startX6 = Math.max(18, Math.min(W - totalW6 - 18, cxAsal - totalW6 / 2));
         const y6 = 612;
         const cReg = { x: startX6, y: y6, w: w6, h: hCaja, data: d.registrados, borde: '#222222' };
         const cNoReg = { x: startX6 + w6 + gap6, y: y6, w: w6, h: hCaja, data: d.noRegistrados, borde: '#222222' };
@@ -1258,52 +1420,52 @@
         return;
       }
 
-      const w1 = 210;
+      const w1 = 220;
       const cPob = { x: (W - w1) / 2, y: 16, w: w1, h: hCaja, data: d.poblacion, borde: '#1e3a5f' };
 
-      const w2 = 240;
-      const gap2 = 60;
+      const w2 = 255;
+      const gap2 = 76;
       const startX2 = (W - (w2 * 2 + gap2)) / 2;
       const y2 = 132;
       const cInac = { x: startX2, y: y2, w: w2, h: hCaja, data: d.inactiva };
       const cAct = { x: startX2 + w2 + gap2, y: y2, w: w2, h: hCaja, data: d.activa };
 
-      const w3 = 200;
-      const gap3 = 36;
+      const w3 = 215;
+      const gap3 = 44;
       const cxAct = cAct.x + cAct.w / 2;
       const startX3 = cxAct - (w3 * 2 + gap3) / 2;
       const y3 = 250;
       const cOcup = { x: startX3, y: y3, w: w3, h: hCaja, data: d.ocupada };
       const cDes = { x: startX3 + w3 + gap3, y: y3, w: w3, h: hCaja, data: d.desocupada };
 
-      const w4 = 175;
-      const gap4 = 30;
+      const w4 = 195;
+      const gap4 = 36;
       const cxOcup = cOcup.x + cOcup.w / 2;
-      const startX4 = Math.max(16, cxOcup - (w4 * 2 + gap4) / 2);
+      const startX4 = Math.max(18, cxOcup - (w4 * 2 + gap4) / 2);
       const y4 = 368;
       const cPriv = { x: startX4, y: y4, w: w4, h: hCaja, data: d.privado };
       const cPub = { x: startX4 + w4 + gap4, y: y4, w: w4, h: hCaja, data: d.publico };
 
-      const w5 = 195;
-      const gap5 = 32;
+      const w5 = 225;
+      const gap5 = 42;
       const startX5 = (W - (w5 * 3 + gap5 * 2)) / 2;
       const y5 = 486;
       const cAsal = { x: startX5, y: y5, w: w5, h: hCaja, data: d.asalariados };
       const cEmp = { x: startX5 + w5 + gap5, y: y5, w: w5, h: hCaja, data: d.empleadores };
       const cCta = { x: startX5 + (w5 + gap5) * 2, y: y5, w: w5, h: hCaja, data: d.ctaPropia };
 
-      const w6 = 128;
-      const gap6 = 14;
+      const w6 = 146;
+      const gap6 = 18;
       const y6 = 614;
       const wPar6 = w6 * 2 + gap6;
 
       const cxAsal = cAsal.x + cAsal.w / 2;
-      const startX6Asal = Math.max(14, cxAsal - wPar6 / 2);
+      const startX6Asal = Math.max(18, cxAsal - wPar6 / 2);
       const cFormAsal = { x: startX6Asal, y: y6, w: w6, h: hCaja, data: d.formAsal, borde: '#222222' };
       const cInfAsal = { x: startX6Asal + w6 + gap6, y: y6, w: w6, h: hCaja, data: d.infAsal, borde: '#222222' };
 
       const cxCta = cCta.x + cCta.w / 2;
-      const startX6Cta = Math.min(W - wPar6 - 14, cxCta - wPar6 / 2);
+      const startX6Cta = Math.min(W - wPar6 - 18, cxCta - wPar6 / 2);
       const cFormCta = { x: startX6Cta, y: y6, w: w6, h: hCaja, data: d.formCta, borde: '#222222' };
       const cInfCta = { x: startX6Cta + w6 + gap6, y: y6, w: w6, h: hCaja, data: d.infCta, borde: '#222222' };
 
@@ -1355,7 +1517,7 @@
       dibujarSituacionOcupacional();
     });
 
-    // 1. GRÁFICO DE LÍNEAS: RAMAS DE ACTIVIDAD
+    // 1. GRÁFICO DE LÍNEAS: RAMAS DE ACTIVIDAD (DESDE EVOL RAMA POR ACT.CSV)
     const canvasLineas = document.getElementById('graficoRamasLineas');
     const ctxLineas = canvasLineas.getContext('2d');
     const rcLineas = rough.canvas(canvasLineas);
@@ -1364,10 +1526,13 @@
     let modoActual = 'principales';
     let ambitoActual = 'patagonia';
     let provinciaActual = 'Santa Cruz';
+    let ramaSeleccionadaClave = null;
     let hitPuntosLineas = [];
+    let hitSegmentosLineas = [];
+    let hitLeyendaRamas = [];
 
     function construirSeriesRamas(ambito, prov, modo) {
-      const resuelto = resolverAmbitoEnDiccionario(datosPorProvincia, ambito, prov);
+      const resuelto = resolverAmbitoEnDiccionario(datosEvolRamas, ambito, prov);
       const mapaProv = resuelto?.valor || {};
 
       if (modo === 'total') {
@@ -1377,6 +1542,7 @@
             .reduce((acc, [, arr]) => arr.map((v, i) => (acc[i] || 0) + v), []);
 
         return [{
+          clave: 'Total',
           nombre: 'Total general',
           corta: 'TOTAL',
           datos: valsTotal,
@@ -1394,6 +1560,7 @@
         };
 
         return {
+          clave: nombreCsv,
           nombre: keyLimpio,
           corta: encontradoMeta.corta,
           datos,
@@ -1406,35 +1573,47 @@
       return seriesFormateadas.filter(s => s.principal);
     }
 
-    function calcularEscalaEjeY(series, modo) {
+    function calcularEscalaEjeY(series) {
       const valores = series.flatMap(s => s.datos || []);
-      const maxDato = Math.max(...valores, 1000);
-      const maxConMargen = maxDato * 1.08;
+      const maxDato = Math.max(...valores, 100);
+      return { maxValor: maxDato * 1.12 };
+    }
 
-      if (modo === 'total') {
-        const paso = maxConMargen > 500000 ? 100000 : maxConMargen > 100000 ? 20000 : 10000;
-        const techo = Math.ceil(maxConMargen / paso) * paso;
-        return { maxValor: techo, pasoY: paso };
-      }
+    function alternarSeleccionRama(clave) {
+      if (!clave) return;
+      ramaSeleccionadaClave = (ramaSeleccionadaClave === clave) ? null : clave;
+      ocultarTooltip();
+      dibujarGraficoRamas(modoActual, ambitoActual, provinciaActual);
+    }
 
-      const paso = maxConMargen > 100000 ? 25000 : maxConMargen > 20000 ? 5000 : maxConMargen > 10000 ? 4000 : 2000;
-      const techo = Math.ceil(maxConMargen / paso) * paso;
-      return { maxValor: techo, pasoY: paso };
+    function distanciaPuntoASegmento(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+      const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
     }
 
     function dibujarGraficoRamas(modo, ambito, prov) {
       ctxLineas.clearRect(0, 0, canvasLineas.width, canvasLineas.height);
       hitPuntosLineas = [];
+      hitSegmentosLineas = [];
+      hitLeyendaRamas = [];
 
       const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
       const seriesActivas = construirSeriesRamas(ambito, prov, modo);
       if (!seriesActivas.length || !seriesActivas[0].datos.length) {
-        subtituloRamas.textContent = `${etiqAmbito} — Sin datos disponibles`;
+        subtituloRamas.textContent = `${etiqAmbito} — Sin datos disponibles en Evol Rama por Act.csv`;
         actualizarAnalisisRamas(ambito, prov, modo);
         return;
       }
 
-      const { maxValor, pasoY } = calcularEscalaEjeY(seriesActivas, modo);
+      if (ramaSeleccionadaClave && !seriesActivas.some(s => s.clave === ramaSeleccionadaClave)) {
+        ramaSeleccionadaClave = null;
+      }
+
+      const { maxValor } = calcularEscalaEjeY(seriesActivas);
 
       if (modo === 'total') {
         subtituloRamas.textContent = `${etiqAmbito} — Total general de ramas (4° Trim 2020 – 1° Trim 2026)`;
@@ -1444,101 +1623,170 @@
         subtituloRamas.textContent = `${etiqAmbito} — Principales ramas de actividad (4° Trim 2020 – 1° Trim 2026)`;
       }
 
-      const margenTop = modo === 'todas' ? 115 : 80;
-      const margen = { top: margenTop, right: 35, bottom: 55, left: 92 };
+      const margen = {
+        top: modo === 'todas' ? 124 : 88,
+        right: 124,
+        bottom: 62,
+        left: 44
+      };
       const anchoGrafico = canvasLineas.width - margen.left - margen.right;
       const altoGrafico = canvasLineas.height - margen.top - margen.bottom;
 
-      ctxLineas.font = '15px "Patrick Hand", sans-serif';
-      let xLey = margen.left;
-      let yLey = 18;
-      const maxX = canvasLineas.width - margen.right;
+      ctxLineas.font = '18px "Patrick Hand", sans-serif';
+      const maxAnchoLeyenda = canvasLineas.width - 70;
+      const itemsLey = seriesActivas.map(serie => ({
+        serie,
+        ancho: ctxLineas.measureText(serie.corta).width + 44
+      }));
 
-      seriesActivas.forEach(serie => {
-        const textoAncho = ctxLineas.measureText(serie.corta).width + 32;
-        if (xLey + textoAncho > maxX) {
-          xLey = margen.left;
-          yLey += 24;
+      const filasLey = [];
+      let filaActual = [];
+      let anchoFilaActual = 0;
+      const gapLey = 14;
+
+      itemsLey.forEach(item => {
+        const extra = filaActual.length ? gapLey : 0;
+        if (filaActual.length && anchoFilaActual + extra + item.ancho > maxAnchoLeyenda) {
+          filasLey.push(filaActual);
+          filaActual = [item];
+          anchoFilaActual = item.ancho;
+        } else {
+          filaActual.push(item);
+          anchoFilaActual += extra + item.ancho;
         }
+      });
+      if (filaActual.length) filasLey.push(filaActual);
 
-        rcLineas.line(xLey, yLey + 8, xLey + 20, yLey + 8, {
-          stroke: serie.color,
-          strokeWidth: 3.5,
-          roughness: 1.2
-        });
-        rcLineas.circle(xLey + 10, yLey + 8, 7, {
-          fill: serie.color,
-          fillStyle: 'solid',
-          stroke: '#2d3436',
-          strokeWidth: 1.4,
-          roughness: 1.2
-        });
+      filasLey.forEach((fila, idxFila) => {
+        const anchoTotalFila =
+          fila.reduce((acc, it) => acc + it.ancho, 0) + gapLey * Math.max(0, fila.length - 1);
+        let xLey = (canvasLineas.width - anchoTotalFila) / 2;
+        const yLey = 16 + idxFila * 28;
 
-        ctxLineas.textAlign = 'left';
-        ctxLineas.fillStyle = '#2d3436';
-        ctxLineas.fillText(serie.corta, xLey + 25, yLey + 13);
-        xLey += textoAncho + 10;
+        fila.forEach(item => {
+          const { serie, ancho } = item;
+          const haySeleccion = Boolean(ramaSeleccionadaClave);
+          const esEsta = serie.clave === ramaSeleccionadaClave;
+          const alpha = haySeleccion ? (esEsta ? 1 : 0.25) : 1;
+
+          ctxLineas.save();
+          ctxLineas.globalAlpha = alpha;
+
+          if (esEsta) {
+            ctxLineas.fillStyle = 'rgba(92, 146, 146, 0.14)';
+            ctxLineas.strokeStyle = '#2d3436';
+            ctxLineas.lineWidth = 1.4;
+            ctxLineas.beginPath();
+            ctxLineas.roundRect(xLey - 6, yLey - 2, ancho + 4, 24, 10);
+            ctxLineas.fill();
+            ctxLineas.stroke();
+          }
+
+          rcLineas.line(xLey, yLey + 10, xLey + 22, yLey + 10, {
+            stroke: serie.color,
+            strokeWidth: esEsta ? 4.5 : 3.5,
+            roughness: 1.2
+          });
+          rcLineas.circle(xLey + 11, yLey + 10, 7.5, {
+            fill: serie.color,
+            fillStyle: 'solid',
+            stroke: '#2d3436',
+            strokeWidth: 1.5,
+            roughness: 1.2
+          });
+
+          ctxLineas.font = esEsta ? 'bold 18px "Patrick Hand", sans-serif' : '18px "Patrick Hand", sans-serif';
+          ctxLineas.textAlign = 'left';
+          ctxLineas.fillStyle = '#1f2937';
+          ctxLineas.fillText(serie.corta, xLey + 28, yLey + 16);
+          ctxLineas.restore();
+
+          hitLeyendaRamas.push({
+            x: xLey - 6,
+            y: yLey - 2,
+            w: ancho + 4,
+            h: 24,
+            clave: serie.clave,
+            nombre: serie.nombre
+          });
+
+          xLey += ancho + gapLey;
+        });
       });
 
-      ctxLineas.font = '16px "Patrick Hand", sans-serif';
-      for (let v = 0; v <= maxValor; v += pasoY) {
-        const y = margen.top + altoGrafico - (v / maxValor) * altoGrafico;
-
-        if (v > 0) {
-          rcLineas.line(margen.left, y, canvasLineas.width - margen.right, y, {
-            stroke: '#e2e8f0',
-            strokeWidth: 1,
-            roughness: 0.7
-          });
-        }
-
-        ctxLineas.textAlign = 'right';
-        ctxLineas.fillStyle = '#2d3436';
-        ctxLineas.fillText(formatearNumero(v), margen.left - 12, y + 5);
+      for (let i = 1; i <= 5; i++) {
+        const y = margen.top + altoGrafico - (i / 5) * altoGrafico;
+        rcLineas.line(margen.left, y, canvasLineas.width - margen.right, y, {
+          stroke: '#e5e7eb',
+          strokeWidth: 1,
+          roughness: 0.7
+        });
       }
 
       rcLineas.line(margen.left, margen.top, margen.left, margen.top + altoGrafico, {
         stroke: '#2d3436',
-        strokeWidth: 2.4,
+        strokeWidth: 2.5,
         roughness: 1.4
       });
       rcLineas.line(margen.left, margen.top + altoGrafico, canvasLineas.width - margen.right, margen.top + altoGrafico, {
         stroke: '#2d3436',
-        strokeWidth: 2.4,
+        strokeWidth: 2.5,
         roughness: 1.4
       });
 
       const pasoX = anchoGrafico / Math.max(1, trimestresCols.length - 1);
       trimestresCols.forEach((per, i) => {
         const x = margen.left + pasoX * i;
-        ctxLineas.font = '16px "Patrick Hand", sans-serif';
+        ctxLineas.font = 'bold 18px "Patrick Hand", sans-serif';
         ctxLineas.textAlign = 'center';
-        ctxLineas.fillStyle = '#2d3436';
-        ctxLineas.fillText(per, x, margen.top + altoGrafico + 28);
+        ctxLineas.fillStyle = '#1f2937';
+        ctxLineas.fillText(per, x, margen.top + altoGrafico + 34);
       });
 
-      seriesActivas.forEach(serie => {
+      const seriesOrdenadasDibujo = [
+        ...seriesActivas.filter(s => s.clave !== ramaSeleccionadaClave),
+        ...seriesActivas.filter(s => s.clave === ramaSeleccionadaClave)
+      ];
+
+      seriesOrdenadasDibujo.forEach(serie => {
+        const haySeleccion = Boolean(ramaSeleccionadaClave);
+        const esEsta = serie.clave === ramaSeleccionadaClave;
+        const alpha = haySeleccion ? (esEsta ? 1 : 0.2) : 1;
+
         const puntos = serie.datos.map((val, i) => {
           const x = margen.left + pasoX * i;
           const y = margen.top + altoGrafico - (val / maxValor) * altoGrafico;
           return { x, y, val, periodo: trimestresCols[i] };
         });
 
+        ctxLineas.save();
+        ctxLineas.globalAlpha = alpha;
+
         for (let i = 0; i < puntos.length - 1; i++) {
           rcLineas.line(puntos[i].x, puntos[i].y, puntos[i + 1].x, puntos[i + 1].y, {
             stroke: serie.color,
-            strokeWidth: modo === 'total' ? 4 : 3,
+            strokeWidth: esEsta ? 5 : (modo === 'total' ? 4 : 3.2),
             roughness: 1.3
+          });
+
+          hitSegmentosLineas.push({
+            x1: puntos[i].x,
+            y1: puntos[i].y,
+            x2: puntos[i + 1].x,
+            y2: puntos[i + 1].y,
+            clave: serie.clave,
+            categoria: serie.nombre,
+            prioridad: esEsta ? 2 : 1
           });
         }
 
         puntos.forEach((pt, idx) => {
-          const radio = modo === 'total' ? 10 : 8;
+          const radio = esEsta ? 10 : (modo === 'total' ? 10 : 8);
           rcLineas.circle(pt.x, pt.y, radio, {
             fill: serie.color,
             fillStyle: 'solid',
             stroke: '#2d3436',
-            strokeWidth: 1.6,
+            strokeWidth: esEsta ? 2.2 : 1.6,
             roughness: 1.2
           });
 
@@ -1546,38 +1794,111 @@
             x: pt.x,
             y: pt.y,
             r: radio + 7,
+            clave: serie.clave,
             provincia: etiqAmbito,
             categoria: serie.nombre,
             periodo: pt.periodo,
-            valor: pt.val
+            valor: pt.val,
+            prioridad: esEsta ? 2 : 1
           });
 
-          if (modo === 'total' || idx === puntos.length - 1) {
-            ctxLineas.save();
-            ctxLineas.font = '13px "Patrick Hand", sans-serif';
-            ctxLineas.textAlign = modo === 'total' ? 'center' : 'left';
-            ctxLineas.fillStyle = '#1f2937';
-            const offsetX = modo === 'total' ? 0 : 8;
-            const offsetY = modo === 'total' ? -10 : 4;
-            ctxLineas.fillText(formatearNumero(pt.val), pt.x + offsetX, pt.y + offsetY);
-            ctxLineas.restore();
+          const mostrarEtiqueta = esEsta || modo === 'total' || idx === puntos.length - 1;
+          if (mostrarEtiqueta) {
+            ctxLineas.font = esEsta ? 'bold 16px "Patrick Hand", sans-serif' : '15px "Patrick Hand", sans-serif';
+            if (modo === 'total' && !esEsta) {
+              ctxLineas.textAlign = 'center';
+              ctxLineas.fillStyle = '#111827';
+              ctxLineas.fillText(formatearNumero(pt.val), pt.x, pt.y - 12);
+            } else if (idx === puntos.length - 1) {
+              ctxLineas.textAlign = 'left';
+              ctxLineas.fillStyle = '#111827';
+              ctxLineas.fillText(formatearNumero(pt.val), pt.x + 11, pt.y + 5);
+            } else {
+              ctxLineas.textAlign = 'center';
+              ctxLineas.fillStyle = '#111827';
+              ctxLineas.fillText(formatearNumero(pt.val), pt.x, pt.y - 13);
+            }
           }
         });
+
+        ctxLineas.restore();
       });
 
       actualizarAnalisisRamas(ambito, prov, modo);
     }
 
+    canvasLineas.addEventListener('click', (e) => {
+      const pos = obtenerCoordCanvas(canvasLineas, e);
+
+      const itemLey = hitLeyendaRamas.find(
+        it => pos.x >= it.x && pos.x <= it.x + it.w && pos.y >= it.y && pos.y <= it.y + it.h
+      );
+      if (itemLey) {
+        alternarSeleccionRama(itemLey.clave);
+        return;
+      }
+
+      let puntoCercano = null;
+      let distPunto = Infinity;
+      for (const pt of hitPuntosLineas) {
+        const d = Math.hypot(pos.x - pt.x, pos.y - pt.y);
+        if (d <= pt.r && d < distPunto) {
+          distPunto = d;
+          puntoCercano = pt;
+        }
+      }
+      if (puntoCercano) {
+        alternarSeleccionRama(puntoCercano.clave);
+        return;
+      }
+
+      let segCercano = null;
+      let mejorScore = Infinity;
+      for (const seg of hitSegmentosLineas) {
+        const d = distanciaPuntoASegmento(pos.x, pos.y, seg.x1, seg.y1, seg.x2, seg.y2);
+        if (d <= 9) {
+          const score = d - (seg.prioridad === 2 ? 3 : 0);
+          if (score < mejorScore) {
+            mejorScore = score;
+            segCercano = seg;
+          }
+        }
+      }
+      if (segCercano) {
+        alternarSeleccionRama(segCercano.clave);
+        return;
+      }
+
+      if (ramaSeleccionadaClave) {
+        ramaSeleccionadaClave = null;
+        ocultarTooltip();
+        dibujarGraficoRamas(modoActual, ambitoActual, provinciaActual);
+      }
+    });
+
     canvasLineas.addEventListener('mousemove', (e) => {
       const pos = obtenerCoordCanvas(canvasLineas, e);
+
+      const itemLey = hitLeyendaRamas.find(
+        it => pos.x >= it.x && pos.x <= it.x + it.w && pos.y >= it.y && pos.y <= it.y + it.h
+      );
+      if (itemLey) {
+        const accion = ramaSeleccionadaClave === itemLey.clave ? 'quitar selección' : 'seleccionar rama';
+        mostrarTooltip(e, itemLey.nombre, `Clic para ${accion}`);
+        return;
+      }
+
       let encontrado = null;
-      let menorDist = Infinity;
+      let mejorScore = Infinity;
 
       for (const item of hitPuntosLineas) {
         const dist = Math.hypot(pos.x - item.x, pos.y - item.y);
-        if (dist <= item.r && dist < menorDist) {
-          menorDist = dist;
-          encontrado = item;
+        if (dist <= item.r) {
+          const score = dist - (item.prioridad === 2 ? 4 : 0);
+          if (score < mejorScore) {
+            mejorScore = score;
+            encontrado = item;
+          }
         }
       }
 
@@ -1598,13 +1919,14 @@
       btn.addEventListener('click', function () {
         document.querySelectorAll('.btn-filtro-rama').forEach(b => b.classList.remove('activo'));
         this.classList.add('activo');
+        ramaSeleccionadaClave = null;
         ocultarTooltip();
         modoActual = this.getAttribute('data-modo');
         dibujarGraficoRamas(modoActual, ambitoActual, provinciaActual);
       });
     });
 
-    // 2. GRÁFICO DE BARRAS LADO A LADO (LOCAL/NOLOCAL)
+    // 2. GRÁFICO DE BARRAS LADO A LADO (DESDE LOCAL-NOLOCAL.CSV)
     const canvas = document.getElementById('graficoRough');
     const ctx = canvas.getContext('2d');
     const rc = rough.canvas(canvas);
@@ -1617,6 +1939,21 @@
 
     let hitBarras = [];
 
+    function calcularEscalaBarrasLNL(maxDato) {
+      const techoBruto = Math.max(maxDato * 1.14, 1000);
+      const magnitud = Math.pow(10, Math.floor(Math.log10(techoBruto)));
+      const fracciones = [1, 2, 2.5, 5, 10];
+      let techo = magnitud * 10;
+      for (const f of fracciones) {
+        const cand = magnitud * f;
+        if (cand >= techoBruto) {
+          techo = cand;
+          break;
+        }
+      }
+      return { maxValorY: techo };
+    }
+
     function dibujarGraficoLocalNoLocal(ambito, prov) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       hitBarras = [];
@@ -1626,20 +1963,20 @@
       const infoProv = resuelto?.valor;
 
       if (!infoProv || !infoProv.actividades.length) {
-        subtituloLocalNoLocal.textContent = `${etiqAmbito} — Sin datos Local/NoLocal disponibles`;
+        subtituloLocalNoLocal.textContent = `${etiqAmbito} — Diciembre de 2025 — Sin datos en Local-NoLocal.csv`;
         actualizarAnalisisLocalNoLocal(ambito, prov);
         return;
       }
 
       const actividades = infoProv.actividades;
-      subtituloLocalNoLocal.textContent =
-        `${etiqAmbito} — Comparación entre "No Local" y "Local" (Total: ${formatearNumero(infoProv.totalNoLocal)} No Local / ${formatearNumero(infoProv.totalLocal)} Local)`;
+      subtituloLocalNoLocal.innerHTML =
+        `${etiqAmbito} (Diciembre de 2025) — <strong>Local</strong>: personas con DNI registrados en la provincia donde se encuentran realizando la actividad · ` +
+        `<strong>No Local</strong>: personas con Pasaporte o DNI en otra localidad fuera de la provincia`;
 
-      const maxDato = Math.max(...actividades.flatMap(a => [a.local || 0, a.noLocal || 0]), 10000);
-      const maxValorY = Math.ceil(maxDato / 10000) * 10000;
-      const pasoY = Math.max(2000, Math.round(maxValorY / 5 / 2000) * 2000);
+      const maxDato = Math.max(...actividades.flatMap(a => [a.local || 0, a.noLocal || 0]), 1000);
+      const { maxValorY } = calcularEscalaBarrasLNL(maxDato);
 
-      const margen = { top: 65, right: 30, bottom: 75, left: 92 };
+      const margen = { top: 68, right: 32, bottom: 78, left: 44 };
       const anchoGrafico = canvas.width - margen.left - margen.right;
       const altoGrafico = canvas.height - margen.top - margen.bottom;
 
@@ -1667,25 +2004,19 @@
         posXleyenda += anchosItems[idx] + separacionEntreItems;
       });
 
-      ctx.font = '17px "Patrick Hand", sans-serif';
-      for (let val = 0; val <= maxValorY; val += pasoY) {
-        const y = margen.top + altoGrafico - (val / maxValorY) * altoGrafico;
-        if (val > 0) {
-          rc.line(margen.left, y, canvas.width - margen.right, y, {
-            stroke: '#dfe6e9',
-            strokeWidth: 1,
-            roughness: 0.8
-          });
-        }
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#2d3436';
-        ctx.fillText(formatearNumero(val), margen.left - 12, y + 5);
+      for (let i = 1; i <= 5; i++) {
+        const y = margen.top + altoGrafico - (i / 5) * altoGrafico;
+        rc.line(margen.left, y, canvas.width - margen.right, y, {
+          stroke: '#dfe6e9',
+          strokeWidth: 1,
+          roughness: 0.8
+        });
       }
 
       const cantGrupos = Math.max(1, actividades.length);
       const anchoGrupo = anchoGrafico / cantGrupos;
       const separacionInterna = 8;
-      const anchoBarra = Math.min(44, (anchoGrupo - 28 - separacionInterna) / seriesLocalNoLocal.length);
+      const anchoBarra = Math.min(48, (anchoGrupo - 24 - separacionInterna) / seriesLocalNoLocal.length);
 
       actividades.forEach((itemAct, idxCat) => {
         const xCentroGrupo = margen.left + anchoGrupo * idxCat + anchoGrupo / 2;
@@ -1723,15 +2054,15 @@
           ctx.font = '14px "Patrick Hand", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillStyle = '#111827';
-          ctx.fillText(formatearNumero(valor), xBarra + anchoBarra / 2, yBarra - 5);
+          ctx.fillText(formatearNumero(valor), xBarra + anchoBarra / 2, yBarra - 6);
           ctx.restore();
         });
 
-        ctx.font = '16px "Patrick Hand", sans-serif';
+        ctx.font = '17px "Patrick Hand", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#2d3436';
         itemAct.lineas.forEach((linea, idxLinea) => {
-          ctx.fillText(linea, xCentroGrupo, margen.top + altoGrafico + 22 + idxLinea * 18);
+          ctx.fillText(linea, xCentroGrupo, margen.top + altoGrafico + 24 + idxLinea * 18);
         });
       });
 
@@ -1759,7 +2090,7 @@
         mostrarTooltip(
           e,
           `${barra.categoria} (${barra.serie})`,
-          `${barra.provincia}: <strong>${formatearNumero(barra.valor)}</strong>`
+          `${barra.provincia} — Diciembre 2025: <strong>${formatearNumero(barra.valor)}</strong>`
         );
       } else {
         ocultarTooltip();
@@ -1768,7 +2099,7 @@
 
     canvas.addEventListener('mouseleave', ocultarTooltip);
 
-    // 3. GRÁFICOS DE DONUT POR PROVINCIA
+    // 3. GRÁFICOS DE DONUT POR PROVINCIA / PAÍS (DESDE DONUT.CSV)
     const tituloDonuts = document.getElementById('tituloDonuts');
     const subtituloDonuts = document.getElementById('subtituloDonuts');
     const contenedorDonuts = document.getElementById('contenedorDonuts');
@@ -1796,12 +2127,17 @@
     function dibujarDonuts(ambito, provSeleccionada) {
       const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
       tituloDonuts.textContent = tituloIndicador;
-      subtituloDonuts.textContent = ambito === 'pais'
-        ? 'Provincias de la Patagonia — Ámbito: País'
-        : `Provincias de la Patagonia — Seleccionada: ${provSeleccionada}`;
       contenedorDonuts.innerHTML = '';
 
-      const listaDonuts = [...(datosDonuts.items || [])].sort((a, b) => b.porcentaje - a.porcentaje);
+      const todosItems = [...(datosDonuts.items || [])].sort((a, b) => b.porcentaje - a.porcentaje);
+      const listaDonuts = ambito === 'pais'
+        ? todosItems.filter(i => i.esPais)
+        : todosItems.filter(i => !i.esPais);
+
+      subtituloDonuts.textContent = ambito === 'pais'
+        ? 'Ámbito: País'
+        : `Provincias de la Patagonia — Seleccionada: ${provSeleccionada}`;
+
       if (!listaDonuts.length) {
         actualizarAnalisisDonuts(ambito, provSeleccionada);
         return;
@@ -1860,25 +2196,25 @@
         dCtx.textBaseline = 'middle';
         dCtx.fillText(formatearDecimal(prov.porcentaje) + '%', cx, cy + 1);
 
-        const pctTexto = formatearDecimal(prov.porcentaje) + '%';
-        cDonut.addEventListener('mousemove', (e) => {
-          const pos = obtenerCoordCanvas(cDonut, e);
-          const dist = Math.hypot(pos.x - cx, pos.y - cy);
-          if (dist >= rInt - 4 && dist <= rExt + 4) {
-            mostrarTooltip(e, prov.nombre, `${tituloIndicador}: <strong>${pctTexto}</strong>`);
-          } else {
-            ocultarTooltip();
-          }
-        });
+        const pctNoLocalTexto = formatearDecimal(prov.porcentaje) + '%';
+        const pctLocalTexto = formatearDecimal(prov.porcentajeLocal ?? (100 - prov.porcentaje)) + '%';
+        const detalleTooltip =
+          `No local: <strong>${pctNoLocalTexto}</strong><br>` +
+          `Local: <strong>${pctLocalTexto}</strong>`;
 
-        cDonut.addEventListener('mouseleave', ocultarTooltip);
-        card.addEventListener('click', () => aplicarAmbitoYProvincia('patagonia', prov.nombre));
+        card.addEventListener('mousemove', (e) => {
+          mostrarTooltip(e, prov.nombre, detalleTooltip);
+        });
+        card.addEventListener('mouseleave', ocultarTooltip);
+        if (!prov.esPais) {
+          card.addEventListener('click', () => aplicarAmbitoYProvincia('patagonia', prov.nombre));
+        }
       });
 
       actualizarAnalisisDonuts(ambito, provSeleccionada);
     }
 
-    // 4. MERCADO DE TRABAJO
+    // 4. MERCADO DE TRABAJO (DESDE MERC TRABAJO POR CIUDAD.CSV)
     const canvasMT = document.getElementById('graficoMercadoTrabajo');
     const ctxMT = canvasMT.getContext('2d');
     const rcMT = rough.canvas(canvasMT);
@@ -1928,16 +2264,18 @@
       const etiqAmbito = obtenerEtiquetaAmbito(ambito, prov);
       const ciudadesObj = resuelto?.valor || {};
       const ciudadActiva = ciudadesObj[ciudad] ? ciudad : Object.keys(ciudadesObj)[0];
-      const mapaActiv = ciudadesObj[ciudadActiva];
+      const registroCiudad = ciudadesObj[ciudadActiva];
+      const mapaActiv = registroCiudad?.indicadores;
 
       if (!mapaActiv) {
         tituloMT.textContent = `Mercado de Trabajo — ${etiqAmbito}`;
-        subtituloMT.textContent = 'Sin datos disponibles en Empleo.csv';
+        subtituloMT.textContent = 'Sin datos disponibles en Merc trabajo por ciudad.csv';
         actualizarAnalisisMercadoTrabajo(ambito, prov, ciudadActiva);
         return;
       }
 
-      tituloMT.textContent = `Mercado de Trabajo — ${ciudadActiva} (Cuarto trimestre 2025)`;
+      const fechaTxt = registroCiudad.fecha || 'dic-25';
+      tituloMT.textContent = `Mercado de Trabajo — ${ciudadActiva} (${fechaTxt})`;
       subtituloMT.textContent = `${etiqAmbito} — Tasas específicas de 16 años y más según sexo (%)`;
 
       const indicadoresMT = definicionIndicadoresMT.map((def) => {
@@ -1950,7 +2288,7 @@
         };
       });
 
-      const margenMT = { top: 65, right: 30, bottom: 82, left: 75 };
+      const margenMT = { top: 65, right: 32, bottom: 82, left: 75 };
       const anchoGraficoMT = canvasMT.width - margenMT.left - margenMT.right;
       const altoGraficoMT = canvasMT.height - margenMT.top - margenMT.bottom;
       const maxValorMT = 100;
@@ -1996,7 +2334,7 @@
 
       const anchoGrupoMT = anchoGraficoMT / indicadoresMT.length;
       const sepBarrasMT = 8;
-      const anchoBarraMT = Math.min(44, (anchoGrupoMT - 26 - sepBarrasMT) / seriesMT.length);
+      const anchoBarraMT = Math.min(48, (anchoGrupoMT - 26 - sepBarrasMT) / seriesMT.length);
 
       indicadoresMT.forEach((ind, idxInd) => {
         const xCentro = margenMT.left + anchoGrupoMT * idxInd + anchoGrupoMT / 2;
@@ -2025,6 +2363,7 @@
             w: anchoBarraMT,
             h: altoBarra,
             ciudad: ciudadActiva,
+            fecha: fechaTxt,
             indicador: ind.nombre,
             sexo: s.sexo,
             valor: val
@@ -2070,7 +2409,7 @@
         mostrarTooltip(
           e,
           `${barra.indicador} (${barra.sexo})`,
-          `${barra.ciudad} — 4º Trim 2025: <strong>${formatearDecimal(barra.valor)}%</strong>`
+          `${barra.ciudad} — ${barra.fecha}: <strong>${formatearDecimal(barra.valor)}%</strong>`
         );
       } else {
         ocultarTooltip();
@@ -2103,6 +2442,7 @@
     function aplicarAmbitoYProvincia(ambito, prov) {
       ambitoActual = ambito;
       if (prov) provinciaActual = prov;
+      ramaSeleccionadaClave = null;
       ocultarTooltip();
       actualizarEstadoNav();
 
