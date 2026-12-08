@@ -347,17 +347,17 @@
       <p class="subtitulo-grafico" id="subtituloEmpresas">Cargando datos de EmpresasProvincias.csv...</p>
 
       <div class="controles-ramas">
-        <div class="fila-controles-ramas" id="filtrosMetricaEmpresas">
-          <button type="button" class="btn-filtro-metrica activo" data-metrica-empresas="nominal">Cantidades Nominales</button>
-          <button type="button" class="btn-filtro-metrica" data-metrica-empresas="percapita">Cada 1.000 hab.</button>
-        </div>
-
         <div class="fila-controles-ramas">
           <div class="filtros-empresas" id="filtrosEmpresas">
             <button type="button" class="btn-filtro-empresas activo" data-modo-empresas="patagonia">Patagonia</button>
             <button type="button" class="btn-filtro-empresas" data-modo-empresas="total">Total país</button>
             <button type="button" class="btn-filtro-empresas" data-modo-empresas="todas">Todas las jurisdicciones</button>
           </div>
+        </div>
+
+        <div class="fila-controles-ramas" id="filtrosMetricaEmpresas">
+          <button type="button" class="btn-filtro-metrica activo" data-metrica-empresas="nominal">Cantidades Nominales</button>
+          <button type="button" class="btn-filtro-metrica" data-metrica-empresas="percapita">Cant a cada 1.000 hab</button>
         </div>
       </div>
 
@@ -1137,7 +1137,7 @@
               ? ' con sus gestiones provinciales marcadas en el fondo.'
               : '.';
             analisisEmpresasEl.innerHTML =
-              `<strong>Jurisdicción resaltada — ${serieElegida.nombre} (${esPerc ? 'Cada 1.000 hab.' : 'Nominal'}):</strong> Entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>)${notaPol}<br><em>Hacé clic fuera de la línea o nuevamente sobre la jurisdicción para volver a todas las líneas.</em>`;
+              `<strong>Jurisdicción resaltada — ${serieElegida.nombre} (${esPerc ? 'Cant a cada 1.000 hab' : 'Cantidades Nominales'}):</strong> Entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>)${notaPol}<br><em>Hacé clic fuera de la línea o nuevamente sobre la jurisdicción para volver a todas las líneas.</em>`;
             return;
           }
         }
@@ -1149,7 +1149,7 @@
           const fin = validos[validos.length - 1] ?? 0;
           const varPct = ini > 0 ? ((fin - ini) / ini) * 100 : 0;
           analisisEmpresasEl.innerHTML =
-            `<strong>Análisis (Total país · ${esPerc ? 'Cada 1.000 habitantes' : 'Cantidades Nominales'}):</strong> Tomando el dato nacional de <em>EmpresasProvincias.csv</em> entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>), con franjas de gestión presidencial en el fondo.`;
+            `<strong>Análisis (Total país · ${esPerc ? 'Cant a cada 1.000 hab' : 'Cantidades Nominales'}):</strong> Tomando el dato nacional de <em>EmpresasProvincias.csv</em> entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>), con franjas de gestión presidencial en el fondo.`;
           return;
         }
 
@@ -1167,7 +1167,7 @@
 
           if (esPerc) {
             analisisEmpresasEl.innerHTML =
-              `<strong>Análisis (Patagonia · Cada 1.000 habitantes):</strong> Entre ${fInicio} y ${fFin}, los mayores valores de empresas cada 1.000 habitantes al cierre corresponden a <strong>${lider?.nombre}</strong> (${formatearCadaMil(lider?.fin ?? 0)}) y <strong>${segunda?.nombre}</strong> (${formatearCadaMil(segunda?.fin ?? 0)}).<br><em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
+              `<strong>Análisis (Patagonia · Cant a cada 1.000 hab):</strong> Entre ${fInicio} y ${fFin}, los mayores valores de empresas cada 1.000 habitantes al cierre corresponden a <strong>${lider?.nombre}</strong> (${formatearCadaMil(lider?.fin ?? 0)}) y <strong>${segunda?.nombre}</strong> (${formatearCadaMil(segunda?.fin ?? 0)}).<br><em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
           } else {
             const totPatIni = resumenPat.reduce((s, x) => s + x.ini, 0);
             const totPatFin = resumenPat.reduce((s, x) => s + x.fin, 0);
@@ -1188,7 +1188,7 @@
           .sort((a, b) => b.fin - a.fin);
 
         analisisEmpresasEl.innerHTML =
-          `<strong>Análisis (Todas las jurisdicciones · ${esPerc ? 'Cada 1.000 habitantes' : 'Cantidades Nominales'}):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearValorEmpresas(todas[0]?.fin ?? 0, metrica)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearValorEmpresas(todas[1]?.fin ?? 0, metrica)}).<br><em>Tip: hacé clic en una jurisdicción o en su línea para resaltarla.</em>`;
+          `<strong>Análisis (Todas las jurisdicciones · ${esPerc ? 'Cant a cada 1.000 hab' : 'Cantidades Nominales'}):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearValorEmpresas(todas[0]?.fin ?? 0, metrica)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearValorEmpresas(todas[1]?.fin ?? 0, metrica)}).<br><em>Tip: hacé clic en una jurisdicción o en su línea para resaltarla.</em>`;
       }
 
       function dibujarLeyendaCentradaEmpresas(seriesActivas, yInicial, anchoTotal, esTodas) {
@@ -1516,7 +1516,7 @@
 
         const fInicio = formatearFechaEmpresas(fechas[0]);
         const fFin = formatearFechaEmpresas(fechas[fechas.length - 1]);
-        const etiqMetrica = esPerc ? 'Empresas cada 1.000 habitantes' : 'Serie mensual';
+        const etiqMetrica = esPerc ? 'Cant a cada 1.000 hab' : 'Serie mensual';
 
         if (modo === 'total') {
           subtituloEmpresas.textContent = `Total país — ${etiqMetrica} (${fInicio} – ${fFin})`;
