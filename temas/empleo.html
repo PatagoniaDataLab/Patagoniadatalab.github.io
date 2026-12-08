@@ -349,7 +349,7 @@
   <!-- 3. CUARTO GRÁFICO: DONUTS POR PROVINCIA / PAÍS (DESDE DONUT.CSV) -->
   <div class="tarjeta">
     <h2 id="tituloDonuts">Porcentaje de mano de obra no local</h2>
-    <p class="subtitulo-grafico" id="subtituloDonuts">Cargando datos de Donut.csv...</p>
+    <p class="subtitulo-grafico" id="subtituloDonuts">Diciembre de 2025 — Cargando datos de Donut.csv...</p>
     <div class="grid-donuts" id="contenedorDonuts"></div>
     <p class="analisis-grafico" id="analisisDonuts"></p>
   </div>
@@ -1080,8 +1080,8 @@
         : '';
 
       const seleccionTexto = ramaSeleccionadaClave
-        ? ` Rama seleccionada: <strong>${(estiloRamas[ramaSeleccionadaClave] || { corta: ramaSeleccionadaClave.trim() }).corta}</strong> (clic fuera de la línea o del título para quitar la selección).`
-        : ' Hacé clic en una rama de la leyenda o sobre la línea para resaltarla y ver todos sus valores.';
+        ? `<br>Rama seleccionada: <strong>${(estiloRamas[ramaSeleccionadaClave] || { corta: ramaSeleccionadaClave.trim() }).corta}</strong> (clic fuera de la línea o del título para quitar la selección).`
+        : '<br>Hacé clic en una rama de la leyenda o sobre la línea para resaltarla y ver todos sus valores.';
 
       analisisRamasEl.innerHTML =
         `<strong>Análisis (${etiqAmbito}):</strong> El total agregado registró ${tendenciaTexto}. ${liderTexto}${seleccionTexto}`;
@@ -1120,7 +1120,7 @@
       const tituloIndicador = normalizarTituloNoLocal(datosDonuts.titulo);
       const items = [...(datosDonuts.items || [])].sort((a, b) => b.porcentaje - a.porcentaje);
       if (!items.length) {
-        analisisDonutsEl.textContent = 'Sin datos en Donut.csv.';
+        analisisDonutsEl.textContent = 'Diciembre de 2025 — Sin datos en Donut.csv.';
         return;
       }
 
@@ -1128,10 +1128,10 @@
         const itemPais = items.find(i => i.esPais);
         if (itemPais) {
           analisisDonutsEl.innerHTML =
-            `<strong>Análisis (País):</strong> Bajo el indicador <em>${tituloIndicador}</em>, <strong>País</strong> registra un <strong>${formatearDecimal(itemPais.porcentaje)}%</strong> de mano de obra no local y un <strong>${formatearDecimal(itemPais.porcentajeLocal)}%</strong> de mano de obra local.`;
+            `<strong>Análisis (País — Diciembre de 2025):</strong> Bajo el indicador <em>${tituloIndicador}</em>, <strong>País</strong> registra un <strong>${formatearDecimal(itemPais.porcentaje)}%</strong> de mano de obra no local y un <strong>${formatearDecimal(itemPais.porcentajeLocal)}%</strong> de mano de obra local.`;
         } else {
           analisisDonutsEl.innerHTML =
-            `<strong>Análisis (País):</strong> Sin registro nacional en <em>Donut.csv</em>.`;
+            `<strong>Análisis (País — Diciembre de 2025):</strong> Sin registro nacional en <em>Donut.csv</em>.`;
         }
         return;
       }
@@ -1148,7 +1148,7 @@
       const extTexto = `La mayor proporción de mano de obra no local se da en <strong>${maxProv.nombre}</strong> (${formatearDecimal(maxProv.porcentaje)}%) y la menor en <strong>${minProv.nombre}</strong> (${formatearDecimal(minProv.porcentaje)}%).`;
 
       analisisDonutsEl.innerHTML =
-        `<strong>Análisis (${obtenerEtiquetaAmbito(ambito, provSeleccionada)}):</strong> Bajo el indicador <em>${tituloIndicador}</em>, ${actualTexto}. ${extTexto}`;
+        `<strong>Análisis (${obtenerEtiquetaAmbito(ambito, provSeleccionada)} — Diciembre de 2025):</strong> Bajo el indicador <em>${tituloIndicador}</em>, ${actualTexto}. ${extTexto}`;
     }
 
     function actualizarAnalisisMercadoTrabajo(ambito, prov, ciudad) {
@@ -2135,8 +2135,8 @@
         : todosItems.filter(i => !i.esPais);
 
       subtituloDonuts.textContent = ambito === 'pais'
-        ? 'Ámbito: País'
-        : `Provincias de la Patagonia — Seleccionada: ${provSeleccionada}`;
+        ? 'Diciembre de 2025 — Ámbito: País'
+        : `Diciembre de 2025 — Provincias de la Patagonia · Seleccionada: ${provSeleccionada}`;
 
       if (!listaDonuts.length) {
         actualizarAnalisisDonuts(ambito, provSeleccionada);
@@ -2199,6 +2199,7 @@
         const pctNoLocalTexto = formatearDecimal(prov.porcentaje) + '%';
         const pctLocalTexto = formatearDecimal(prov.porcentajeLocal ?? (100 - prov.porcentaje)) + '%';
         const detalleTooltip =
+          `Diciembre de 2025<br>` +
           `No local: <strong>${pctNoLocalTexto}</strong><br>` +
           `Local: <strong>${pctLocalTexto}</strong>`;
 

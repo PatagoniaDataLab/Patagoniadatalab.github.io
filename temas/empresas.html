@@ -27,8 +27,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(20px, 3.2vw, 32px);
-      padding: clamp(14px, 2.5vw, 24px) clamp(10px, 2.2vw, 20px) clamp(28px, 4vw, 44px) clamp(10px, 2.2vw, 20px);
+      gap: clamp(16px, 2.8vw, 30px);
+      padding: clamp(10px, 2.2vw, 24px) clamp(8px, 2vw, 20px) clamp(24px, 3.8vw, 44px) clamp(8px, 2vw, 20px);
       background-color: #fdfbf7;
       font-family: 'Patrick Hand', cursive, sans-serif;
       width: 100%;
@@ -36,26 +36,27 @@
 
     .seccion-rough .tarjeta {
       background: #ffffff;
-      padding: clamp(16px, 3vw, 30px);
+      padding: clamp(12px, 2.8vw, 30px);
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       border: 2px solid #222;
       max-width: 1180px;
       width: 100%;
+      min-width: 0;
       text-align: center;
     }
 
     .seccion-rough h1,
     .seccion-rough h2 {
-      margin: 0 0 8px 0;
-      font-size: clamp(24px, 3.4vw, 36px);
+      margin: 0 0 6px 0;
+      font-size: clamp(20px, 3.2vw, 35px);
       line-height: 1.15;
       color: #1f2937;
     }
 
     .seccion-rough .subtitulo-grafico {
-      margin: 0 0 18px 0;
-      font-size: clamp(16px, 2vw, 20px);
+      margin: 0 0 clamp(12px, 2vw, 18px) 0;
+      font-size: clamp(14px, 1.9vw, 19px);
       line-height: 1.3;
       color: #4b5563;
     }
@@ -66,6 +67,10 @@
       max-width: 100%;
       height: auto;
       cursor: pointer;
+    }
+
+    #brushEmpresas {
+      touch-action: none;
     }
 
     .brush-contenedor {
@@ -85,8 +90,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: clamp(14px, 1.7vw, 16px);
+      gap: 6px;
+      font-size: clamp(13px, 1.65vw, 16px);
       color: #4b5563;
       padding: 0 4px;
     }
@@ -96,9 +101,9 @@
       background: #fffdfa;
       color: #2d3436;
       border-radius: 16px;
-      padding: 2px 12px;
+      padding: 2px 11px;
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: clamp(14px, 1.6vw, 15px);
+      font-size: clamp(13px, 1.5vw, 15px);
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -108,13 +113,13 @@
     }
 
     .analisis-grafico {
-      margin: 16px auto 0 auto;
-      padding: clamp(11px, 1.8vw, 14px) clamp(13px, 2vw, 18px);
+      margin: clamp(12px, 2vw, 16px) auto 0 auto;
+      padding: clamp(10px, 1.7vw, 14px) clamp(11px, 2vw, 18px);
       background-color: #fffdfa;
       border: 1.5px dashed #94a3b8;
       border-radius: 12px;
       text-align: left;
-      font-size: clamp(16px, 1.9vw, 19px);
+      font-size: clamp(14px, 1.8vw, 18px);
       line-height: 1.45;
       color: #1f2937;
     }
@@ -128,8 +133,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: clamp(12px, 2vw, 18px);
       width: 100%;
     }
 
@@ -138,7 +143,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px 10px;
+      gap: 6px 8px;
       width: 100%;
     }
 
@@ -148,7 +153,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-filtro-metrica,
@@ -158,9 +163,10 @@
       background: #fffdfa;
       color: #2d3436;
       border-radius: 20px;
-      padding: 6px 14px;
+      padding: clamp(4px, 0.8vw, 6px) clamp(10px, 1.4vw, 14px);
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: clamp(15px, 1.8vw, 17px);
+      font-size: clamp(13px, 1.65vw, 17px);
+      line-height: 1.2;
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -186,8 +192,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px 8px;
-      font-size: clamp(16px, 1.8vw, 18px);
+      gap: 6px;
+      font-size: clamp(14px, 1.75vw, 18px);
       color: #1f2937;
     }
 
@@ -197,9 +203,9 @@
       background: #fffdfa;
       color: #2d3436;
       border-radius: 20px;
-      padding: 5px 14px;
+      padding: 4px 12px;
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: clamp(15px, 1.7vw, 17px);
+      font-size: clamp(13px, 1.6vw, 17px);
       cursor: pointer;
       max-width: 100%;
     }
@@ -231,14 +237,15 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 4px 14px;
+      gap: 4px;
+      padding: 4px 12px;
       border-radius: 12px;
-      font-size: clamp(15px, 1.75vw, 17px);
+      font-size: clamp(13px, 1.65vw, 17px);
       line-height: 1.25;
       border: 1.5px solid #2d3436;
       background: #fffdfa;
       text-align: center;
+      max-width: 100%;
     }
 
     .badge-variacion-total.positiva {
@@ -264,11 +271,11 @@
       border: 1.5px solid #fdfbf7;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: clamp(15px, 1.8vw, 17px);
+      font-size: clamp(13px, 1.7vw, 17px);
       line-height: 1.35;
       text-align: left;
       display: none;
-      max-width: min(380px, calc(100vw - 20px));
+      max-width: min(360px, calc(100vw - 20px));
     }
 
     #tooltipRough .tt-titulo {
@@ -288,9 +295,13 @@
     }
 
     @media (max-width: 768px) {
+      .seccion-rough .tarjeta {
+        border-radius: 14px;
+      }
+
       .fila-cabecera-sectores {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 12px;
         min-height: 0;
       }
 
@@ -303,11 +314,25 @@
     }
 
     @media (max-width: 480px) {
+      .seccion-rough h1,
+      .seccion-rough h2 {
+        font-size: clamp(19px, 5vw, 24px);
+      }
+
+      .seccion-rough .subtitulo-grafico {
+        font-size: clamp(13px, 3.6vw, 16px);
+      }
+
       .btn-filtro-metrica,
       .btn-filtro-empresas,
       .btn-filtro-base100 {
-        padding: 5px 11px;
+        padding: 4px 10px;
+        font-size: clamp(12.5px, 3.4vw, 15px);
         white-space: normal;
+      }
+
+      .analisis-grafico {
+        font-size: clamp(13.5px, 3.7vw, 16px);
       }
     }
   </style>
@@ -443,7 +468,7 @@
           cabecera.style.display = 'flex';
           cabecera.style.flexDirection = 'column';
           cabecera.style.alignItems = 'center';
-          cabecera.style.gap = '14px';
+          cabecera.style.gap = '12px';
           cabecera.style.minHeight = '0';
 
           [colIzq, colDer].forEach(col => {
@@ -493,16 +518,19 @@
       }
 
       function posicionarTooltip(e) {
+        const touch = e.touches?.[0] || e.changedTouches?.[0];
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
         const offset = 14;
         const rect = tooltip.getBoundingClientRect();
-        let left = e.clientX + offset;
-        let top = e.clientY + offset;
+        let left = clientX + offset;
+        let top = clientY + offset;
 
         if (left + rect.width > window.innerWidth - 10) {
-          left = e.clientX - rect.width - offset;
+          left = clientX - rect.width - offset;
         }
         if (top + rect.height > window.innerHeight - 10) {
-          top = e.clientY - rect.height - offset;
+          top = clientY - rect.height - offset;
         }
 
         tooltip.style.left = Math.max(8, left) + 'px';
@@ -514,12 +542,15 @@
       }
 
       function obtenerCoordCanvas(canvas, e) {
+        const touch = e.touches?.[0] || e.changedTouches?.[0];
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
         const rect = canvas.getBoundingClientRect();
         const scaleX = canvas.width / rect.width;
         const scaleY = canvas.height / rect.height;
         return {
-          x: (e.clientX - rect.left) * scaleX,
-          y: (e.clientY - rect.top) * scaleY
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
         };
       }
 
@@ -1106,7 +1137,7 @@
               ? ' con sus gestiones provinciales marcadas en el fondo.'
               : '.';
             analisisEmpresasEl.innerHTML =
-              `<strong>Jurisdicción resaltada — ${serieElegida.nombre} (${esPerc ? 'Cada 1.000 hab.' : 'Nominal'}):</strong> Entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>)${notaPol} <em>Hacé clic fuera de la línea o nuevamente sobre la jurisdicción para volver a todas las líneas.</em>`;
+              `<strong>Jurisdicción resaltada — ${serieElegida.nombre} (${esPerc ? 'Cada 1.000 hab.' : 'Nominal'}):</strong> Entre ${fInicio} y ${fFin}, pasó de <strong>${formatearValorEmpresas(ini, metrica)}</strong> a <strong>${formatearValorEmpresas(fin, metrica)}</strong> ${unidad} (<strong>${formatearSignoDecimal(varPct)}</strong>)${notaPol}<br><em>Hacé clic fuera de la línea o nuevamente sobre la jurisdicción para volver a todas las líneas.</em>`;
             return;
           }
         }
@@ -1136,13 +1167,13 @@
 
           if (esPerc) {
             analisisEmpresasEl.innerHTML =
-              `<strong>Análisis (Patagonia · Cada 1.000 habitantes):</strong> Entre ${fInicio} y ${fFin}, los mayores valores de empresas cada 1.000 habitantes al cierre corresponden a <strong>${lider?.nombre}</strong> (${formatearCadaMil(lider?.fin ?? 0)}) y <strong>${segunda?.nombre}</strong> (${formatearCadaMil(segunda?.fin ?? 0)}). <em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
+              `<strong>Análisis (Patagonia · Cada 1.000 habitantes):</strong> Entre ${fInicio} y ${fFin}, los mayores valores de empresas cada 1.000 habitantes al cierre corresponden a <strong>${lider?.nombre}</strong> (${formatearCadaMil(lider?.fin ?? 0)}) y <strong>${segunda?.nombre}</strong> (${formatearCadaMil(segunda?.fin ?? 0)}).<br><em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
           } else {
             const totPatIni = resumenPat.reduce((s, x) => s + x.ini, 0);
             const totPatFin = resumenPat.reduce((s, x) => s + x.fin, 0);
             const varPat = totPatIni > 0 ? ((totPatFin - totPatIni) / totPatIni) * 100 : 0;
             analisisEmpresasEl.innerHTML =
-              `<strong>Análisis (Patagonia · Cantidades Nominales):</strong> En conjunto, las cinco provincias pasaron de <strong>${formatearNumero(totPatIni)}</strong> empresas en ${fInicio} a <strong>${formatearNumero(totPatFin)}</strong> en ${fFin} (<strong>${formatearSignoDecimal(varPat)}</strong>). Al cierre encabezan <strong>${lider?.nombre}</strong> (${formatearNumero(lider?.fin || 0)}) y <strong>${segunda?.nombre}</strong> (${formatearNumero(segunda?.fin || 0)}). <em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
+              `<strong>Análisis (Patagonia · Cantidades Nominales):</strong> En conjunto, las cinco provincias pasaron de <strong>${formatearNumero(totPatIni)}</strong> empresas en ${fInicio} a <strong>${formatearNumero(totPatFin)}</strong> en ${fFin} (<strong>${formatearSignoDecimal(varPat)}</strong>). Al cierre encabezan <strong>${lider?.nombre}</strong> (${formatearNumero(lider?.fin || 0)}) y <strong>${segunda?.nombre}</strong> (${formatearNumero(segunda?.fin || 0)}).<br><em>Hacé clic en una provincia o en su línea para resaltarla y ver sus gestiones en el fondo.</em>`;
           }
           return;
         }
@@ -1157,7 +1188,7 @@
           .sort((a, b) => b.fin - a.fin);
 
         analisisEmpresasEl.innerHTML =
-          `<strong>Análisis (Todas las jurisdicciones · ${esPerc ? 'Cada 1.000 habitantes' : 'Cantidades Nominales'}):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearValorEmpresas(todas[0]?.fin ?? 0, metrica)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearValorEmpresas(todas[1]?.fin ?? 0, metrica)}). <em>Tip: hacé clic en una jurisdicción o en su línea para resaltarla.</em>`;
+          `<strong>Análisis (Todas las jurisdicciones · ${esPerc ? 'Cada 1.000 habitantes' : 'Cantidades Nominales'}):</strong> Se visualizan las <strong>${todas.length} jurisdicciones</strong> desde ${fInicio} hasta ${fFin}. Al cierre lidera <strong>${todas[0]?.nombre}</strong> (${formatearValorEmpresas(todas[0]?.fin ?? 0, metrica)}), seguida por <strong>${todas[1]?.nombre}</strong> (${formatearValorEmpresas(todas[1]?.fin ?? 0, metrica)}).<br><em>Tip: hacé clic en una jurisdicción o en su línea para resaltarla.</em>`;
       }
 
       function dibujarLeyendaCentradaEmpresas(seriesActivas, yInicial, anchoTotal, esTodas) {
@@ -1363,7 +1394,7 @@
         return Math.round(ratio * (n - 1));
       }
 
-      canvasBrush.addEventListener('mousedown', (e) => {
+      function iniciarArrastreBrush(e) {
         const n = datosEmpresas.fechas.length;
         if (n < 2) return;
         const pos = obtenerCoordCanvas(canvasBrush, e);
@@ -1372,9 +1403,9 @@
         const x1 = bLeft + (idxInicioLT / (n - 1)) * bWidth;
         const x2 = bLeft + (idxFinLT / (n - 1)) * bWidth;
 
-        if (Math.abs(pos.x - x1) <= 10) {
+        if (Math.abs(pos.x - x1) <= 14) {
           estadoArrastreBrush = { tipo: 'left', startX: pos.x, initIni: idxInicioLT, initFin: idxFinLT };
-        } else if (Math.abs(pos.x - x2) <= 10) {
+        } else if (Math.abs(pos.x - x2) <= 14) {
           estadoArrastreBrush = { tipo: 'right', startX: pos.x, initIni: idxInicioLT, initFin: idxFinLT };
         } else if (pos.x > x1 && pos.x < x2) {
           estadoArrastreBrush = { tipo: 'move', startX: pos.x, initIni: idxInicioLT, initFin: idxFinLT };
@@ -1385,10 +1416,11 @@
           idxFinLT = idxClic;
           dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
         }
-      });
+      }
 
-      window.addEventListener('mousemove', (e) => {
+      function moverArrastreBrush(e) {
         if (!estadoArrastreBrush) return;
+        if (e.touches) e.preventDefault();
         const n = datosEmpresas.fechas.length;
         if (n < 2) return;
         const pos = obtenerCoordCanvas(canvasBrush, e);
@@ -1418,9 +1450,17 @@
         }
 
         dibujarGraficoEmpresas(modoEmpresas, metricaEmpresas);
-      });
+      }
+
+      canvasBrush.addEventListener('mousedown', iniciarArrastreBrush);
+      canvasBrush.addEventListener('touchstart', iniciarArrastreBrush, { passive: true });
+      window.addEventListener('mousemove', moverArrastreBrush);
+      window.addEventListener('touchmove', moverArrastreBrush, { passive: false });
 
       window.addEventListener('mouseup', () => {
+        estadoArrastreBrush = null;
+      });
+      window.addEventListener('touchend', () => {
         estadoArrastreBrush = null;
       });
 
@@ -1911,7 +1951,7 @@
             const diff = ultimo.variacion - 100;
             const rangoFechas = primero.fecha && ultimo.fecha ? ` (${primero.fecha} a ${ultimo.fecha})` : '';
             analisisBase100El.innerHTML =
-              `<strong>Gestión resaltada — ${elegida.nombre} (${ambitoLabel})${rangoFechas}:</strong> En <strong>${ultimo.mes} meses</strong>, el índice pasó de <strong>${formatearDecimal(primero.variacion)}</strong> a <strong>${formatearDecimal(ultimo.variacion)}</strong> (<strong>${formatearSignoDecimal(diff)}</strong> vs. mes 1). <em>Hacé clic fuera de la línea o nuevamente sobre el político para volver a todas las líneas.</em>`;
+              `<strong>Gestión resaltada — ${elegida.nombre} (${ambitoLabel})${rangoFechas}:</strong> En <strong>${ultimo.mes} meses</strong>, el índice pasó de <strong>${formatearDecimal(primero.variacion)}</strong> a <strong>${formatearDecimal(ultimo.variacion)}</strong> (<strong>${formatearSignoDecimal(diff)}</strong> vs. mes 1).<br><em>Hacé clic fuera de la línea o nuevamente sobre el político para volver a todas las líneas.</em>`;
             return;
           }
         }
@@ -1932,7 +1972,7 @@
         const menor = resumen[resumen.length - 1];
 
         analisisBase100El.innerHTML =
-          `<strong>Análisis — ${ambitoLabel}:</strong> Se comparan <strong>${series.length} políticos</strong> según su <em>Variación</em> (Base 100 en mes 1). Al cierre de cada gestión registrada, el mayor nivel corresponde a <strong>${mayor.nombre}</strong> con <strong>${formatearDecimal(mayor.finVar)}</strong> (<strong>${formatearSignoDecimal(mayor.diff)}</strong> en ${mayor.mes} meses) y el menor a <strong>${menor.nombre}</strong> con <strong>${formatearDecimal(menor.finVar)}</strong> (<strong>${formatearSignoDecimal(menor.diff)}</strong> en ${menor.mes} meses). <em>Tip: hacé clic en un político de la leyenda o en su línea para resaltarlo.</em>`;
+          `<strong>Análisis — ${ambitoLabel}:</strong> Se comparan <strong>${series.length} políticos</strong> según su <em>Variación</em> (Base 100 en mes 1). Al cierre de cada gestión registrada, el mayor nivel corresponde a <strong>${mayor.nombre}</strong> con <strong>${formatearDecimal(mayor.finVar)}</strong> (<strong>${formatearSignoDecimal(mayor.diff)}</strong> en ${mayor.mes} meses) y el menor a <strong>${menor.nombre}</strong> con <strong>${formatearDecimal(menor.finVar)}</strong> (<strong>${formatearSignoDecimal(menor.diff)}</strong> en ${menor.mes} meses).<br><em>Tip: hacé clic en un político de la leyenda o en su línea para resaltarlo.</em>`;
       }
 
       function dibujarLeyendaCentradaBase100(seriesActivas, yInicial, anchoTotal) {
