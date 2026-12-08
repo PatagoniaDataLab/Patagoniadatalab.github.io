@@ -1,0 +1,14 @@
+﻿Provincia;Tipo;valor;;;;;;;;
+Chubut;No Local;39,3%;;;;;;;;
+Chubut;Local;60,7%;;;Donut;Chubut;Local;Porcentaje de mano de obra local;; 70.743 
+Neuquén;No Local;53,7%;;;Donut;Chubut;No Local;Porcentaje de mano de obra local;; 27.824 
+Neuquén;Local;46,3%;;;Donut;Neuquén;Local;Porcentaje de mano de obra local;; 100.023 
+Río Negro;No Local;26,6%;;;Donut;Neuquén;No Local;Porcentaje de mano de obra local;; 53.665 
+Río Negro;Local;73,4%;;;Donut;Río Negro;Local;Porcentaje de mano de obra local;; 96.008 
+Santa Cruz;No Local;48,2%;;;Donut;Río Negro;No Local;Porcentaje de mano de obra local;; 25.564 
+Santa Cruz;Local;51,8%;;;Donut;Santa Cruz;Local;Porcentaje de mano de obra local;; 36.697 
+Tierra del Fuego;No Local;33,0%;;;Donut;Santa Cruz;No Local;Porcentaje de mano de obra local;; 17.670 
+Tierra del Fuego;Local;67,0%;;;Donut;Tierra del Fuego;Local;Porcentaje de mano de obra local;; 27.225 
+País;No Local;29,4%;;;Donut;Tierra del Fuego;No Local;Porcentaje de mano de obra local;; 8.988 
+País;Local;70,6%;;;Donut;País;Local;Porcentaje de mano de obra local;; 5.138.565 
+;;;;;Donut;País;No Local;Porcentaje de mano de obra local;; 1.508.639 
