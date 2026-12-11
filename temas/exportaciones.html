@@ -414,7 +414,7 @@
       function arrancarVisualizacion() {
         const baseWidth = 1200;
         const baseHeight = 700;
-        const headerRecuadroHeight = 92;
+        let headerRecuadroHeight = 92;
         let width = baseWidth;
         let esMovil = false;
 
@@ -459,6 +459,7 @@
           const rectW = el ? el.getBoundingClientRect().width : window.innerWidth;
           const anchoReal = Math.max(300, rectW || window.innerWidth || baseWidth);
           esMovil = anchoReal < 640;
+          headerRecuadroHeight = esMovil ? 116 : 92;
           if (anchoReal < 640) return 540;
           if (anchoReal < 900) return 820;
           return baseWidth;
@@ -561,16 +562,16 @@
           pathCabecera.attr('d', pathRectanguloXkcd(12, 10, width - 24, headerRecuadroHeight - 10, 42));
           textoTituloValor
             .attr('x', width / 2)
-            .attr('y', esMovil ? 32 : 36)
-            .style('font-size', `${esMovil ? Math.max(17, Math.round(27 * factor * 1.18)) : Math.round(27 * factor)}px`);
+            .attr('y', esMovil ? 34 : 36)
+            .style('font-size', `${esMovil ? 17.5 : Math.round(27 * factor)}px`);
           textoInstruccionRecuadro
             .attr('x', width / 2)
-            .attr('y', esMovil ? 54 : 61)
-            .style('font-size', `${esMovil ? Math.max(13, Math.round(19 * factor * 1.15)) : Math.round(19 * factor)}px`);
+            .attr('y', esMovil ? 62 : 61)
+            .style('font-size', `${esMovil ? 12.2 : Math.round(19 * factor)}px`);
           textoNotaRecuadro
             .attr('x', width / 2)
-            .attr('y', esMovil ? 75 : 83)
-            .style('font-size', `${esMovil ? 12.2 : Math.max(12, Math.round(14.5 * factor * 10) / 10)}px`);
+            .attr('y', esMovil ? 93 : 83)
+            .style('font-size', `${esMovil ? 10.6 : Math.max(12, Math.round(14.5 * factor * 10) / 10)}px`);
         }
 
         const capaEtiquetas = svg.append('g').attr('class', 'capa-etiquetas');
@@ -986,7 +987,7 @@
           }
 
           const minAltoCelda = esMovil
-            ? (n <= 6 ? 195 : 165)
+            ? (n <= 6 ? 225 : 190)
             : (n <= 6 ? 275 : (n <= 12 ? 225 : 195));
           const altoMinimoCanvas = esMovil ? 520 : baseHeight;
           alturaActual = Math.max(altoMinimoCanvas, areaTop + rows * minAltoCelda + 20);
@@ -1024,10 +1025,10 @@
             const yTopCelda = areaTop + altoCelda * fila;
             const yBottomCelda = yTopCelda + altoCelda;
 
-            const labelY = yTopCelda + 18;
-            const reservaTitulo = 80;
+            const labelY = yTopCelda + (esMovil ? 14 : 18);
+            const reservaTitulo = esMovil ? 96 : 84;
             const topBound = yTopCelda + reservaTitulo;
-            const bottomBound = yBottomCelda - 8;
+            const bottomBound = yBottomCelda - (esMovil ? 12 : 8);
             const yCentroBurbujas = (topBound + bottomBound) / 2;
 
             centros[g] = {
