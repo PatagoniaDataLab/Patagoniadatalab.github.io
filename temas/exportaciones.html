@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatagoniaDataLab — Exportaciones (Estilo xkcd Aislado)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,700;1,700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    .seccion-xkcd,
+    .seccion-xkcd *,
+    .seccion-xkcd *::before,
+    .seccion-xkcd *::after {
+      box-sizing: border-box;
+    }
+
+    .seccion-xkcd {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 8px 28px 8px;
+      background-color: #ffffff;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      color: #090d16;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .seccion-xkcd .tarjeta {
+      background: #ffffff;
+      padding: 14px 14px 20px 14px;
+      border-radius: 6px 14px 8px 12px / 12px 7px 14px 6px;
+      border: 3px solid #111111;
+      max-width: 1260px;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .seccion-xkcd {
+        padding: 8px 4px 20px 4px;
+      }
+
+      .seccion-xkcd .tarjeta {
+        padding: 10px 8px 14px 8px;
+        border-width: 2.5px;
+      }
+
+      .seccion-xkcd .btn-reset-brush,
+      .seccion-xkcd .selector-provincia,
+      .seccion-xkcd .badge-ruta,
+      .seccion-xkcd .selector-provincia-wrap {
+        font-size: 14px;
+      }
+
+      .seccion-xkcd .btn-reset-brush,
+      .seccion-xkcd .selector-provincia {
+        padding: 5px 10px;
+      }
+
+      .seccion-xkcd .leyenda-colores {
+        gap: 6px 8px;
+        font-size: 13.5px;
+      }
+
+      .seccion-xkcd .leyenda-item {
+        padding: 2px 8px;
+      }
+    }
+
+    .seccion-xkcd h1,
+    .seccion-xkcd .titulo-principal-xkcd {
+      margin: 0 0 4px 0;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: clamp(23px, 3vw, 35px);
+      line-height: 1.15;
+      color: #090d16;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .seccion-xkcd .subtitulo-grafico {
+      margin: 0 0 12px 0;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: clamp(14px, 1.8vw, 19px);
+      line-height: 1.3;
+      color: #111827;
+    }
+
+    .seccion-xkcd .controles-ramas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .seccion-xkcd .fila-controles-ramas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      width: 100%;
+    }
+
+    .seccion-xkcd .btn-reset-brush {
+      border: 2.5px solid #111111;
+      background: #ffffff;
+      color: #090d16;
+      border-radius: 12px 6px 14px 8px / 7px 12px 6px 13px;
+      padding: 5px 14px;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .seccion-xkcd .btn-reset-brush:hover {
+      background: #f3f4f6;
+      transform: rotate(-1deg) scale(1.02);
+    }
+
+    .seccion-xkcd .selector-provincia-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: #090d16;
+    }
+
+    .seccion-xkcd .selector-provincia {
+      border: 2.5px solid #111111;
+      background: #ffffff;
+      color: #090d16;
+      border-radius: 10px 14px 8px 12px;
+      padding: 4px 12px;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .seccion-xkcd .badge-ruta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 8px 14px 10px 12px;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      border: 2.5px solid #111111;
+      background: #ffffff;
+      color: #090d16;
+    }
+
+    .seccion-xkcd #chart {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .seccion-xkcd #chart svg {
+      display: block;
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      background: #ffffff;
+      border: 3px solid #111111;
+      border-radius: 8px 14px 10px 12px / 12px 8px 14px 10px;
+      cursor: pointer;
+    }
+
+    .seccion-xkcd .svg-box-title {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-size: 27px;
+      font-weight: 700;
+      fill: #090d16;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .seccion-xkcd .svg-box-instruccion {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      fill: #090d16;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .seccion-xkcd .svg-box-nota {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #111827;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .seccion-xkcd .leyenda-colores {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      margin: 12px auto 4px auto;
+      max-width: 1200px;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #090d16;
+    }
+
+    .seccion-xkcd .leyenda-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 2px solid #111111;
+      border-radius: 10px 6px 12px 8px;
+      padding: 3px 11px;
+      color: #090d16;
+    }
+
+    .seccion-xkcd .leyenda-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 45% 55% 50% 48%;
+      border: 2px solid #111111;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .seccion-xkcd .cluster-label {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .seccion-xkcd .cluster-sublabel {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      fill: #090d16;
+      font-weight: 700;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .seccion-xkcd .cluster-pct {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      fill: #090d16;
+      font-weight: 700;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .seccion-xkcd .nodo-burbuja {
+      cursor: pointer;
+    }
+
+    .seccion-xkcd .nodo-burbuja:hover path.xkcd-stroke {
+      stroke-width: 3.4;
+    }
+
+    #tooltipXkcd {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: #ffffff;
+      color: #090d16;
+      padding: 9px 13px;
+      border-radius: 8px 14px 10px 12px;
+      border: 2.5px solid #111111;
+      border-left: 8px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.35;
+      text-align: left;
+      display: none;
+      max-width: min(360px, calc(100vw - 20px));
+    }
+
+    #tooltipXkcd .tt-rubro {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    #tooltipXkcd .tt-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid #111111;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    #tooltipXkcd .tt-titulo {
+      font-weight: 700;
+      font-size: 17px;
+      color: #090d16;
+      margin-bottom: 2px;
+    }
+
+    #tooltipXkcd .tt-valor {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    #tooltipXkcd .tt-sub {
+      color: #1f2937;
+      font-size: 13.5px;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tooltipXkcd"></div>
+
+  <div class="seccion-xkcd" id="seccionExportaciones">
+    <div class="tarjeta">
+      <h1 class="titulo-principal-xkcd" id="tituloExportaciones">EXPORTACIONES POR REGIÓN, PROVINCIA, RUBRO Y SECTOR</h1>
+      <p class="subtitulo-grafico" id="subtituloExportaciones">
+        Hacé clic para separar las regiones → clic en una región para abrir provincias → rubros → sectores.
+      </p>
+
+      <div class="controles-ramas">
+        <div class="fila-controles-ramas">
+          <label class="selector-provincia-wrap" for="selectorAnioExpo">
+            <span>Fecha (Año):</span>
+            <select id="selectorAnioExpo" class="selector-provincia">
+              <option value="ALL">Todos los años</option>
+            </select>
+          </label>
+
+          <span class="badge-ruta" id="badgeRutaExpo">Nivel: País</span>
+
+          <button type="button" class="btn-reset-brush" id="btnNivelAnterior">← Nivel anterior</button>
+          <button type="button" class="btn-reset-brush" id="btnReiniciarExpo">Reiniciar (País)</button>
+        </div>
+      </div>
+
+      <div id="chart"></div>
+
+      <div class="leyenda-colores" id="leyendaColores"></div>
+    </div>
+  </div>
+
+  <script src="../d3.v7.min.js" onerror="this.onerror=null;this.src='https://d3js.org/d3.v7.min.js';"></script>
+  <script>
+    (function () {
+      function iniciarBloqueExportacionesXkcd() {
+        if (typeof d3 === 'undefined') {
+          const s = document.createElement('script');
+          s.src = 'https://d3js.org/d3.v7.min.js';
+          s.onload = arrancarVisualizacion;
+          document.head.appendChild(s);
+        } else {
+          arrancarVisualizacion();
+        }
+      }
+
+      function arrancarVisualizacion() {
+        const baseWidth = 1200;
+        const baseHeight = 700;
+        const headerRecuadroHeight = 92;
+        let width = baseWidth;
+        let esMovil = false;
+
+        let nivel = 0;
+        let regionSeleccionada = null;
+        let provinciaSeleccionada = null;
+        let rubroSeleccionado = null;
+        let anioSeleccionado = 'ALL';
+
+        let datosBase = [];
+        let filasRubroTotalBase = [];
+        let nodosActivos = [];
+        let simulacion = null;
+        let temporizadorReagrupacion = null;
+        let alturaActual = baseHeight;
+
+        const paletaRegiones = [
+          '#ff6b6b', // Cuyo
+          '#2ecc71', // Noreste (NEA)
+          '#feca57', // Noroeste (NOA)
+          '#a55eea', // Otros
+          '#cd853f', // Pampeana
+          '#3498db'  // Patagonia
+        ];
+
+        const paletaRubros = [
+          '#e67e22', // Combustibles y energía
+          '#1abc9c', // MOA
+          '#5f27cd', // MOI
+          '#ff4d6d', // PP
+          '#6ab04c'  // Sin clasificar / Otros
+        ];
+
+        const colorRegion = d3.scaleOrdinal(paletaRegiones);
+        const colorRubro = d3.scaleOrdinal(paletaRubros);
+
+        const contChart = d3.select('#seccionExportaciones #chart');
+        contChart.selectAll('*').remove();
+
+        function calcularAnchoLogico() {
+          const el = contChart.node();
+          const rectW = el ? el.getBoundingClientRect().width : window.innerWidth;
+          const anchoReal = Math.max(300, rectW || window.innerWidth || baseWidth);
+          esMovil = anchoReal < 640;
+          if (anchoReal < 640) return 540;
+          if (anchoReal < 900) return 820;
+          return baseWidth;
+        }
+
+        width = calcularAnchoLogico();
+
+        const svg = contChart
+          .append('svg')
+          .attr('viewBox', `0 0 ${width} ${baseHeight}`)
+          .attr('preserveAspectRatio', 'xMidYMid meet')
+          .style('width', '100%')
+          .style('height', 'auto');
+
+        function hashSemilla(str) {
+          let h = 2166136261;
+          for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return h >>> 0;
+        }
+
+        function rngDeterminista(seed) {
+          let s = seed || 123456789;
+          return function () {
+            s = (s * 1664525 + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        function pathRectanguloXkcd(x, y, w, h, seed) {
+          const rand = rngDeterminista(seed);
+          const pasosX = 14;
+          const pasosY = 5;
+          const jitter = 2.1;
+          const pts = [];
+
+          for (let i = 0; i <= pasosX; i++) {
+            const t = i / pasosX;
+            pts.push([x + w * t, y + (rand() - 0.5) * jitter]);
+          }
+          for (let i = 1; i <= pasosY; i++) {
+            const t = i / pasosY;
+            pts.push([x + w + (rand() - 0.5) * jitter, y + h * t]);
+          }
+          for (let i = 1; i <= pasosX; i++) {
+            const t = 1 - i / pasosX;
+            pts.push([x + w * t, y + h + (rand() - 0.5) * jitter]);
+          }
+          for (let i = 1; i < pasosY; i++) {
+            const t = 1 - i / pasosY;
+            pts.push([x + (rand() - 0.5) * jitter, y + h * t]);
+          }
+
+          return d3.line().curve(d3.curveBasisClosed)(pts);
+        }
+
+        function pathCirculoXkcd(radio, seed, amplitudWobble) {
+          const rand = rngDeterminista(seed);
+          const segmentos = radio > 16 ? 16 : 12;
+          const pts = [];
+          const amp = amplitudWobble || Math.min(2.4, Math.max(0.9, radio * 0.11));
+
+          for (let i = 0; i < segmentos; i++) {
+            const ang = (i / segmentos) * Math.PI * 2;
+            const dr = (rand() - 0.5) * 2 * amp;
+            const rActual = Math.max(3, radio + dr);
+            pts.push([Math.cos(ang) * rActual, Math.sin(ang) * rActual]);
+          }
+          return d3.line().curve(d3.curveCatmullRomClosed.alpha(0.5))(pts);
+        }
+
+        const capaCabeceraRecuadro = svg.append('g').attr('class', 'cabecera-recuadro');
+
+        const pathCabecera = capaCabeceraRecuadro.append('path')
+          .attr('d', pathRectanguloXkcd(14, 10, width - 28, headerRecuadroHeight - 10, 42))
+          .attr('fill', '#ffffff')
+          .attr('stroke', '#111111')
+          .attr('stroke-width', 2.6);
+
+        const textoTituloValor = capaCabeceraRecuadro.append('text')
+          .attr('class', 'svg-box-title')
+          .attr('x', width / 2)
+          .attr('y', 37);
+
+        const textoInstruccionRecuadro = capaCabeceraRecuadro.append('text')
+          .attr('class', 'svg-box-instruccion')
+          .attr('x', width / 2)
+          .attr('y', 62);
+
+        const textoNotaRecuadro = capaCabeceraRecuadro.append('text')
+          .attr('class', 'svg-box-nota')
+          .attr('x', width / 2)
+          .attr('y', 83)
+          .text('Nota: El total puede no coincidir con la suma desagregada porque existen valores con "s" (secreto estadístico).');
+
+        function actualizarCabeceraResponsive() {
+          const factor = Math.max(0.58, Math.min(1, width / baseWidth));
+          pathCabecera.attr('d', pathRectanguloXkcd(12, 10, width - 24, headerRecuadroHeight - 10, 42));
+          textoTituloValor
+            .attr('x', width / 2)
+            .attr('y', 36)
+            .style('font-size', `${Math.round(27 * factor)}px`);
+          textoInstruccionRecuadro
+            .attr('x', width / 2)
+            .attr('y', 61)
+            .style('font-size', `${Math.round(19 * factor)}px`);
+          textoNotaRecuadro
+            .attr('x', width / 2)
+            .attr('y', 83)
+            .style('font-size', `${Math.max(11.5, Math.round(14.5 * factor * 10) / 10)}px`);
+        }
+
+        const capaEtiquetas = svg.append('g').attr('class', 'capa-etiquetas');
+        const capaNodos = svg.append('g').attr('class', 'capa-nodos');
+        const tooltip = d3.select('#tooltipXkcd');
+
+        function ocultarTooltip() {
+          tooltip.style('display', 'none');
+        }
+
+        document.addEventListener('click', ocultarTooltip, true);
+        window.addEventListener('scroll', ocultarTooltip, true);
+
+        function esValorConfidencialS(rawVal) {
+          if (rawVal === undefined || rawVal === null) return false;
+          const txt = String(rawVal).trim();
+          return txt.toLowerCase() === 's';
+        }
+
+        function parsearNumero(valor) {
+          if (esValorConfidencialS(valor)) return 0;
+          if (typeof valor === 'number') return isFinite(valor) ? valor : 0;
+          if (!valor) return 0;
+          const txt = String(valor).trim().replace(/\s+/g, '');
+          if (txt.includes(',') && txt.includes('.')) {
+            return Number(txt.replace(/\./g, '').replace(',', '.')) || 0;
+          }
+          if (txt.includes(',')) {
+            return Number(txt.replace(',', '.')) || 0;
+          }
+          return Number(txt) || 0;
+        }
+
+        function obtenerCampo(fila, candidatos, defecto) {
+          const defVal = defecto === undefined ? '' : defecto;
+          for (let i = 0; i < candidatos.length; i++) {
+            const c = candidatos[i];
+            if (fila[c] !== undefined && String(fila[c]).trim() !== '') {
+              return String(fila[c]).trim();
+            }
+          }
+          const claves = Object.keys(fila);
+          for (let i = 0; i < candidatos.length; i++) {
+            const c = candidatos[i].toLowerCase();
+            const k = claves.find(key => key.replace(/^\uFEFF/, '').toLowerCase().trim() === c);
+            if (k && String(fila[k]).trim() !== '') {
+              return String(fila[k]).trim();
+            }
+          }
+          return defVal;
+        }
+
+        function parsearTextoCSV(texto) {
+          if (!texto || texto.trim().startsWith('<')) {
+            throw new Error('Respuesta HTML o vacía');
+          }
+          const lineas = texto.split(/\r?\n/);
+          const primeraLinea = lineas[0] || '';
+          const delimitador = primeraLinea.indexOf(';') !== -1 ? ';' : ',';
+          const filas = d3.dsvFormat(delimitador).parse(texto);
+
+          const todasNormalizadas = filas.map((f, i) => {
+            const region = obtenerCampo(f, ['Region', 'region', 'reg', 'Región'], 'Sin región');
+            const provincia = obtenerCampo(f, ['Provincia', 'provincia', 'prov'], 'Sin provincia');
+            const rubro = obtenerCampo(f, ['Rubro', 'rubro', 'rub'], 'Sin rubro');
+            const sector = obtenerCampo(f, ['Sector', 'sector', 'sec'], 'Sin sector');
+            const anioRaw = obtenerCampo(f, ['año', 'ano', 'Año', 'anio', 'fecha', 'Fecha', 'y'], '');
+            const matchAnio = anioRaw.match(/\d{4}/);
+            const anio = matchAnio ? matchAnio[0] : (anioRaw || 'S/F');
+            const valorRaw = obtenerCampo(f, ['Valor', 'valor', 'val', 'monto', 'exportaciones'], '');
+            const esS = esValorConfidencialS(valorRaw);
+            const valor = parsearNumero(valorRaw);
+
+            const esTotal =
+              rubro.toLowerCase() === 'total' ||
+              sector.toLowerCase() === 'total' ||
+              region.toLowerCase() === 'total';
+
+            return {
+              id: i,
+              region: region,
+              provincia: provincia,
+              rubro: rubro,
+              sector: sector,
+              anio: anio,
+              valor: valor,
+              esS: esS,
+              esTotal: esTotal
+            };
+          });
+
+          filasRubroTotalBase = todasNormalizadas.filter(
+            d => d.rubro.toLowerCase() === 'total' && (d.valor > 0 || d.esS)
+          );
+
+          const normalizadas = todasNormalizadas.filter(
+            d => (!d.esTotal || (d.region.toLowerCase() === 'otros' && d.rubro.toLowerCase() === 'total' && d.sector.toLowerCase() !== 'total')) && (d.valor > 0 || d.esS)
+          );
+
+          if (!normalizadas.length) {
+            throw new Error('No se encontraron filas válidas en el CSV');
+          }
+
+          datosBase = normalizadas;
+
+          const todasRegiones = Array.from(new Set(datosBase.map(d => d.region))).sort();
+          const todosRubros = Array.from(new Set(datosBase.map(d => d.rubro))).sort();
+          colorRegion.domain(todasRegiones);
+          colorRubro.domain(todosRubros);
+
+          const anios = Array.from(new Set(datosBase.map(d => d.anio))).sort((a, b) => b.localeCompare(a));
+          const selectAnio = d3.select('#seccionExportaciones #selectorAnioExpo');
+          selectAnio.selectAll('option:not([value="ALL"])').remove();
+          anios.forEach(a => {
+            selectAnio.append('option').attr('value', a).text(a);
+          });
+          anioSeleccionado = 'ALL';
+          selectAnio.property('value', 'ALL');
+
+          nivel = 0;
+          regionSeleccionada = null;
+          provinciaSeleccionada = null;
+          rubroSeleccionado = null;
+
+          actualizarSimulacion(true);
+        }
+
+        async function cargarDesdeServidor() {
+          const rutas = [
+            '../Datos/Exportaciones/Expo.csv',
+            '../datos/exportaciones/Expo.csv',
+            'Datos/Exportaciones/Expo.csv',
+            '../Exportaciones/Expo.csv',
+            'Exportaciones/Expo.csv',
+            'Expo.csv'
+          ];
+
+          for (let i = 0; i < rutas.length; i++) {
+            const ruta = rutas[i];
+            try {
+              const resp = await fetch(ruta);
+              if (!resp.ok) continue;
+              const texto = await resp.text();
+              parsearTextoCSV(texto);
+              return;
+            } catch (err) {}
+          }
+
+          const esFileProtocol = window.location.protocol === 'file:';
+          d3.select('#seccionExportaciones #leyendaColores').html(
+            `<span style="color:#b91c1c;font-weight:bold;">No se pudo cargar el archivo de datos automáticamente.</span> ` +
+            (esFileProtocol
+              ? `Abrí el archivo utilizando un servidor local (por ejemplo, <strong>Live Server</strong>).`
+              : `Verificá que el archivo CSV esté disponible en el servidor.`)
+          );
+        }
+
+        d3.select('#seccionExportaciones #selectorAnioExpo').on('change', function () {
+          ocultarTooltip();
+          anioSeleccionado = this.value;
+          actualizarSimulacion(true);
+        });
+
+        d3.select('#seccionExportaciones #btnNivelAnterior').on('click', () => {
+          ocultarTooltip();
+          if (nivel > 0) {
+            if (nivel === 4) rubroSeleccionado = null;
+            else if (nivel === 3) provinciaSeleccionada = null;
+            else if (nivel === 2) regionSeleccionada = null;
+            nivel -= 1;
+            actualizarSimulacion(true);
+          }
+        });
+
+        d3.select('#seccionExportaciones #btnReiniciarExpo').on('click', () => {
+          ocultarTooltip();
+          nivel = 0;
+          regionSeleccionada = null;
+          provinciaSeleccionada = null;
+          rubroSeleccionado = null;
+          actualizarSimulacion(true);
+        });
+
+        function filtrarDatos() {
+          return datosBase.filter(d => {
+            if (anioSeleccionado !== 'ALL' && d.anio !== anioSeleccionado) return false;
+            if (regionSeleccionada && d.region !== regionSeleccionada) return false;
+            if (provinciaSeleccionada && d.provincia !== provinciaSeleccionada) return false;
+            if (rubroSeleccionado && d.rubro !== rubroSeleccionado) return false;
+            return true;
+          });
+        }
+
+        function obtenerFilasRubroTotal(filtroExtra = {}) {
+          return filasRubroTotalBase.filter(d => {
+            if (anioSeleccionado !== 'ALL' && d.anio !== anioSeleccionado) return false;
+            if (filtroExtra.region && d.region !== filtroExtra.region) return false;
+            if (regionSeleccionada && d.region !== regionSeleccionada) return false;
+            if (filtroExtra.provincia && d.provincia !== filtroExtra.provincia) return false;
+            if (provinciaSeleccionada && d.provincia !== provinciaSeleccionada) return false;
+            if (d.region.toLowerCase() === 'total') return false;
+            if (d.provincia.toLowerCase() === 'total') return false;
+            return true;
+          });
+        }
+
+        function calcularValorOficialGrupo(grupoNombre, nodosDelGrupo) {
+          if (nivel === 1) {
+            const filasProvTotal = obtenerFilasRubroTotal({ region: grupoNombre });
+            if (filasProvTotal.length > 0) {
+              const porProv = d3.rollups(
+                filasProvTotal,
+                v => ({
+                  valor: d3.sum(v, x => x.valor),
+                  esS: v.some(x => x.esS)
+                }),
+                x => x.provincia
+              );
+              return {
+                valor: d3.sum(porProv, ([, info]) => info.valor),
+                esS: porProv.some(([, info]) => info.esS) || nodosDelGrupo.some(n => n.esS)
+              };
+            }
+          } else if (nivel === 2) {
+            const filasProv = obtenerFilasRubroTotal({ provincia: grupoNombre });
+            if (filasProv.length > 0) {
+              return {
+                valor: d3.sum(filasProv, x => x.valor),
+                esS: filasProv.some(x => x.esS)
+              };
+            }
+          }
+
+          return {
+            valor: d3.sum(nodosDelGrupo, n => n.valor),
+            esS: nodosDelGrupo.some(n => n.esS)
+          };
+        }
+
+        function obtenerTotalRubroTexto() {
+          const filas = filasRubroTotalBase.filter(d => {
+            if (anioSeleccionado !== 'ALL' && d.anio !== anioSeleccionado) return false;
+            if (regionSeleccionada && d.region !== regionSeleccionada) return false;
+            if (provinciaSeleccionada && d.provincia !== provinciaSeleccionada) return false;
+            return true;
+          });
+          if (filas.length) {
+            if (!regionSeleccionada && !provinciaSeleccionada) {
+              const nivelPais = filas.filter(d => d.region.toLowerCase() === 'total');
+              if (nivelPais.length) return d3.sum(nivelPais, d => d.valor);
+              const porProvPais = d3.rollups(
+                filas.filter(d => d.region.toLowerCase() !== 'total' && d.provincia.toLowerCase() !== 'total'),
+                v => d3.sum(v, x => x.valor),
+                d => `${d.region}__${d.provincia}`
+              );
+              if (porProvPais.length) return d3.sum(porProvPais, ([, v]) => v);
+            }
+            if (regionSeleccionada && !provinciaSeleccionada) {
+              const nivelReg = filas.filter(
+                d => d.region === regionSeleccionada && d.provincia.toLowerCase() === 'total'
+              );
+              if (nivelReg.length) return d3.sum(nivelReg, d => d.valor);
+              const porProvReg = d3.rollups(
+                filas.filter(d => d.region === regionSeleccionada && d.provincia.toLowerCase() !== 'total'),
+                v => d3.sum(v, x => x.valor),
+                d => d.provincia
+              );
+              if (porProvReg.length) return d3.sum(porProvReg, ([, v]) => v);
+            }
+            if (provinciaSeleccionada) {
+              const nivelProv = filas.filter(
+                d => d.provincia === provinciaSeleccionada && d.provincia.toLowerCase() !== 'total'
+              );
+              if (nivelProv.length) return d3.sum(nivelProv, d => d.valor);
+            }
+            return d3.sum(filas, d => d.valor);
+          }
+          return null;
+        }
+
+        function obtenerGrupo(d) {
+          if (nivel === 0) return 'País';
+          if (nivel === 1) return d.region;
+          if (nivel === 2) return d.provincia;
+          if (nivel === 3) return d.rubro;
+          return d.sector;
+        }
+
+        function obtenerColorNodo(d) {
+          if (nivel >= 3) return colorRubro(d.rubro);
+          return colorRegion(d.region);
+        }
+
+        function construirNodos(datos) {
+          const claveAgregacion = d => {
+            if (nivel === 0 || nivel === 1) return `${d.region}__${d.provincia}__${d.rubro}__${d.sector}`;
+            if (nivel === 2) return `${d.provincia}__${d.rubro}__${d.sector}`;
+            if (nivel === 3) return `${d.rubro}__${d.sector}`;
+            return `${d.sector}__${d.rubro}__${d.provincia}`;
+          };
+
+          const agrupados = d3.rollups(
+            datos,
+            v => ({
+              valor: d3.sum(v, x => x.valor),
+              esS: v.some(x => x.esS),
+              region: v[0].region,
+              provincia: v[0].provincia,
+              rubro: v[0].rubro,
+              sector: v[0].sector
+            }),
+            claveAgregacion
+          );
+
+          const lista = agrupados.map(([k, info], idx) => ({
+            id: `${nivel}-${k}-${idx}`,
+            region: info.region,
+            provincia: info.provincia,
+            rubro: info.rubro,
+            sector: info.sector,
+            valor: info.valor,
+            esS: info.esS,
+            grupo: obtenerGrupo(info)
+          }));
+
+          lista.sort((a, b) => (b.valor || 0) - (a.valor || 0));
+          const limiteNodos = nivel === 0 ? 190 : 260;
+          const recorte = lista.slice(0, limiteNodos);
+
+          const factorEscala = Math.max(0.58, Math.min(1, width / baseWidth));
+          const positivos = recorte.filter(d => d.valor > 0);
+          const [minV, maxV] = d3.extent(positivos, d => d.valor);
+          const rangoBase =
+            nivel === 0 ? [9, 30] :
+            nivel === 1 ? [7, 22] :
+            nivel === 2 ? [6, 17] :
+            nivel === 3 ? [8, 25] :
+            [6.5, 19];
+          const escalaRadio = d3.scaleSqrt()
+            .domain([Math.max(0.1, minV || 0.1), Math.max(1, maxV || 1)])
+            .range([
+              Math.max(4.5, rangoBase[0] * factorEscala),
+              Math.max(12, rangoBase[1] * factorEscala)
+            ]);
+
+          const mapaAnterior = new Map(nodosActivos.map(n => [n.grupo, n]));
+
+          recorte.forEach((d, i) => {
+            d.r = d.valor > 0 ? escalaRadio(d.valor) : (nivel === 0 ? 7 : 6);
+            d.color = obtenerColorNodo(d);
+            const prev = mapaAnterior.get(d.grupo);
+            if (prev && isFinite(prev.x) && isFinite(prev.y)) {
+              d.x = prev.x + (Math.random() - 0.5) * 40;
+              d.y = prev.y + (Math.random() - 0.5) * 40;
+            } else {
+              const angulo = (i / Math.max(1, recorte.length)) * Math.PI * 2;
+              const radioDispersion = 140 + (i % 5) * 55;
+              d.x = width / 2 + Math.cos(angulo) * radioDispersion;
+              d.y = (headerRecuadroHeight + alturaActual) / 2 + Math.sin(angulo) * radioDispersion * 0.72;
+            }
+          });
+
+          return recorte;
+        }
+
+        function dividirEnLineas(texto, maxCharsPorLinea) {
+          if (!texto) return [''];
+          const palabras = String(texto).trim().split(/\s+/);
+          const lineas = [];
+          let actual = '';
+
+          for (let i = 0; i < palabras.length; i++) {
+            const p = palabras[i];
+            const candidata = actual ? `${actual} ${p}` : p;
+            if (candidata.length <= maxCharsPorLinea) {
+              actual = candidata;
+            } else {
+              if (actual) lineas.push(actual);
+              actual = p;
+            }
+          }
+          if (actual) lineas.push(actual);
+
+          if (lineas.length <= 2) return lineas;
+          const primera = lineas.slice(0, 1);
+          const segunda = lineas.slice(1).join(' ');
+          return [primera[0], segunda];
+        }
+
+        function calcularLayoutClusters(grupos) {
+          const n = grupos.length;
+          const areaTop = headerRecuadroHeight + 20;
+          const maxColsPorAncho = width < 560 ? 2 : (width < 880 ? 3 : 5);
+
+          let cols = Math.min(3, maxColsPorAncho);
+          let rows = Math.ceil(n / cols);
+          let fontSize = esMovil ? 14 : 19;
+          let subFontSize = esMovil ? 12 : 16;
+          let pctFontSize = esMovil ? 11 : 15;
+
+          if (n <= 1) {
+            cols = 1; rows = 1; fontSize = esMovil ? 16 : 21; subFontSize = esMovil ? 13.5 : 17; pctFontSize = esMovil ? 12.5 : 16;
+          } else if (n <= 2) {
+            cols = Math.min(2, maxColsPorAncho); rows = Math.ceil(n / cols); fontSize = esMovil ? 14.5 : 20.5; subFontSize = esMovil ? 12.5 : 17; pctFontSize = esMovil ? 11.5 : 15.5;
+          } else if (n <= 4) {
+            cols = Math.min(2, maxColsPorAncho); rows = Math.ceil(n / cols); fontSize = esMovil ? 14 : 20.5; subFontSize = esMovil ? 12 : 17; pctFontSize = esMovil ? 11 : 15.5;
+          } else if (n <= 6) {
+            cols = Math.min(3, maxColsPorAncho); rows = Math.ceil(n / cols); fontSize = esMovil ? 13.5 : 19.5; subFontSize = esMovil ? 11.5 : 16.5; pctFontSize = esMovil ? 10.5 : 15;
+          } else if (n <= 12) {
+            cols = Math.min(4, maxColsPorAncho); rows = Math.ceil(n / cols); fontSize = esMovil ? 12.5 : 17; subFontSize = esMovil ? 11 : 15; pctFontSize = esMovil ? 10 : 14;
+          } else {
+            cols = Math.min(5, maxColsPorAncho); rows = Math.ceil(n / cols); fontSize = esMovil ? 12 : 15; subFontSize = esMovil ? 10.5 : 13.5; pctFontSize = esMovil ? 9.5 : 12.5;
+          }
+
+          const minAltoCelda = esMovil
+            ? (n <= 6 ? 195 : 165)
+            : (n <= 6 ? 275 : (n <= 12 ? 225 : 195));
+          const altoMinimoCanvas = esMovil ? 520 : baseHeight;
+          alturaActual = Math.max(altoMinimoCanvas, areaTop + rows * minAltoCelda + 20);
+          svg.attr('viewBox', `0 0 ${width} ${alturaActual}`);
+
+          const areaBottom = alturaActual - 12;
+          const areaHeight = areaBottom - areaTop;
+
+          if (n <= 1) {
+            return {
+              [grupos[0] || 'País']: {
+                x: width / 2,
+                y: areaTop + areaHeight * 0.58,
+                labelY: areaTop + 16,
+                topBound: areaTop + 82,
+                bottomBound: areaBottom - 8,
+                fontSize: fontSize,
+                subFontSize: subFontSize,
+                pctFontSize: pctFontSize,
+                maxRadio: 180,
+                colWidth: width - 80
+              }
+            };
+          }
+
+          const margenLateral = 16;
+          const anchoCelda = (width - margenLateral * 2) / cols;
+          const altoCelda = areaHeight / rows;
+
+          const centros = {};
+          grupos.forEach((g, idx) => {
+            const fila = Math.floor(idx / cols);
+            const col = idx % cols;
+            const xCelda = margenLateral + anchoCelda * (col + 0.5);
+            const yTopCelda = areaTop + altoCelda * fila;
+            const yBottomCelda = yTopCelda + altoCelda;
+
+            const labelY = yTopCelda + 18;
+            const reservaTitulo = 80;
+            const topBound = yTopCelda + reservaTitulo;
+            const bottomBound = yBottomCelda - 8;
+            const yCentroBurbujas = (topBound + bottomBound) / 2;
+
+            centros[g] = {
+              x: xCelda,
+              y: yCentroBurbujas,
+              labelY: labelY,
+              topBound: topBound,
+              bottomBound: bottomBound,
+              fontSize: fontSize,
+              subFontSize: subFontSize,
+              pctFontSize: pctFontSize,
+              maxRadio: Math.min(anchoCelda * 0.33, Math.max(18, (bottomBound - topBound) * 0.34)),
+              colWidth: anchoCelda - 10
+            };
+          });
+
+          return centros;
+        }
+
+        function actualizarLeyenda(nodos) {
+          const contenedor = d3.select('#seccionExportaciones #leyendaColores');
+          contenedor.html('');
+
+          if (nivel < 3) {
+            const regsSet = new Set(nodos.map(d => d.region));
+            if (nivel === 1) regsSet.add('Otros');
+            const regs = Array.from(regsSet).sort();
+            regs.forEach(r => {
+              const item = contenedor.append('span').attr('class', 'leyenda-item');
+              item.append('span').attr('class', 'leyenda-dot').style('background', colorRegion(r)).style('opacity', 0.86);
+              item.append('span').text(r);
+            });
+          } else {
+            const rubs = Array.from(new Set(nodos.map(d => d.rubro))).sort();
+            rubs.forEach(rb => {
+              const item = contenedor.append('span').attr('class', 'leyenda-item');
+              item.append('span').attr('class', 'leyenda-dot').style('background', colorRubro(rb)).style('opacity', 0.86);
+              item.append('span').text(rb);
+            });
+          }
+        }
+
+        function actualizarTextos(datosFiltrados) {
+          const totalRubro = obtenerTotalRubroTexto();
+          const total = (totalRubro !== null && nivel < 4) ? totalRubro : d3.sum(datosFiltrados, d => d.valor);
+          const tieneS = datosFiltrados.some(d => d.esS);
+          const fmt = v => v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+          const txtAnioTitulo = anioSeleccionado === 'ALL' ? 'Todos los años' : `Año ${anioSeleccionado}`;
+          const textoValorTitulo = tieneS && total === 0
+            ? `Valor exportado (${txtAnioTitulo}): s`
+            : `Valor exportado (${txtAnioTitulo}): US$ ${fmt(total)} millones`;
+
+          const instruccionesPorNivel = [
+            'Haga un clic en el gráfico o en el espacio en blanco para separar todas las regiones',
+            'Haga un clic para seleccionar una región, o en el espacio en blanco para seleccionar todas las provincias',
+            'Haga un clic para seleccionar una provincia, o en el espacio en blanco para seleccionar todos los rubros',
+            'Haga un clic para seleccionar un rubro, o en el espacio en blanco para seleccionar todos los sectores',
+            'Vista desagregada por sector — Haga un clic en el gráfico o en el espacio en blanco para volver al inicio'
+          ];
+
+          const subtitulos = [
+            'Bola unificada del país con colores por región. Hacé clic para separar las regiones.',
+            'Hacé clic sobre una región o su título para abrir sus provincias, o en el espacio en blanco para ver todas.',
+            'Hacé clic sobre una provincia o su título para desagregar por rubro, o en el espacio en blanco para ver todos.',
+            'Hacé clic sobre un rubro o su título para abrir por sector, o en el espacio en blanco para ver todos.',
+            'Vista por sector (mantiene el color del rubro). Pasá el cursor sobre cada burbuja para ver el detalle completo.'
+          ];
+
+          const ruta = ['País'];
+          if (nivel >= 1) ruta.push(regionSeleccionada || 'Regiones');
+          if (nivel >= 2) ruta.push(provinciaSeleccionada || 'Provincias');
+          if (nivel >= 3) ruta.push(rubroSeleccionado || 'Rubros');
+          if (nivel === 4) ruta.push('Sectores');
+
+          textoTituloValor.text(textoValorTitulo);
+          textoInstruccionRecuadro.text(instruccionesPorNivel[nivel]);
+
+          d3.select('#seccionExportaciones #tituloExportaciones').text(`EXPORTACIONES — ${ruta.join(' › ').toUpperCase()}`);
+          d3.select('#seccionExportaciones #subtituloExportaciones').text(subtitulos[nivel]);
+          d3.select('#seccionExportaciones #badgeRutaExpo').text(`Nivel: ${ruta.join(' › ')}`);
+
+          return total;
+        }
+
+        function avanzarNivel(dato) {
+          ocultarTooltip();
+          if (nivel === 0) {
+            nivel = 1;
+          } else if (nivel === 1) {
+            if (dato && dato.region) regionSeleccionada = dato.region;
+            nivel = 2;
+          } else if (nivel === 2) {
+            if (dato && dato.provincia) provinciaSeleccionada = dato.provincia;
+            nivel = 3;
+          } else if (nivel === 3) {
+            if (dato && dato.rubro) rubroSeleccionado = dato.rubro;
+            nivel = 4;
+          } else if (nivel === 4) {
+            nivel = 0;
+            regionSeleccionada = null;
+            provinciaSeleccionada = null;
+            rubroSeleccionado = null;
+          }
+          actualizarSimulacion(true);
+        }
+
+        function dibujarBurbujaXkcd(gElement, d) {
+          const g = d3.select(gElement);
+          g.selectAll('*').remove();
+
+          const radio = Math.max(4, d.r);
+          const seed1 = hashSemilla(d.id);
+          const seed2 = hashSemilla(d.id + '_ink2');
+
+          const dPathPrincipal = pathCirculoXkcd(radio, seed1);
+          const dPathSecundario = pathCirculoXkcd(radio * 0.96, seed2, Math.min(1.6, radio * 0.08));
+
+          g.append('path')
+            .attr('d', dPathPrincipal)
+            .attr('fill', d.color)
+            .attr('fill-opacity', 0.86)
+            .attr('stroke', 'none');
+
+          if (radio > 8) {
+            g.append('path')
+              .attr('d', dPathSecundario)
+              .attr('fill', 'none')
+              .attr('stroke', '#111111')
+              .attr('stroke-width', 1.1)
+              .attr('stroke-opacity', 0.45);
+          }
+
+          g.append('path')
+            .attr('class', 'xkcd-stroke')
+            .attr('d', dPathPrincipal)
+            .attr('fill', 'none')
+            .attr('stroke', '#111111')
+            .attr('stroke-width', radio > 14 ? 2.4 : 1.9)
+            .attr('stroke-linejoin', 'round');
+        }
+
+        function iniciarSimulacionFinal(nodos, centros, gruposNodos) {
+          if (simulacion) simulacion.stop();
+
+          simulacion = d3.forceSimulation(nodos)
+            .force('x', d3.forceX(d => {
+              const c = centros[d.grupo];
+              return c && isFinite(c.x) ? c.x : width / 2;
+            }).strength(nivel === 0 ? 0.11 : 0.24))
+            .force('y', d3.forceY(d => {
+              const c = centros[d.grupo];
+              return c && isFinite(c.y) ? c.y : (headerRecuadroHeight + alturaActual) / 2;
+            }).strength(nivel === 0 ? 0.11 : 0.24))
+            .force('collide', d3.forceCollide().radius(d => d.r + (nivel >= 2 ? 1.5 : 2.6)).strength(0.92))
+            .alpha(1)
+            .alphaDecay(0.032)
+            .on('tick', () => {
+              gruposNodos.attr('transform', d => {
+                const c = centros[d.grupo];
+                const minX = c && isFinite(c.colWidth) ? Math.max(d.r + 8, c.x - c.colWidth * 0.46) : d.r + 8;
+                const maxX = c && isFinite(c.colWidth) ? Math.min(width - d.r - 8, c.x + c.colWidth * 0.46) : width - d.r - 8;
+                const valX = isFinite(d.x) ? d.x : width / 2;
+                d.x = Math.max(minX, Math.min(maxX, valX));
+
+                const minY = c && isFinite(c.topBound) ? c.topBound + d.r : headerRecuadroHeight + d.r + 80;
+                const maxY = c && isFinite(c.bottomBound) ? Math.max(minY, c.bottomBound - d.r) : alturaActual - d.r - 8;
+                const valY = isFinite(d.y) ? d.y : (headerRecuadroHeight + alturaActual) / 2;
+                d.y = Math.max(minY, Math.min(maxY, valY));
+
+                return `translate(${d.x}, ${d.y})`;
+              });
+            });
+        }
+
+        function actualizarSimulacion(conEfectoDesarmar = false) {
+          ocultarTooltip();
+
+          if (temporizadorReagrupacion) {
+            clearTimeout(temporizadorReagrupacion);
+            temporizadorReagrupacion = null;
+          }
+
+          const nuevoAncho = calcularAnchoLogico();
+          if (nuevoAncho !== width) {
+            width = nuevoAncho;
+          }
+          actualizarCabeceraResponsive();
+
+          const filtrados = filtrarDatos();
+          const totalReferencia = actualizarTextos(filtrados);
+
+          nodosActivos = construirNodos(filtrados);
+          actualizarLeyenda(nodosActivos);
+
+          const gruposSet = new Set(nodosActivos.map(d => d.grupo));
+          if (nivel === 1) {
+            gruposSet.add('Otros');
+          }
+
+          const totalesPorGrupo = new Map();
+          gruposSet.forEach(g => {
+            const sub = nodosActivos.filter(n => n.grupo === g);
+            totalesPorGrupo.set(g, calcularValorOficialGrupo(g, sub));
+          });
+
+          const grupos = Array.from(gruposSet).sort((a, b) => {
+            const sumA = (totalesPorGrupo.get(a) && totalesPorGrupo.get(a).valor) || 0;
+            const sumB = (totalesPorGrupo.get(b) && totalesPorGrupo.get(b).valor) || 0;
+            return sumB - sumA;
+          });
+
+          const centros = calcularLayoutClusters(grupos);
+
+          if (nivel >= 2) {
+            nodosActivos.forEach(d => {
+              const c = centros[d.grupo];
+              if (c && c.maxRadio) {
+                d.r = Math.min(d.r, c.maxRadio * 0.52);
+              }
+            });
+          }
+
+          const sumaGrupos = d3.sum(grupos, g => (totalesPorGrupo.get(g) && totalesPorGrupo.get(g).valor) || 0);
+          const basePorcentaje = (totalReferencia && totalReferencia > 0) ? totalReferencia : sumaGrupos;
+          const maxCharsPorLinea = nivel === 1 ? 24 : nivel === 2 ? 20 : nivel === 3 ? 28 : 22;
+
+          const datosEtiquetas = nivel === 0 ? [] : grupos.map((g, idxGrupo) => {
+            const c = centros[g];
+            const infoOficial = totalesPorGrupo.get(g) || { valor: 0, esS: false };
+            const totalGrupo = infoOficial.valor;
+            const tieneSGrupo = infoOficial.esS;
+            const lineasTitulo = dividirEnLineas(g, maxCharsPorLinea);
+            const pct = basePorcentaje > 0 ? (totalGrupo / basePorcentaje) * 100 : 0;
+
+            const esProvincia = nivel === 2;
+            const tamTitulo = esProvincia ? c.fontSize + 1.5 : c.fontSize;
+            const tamValor = esProvincia ? c.subFontSize + 3 : c.subFontSize + 1;
+            const tamPct = esProvincia ? c.pctFontSize + 2 : c.pctFontSize + 0.5;
+            const inclinacion = ((idxGrupo % 3) - 1) * 0.9;
+
+            return {
+              grupo: g,
+              lineasTitulo: lineasTitulo,
+              x: c.x,
+              y: c.labelY,
+              inclinacion: inclinacion,
+              fontSize: tamTitulo,
+              subFontSize: tamValor,
+              pctFontSize: tamPct,
+              total: totalGrupo,
+              pct: pct,
+              esS: tieneSGrupo,
+              textoValor: tieneSGrupo && totalGrupo === 0
+                ? 's'
+                : `US$ ${totalGrupo.toLocaleString('es-AR', { maximumFractionDigits: 1 })}M${tieneSGrupo ? ' · s' : ''}`,
+              textoPct: tieneSGrupo && totalGrupo === 0
+                ? 'Secreto estadístico'
+                : `${pct.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% del total`,
+              color: '#090d16'
+            };
+          });
+
+          const selEtiquetas = capaEtiquetas.selectAll('g.grupo-etiqueta')
+            .data(datosEtiquetas, d => d.grupo);
+
+          selEtiquetas.exit().remove();
+
+          const enterEtiquetas = selEtiquetas.enter()
+            .append('g')
+            .attr('class', 'grupo-etiqueta')
+            .style('cursor', 'pointer')
+            .on('click', (event, d) => {
+              event.stopPropagation();
+              ocultarTooltip();
+              if (nivel === 1) {
+                regionSeleccionada = d.grupo;
+                nivel = 2;
+                actualizarSimulacion(true);
+              } else if (nivel === 2) {
+                provinciaSeleccionada = d.grupo;
+                nivel = 3;
+                actualizarSimulacion(true);
+              } else if (nivel === 3) {
+                rubroSeleccionado = d.grupo;
+                nivel = 4;
+                actualizarSimulacion(true);
+              }
+            })
+            .on('mouseover', function (event, d) {
+              const detalleValor = d.esS && d.total === 0
+                ? 'Valor: s'
+                : `Total: US$ ${d.total.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} millones (${d.textoPct})${d.esS ? ' · incluye "s"' : ''}`;
+              tooltip
+                .style('display', 'block')
+                .style('border-left-color', d.color)
+                .html(`
+                  <div class="tt-titulo">${d.grupo}</div>
+                  <div class="tt-valor">${detalleValor}</div>
+                  <div class="tt-sub">${nivel < 4 ? 'Hacé clic para profundizar' : 'Sector'}</div>
+                `);
+            })
+            .on('mousemove', function (event) {
+              tooltip
+                .style('left', `${event.clientX + 16}px`)
+                .style('top', `${event.clientY - 14}px`);
+            })
+            .on('mouseout', ocultarTooltip);
+
+          enterEtiquetas.append('text').attr('class', 'cluster-label');
+          enterEtiquetas.append('text').attr('class', 'cluster-sublabel');
+          enterEtiquetas.append('text').attr('class', 'cluster-pct');
+
+          const mergedEtiquetas = enterEtiquetas.merge(selEtiquetas);
+
+          mergedEtiquetas.transition()
+            .duration(450)
+            .attr('transform', d => `translate(${d.x}, ${d.y}) rotate(${d.inclinacion})`);
+
+          mergedEtiquetas.each(function (d) {
+            const gEl = d3.select(this);
+            const lbl = gEl.select('.cluster-label')
+              .style('font-size', `${d.fontSize}px`)
+              .attr('fill', d.color);
+
+            lbl.selectAll('tspan').remove();
+            d.lineasTitulo.forEach((linea, idx) => {
+              lbl.append('tspan')
+                .attr('x', 0)
+                .attr('dy', idx === 0 ? 0 : d.fontSize * 1.08)
+                .text(linea);
+            });
+
+            const altoTitulo = d.lineasTitulo.length * d.fontSize * 1.08;
+            const yValor = altoTitulo + d.subFontSize * 0.5;
+            const yPct = yValor + d.pctFontSize * 1.18;
+
+            gEl.select('.cluster-sublabel')
+              .attr('y', yValor)
+              .style('font-size', `${d.subFontSize}px`)
+              .text(d.textoValor);
+
+            gEl.select('.cluster-pct')
+              .attr('y', yPct)
+              .style('font-size', `${d.pctFontSize}px`)
+              .text(d.textoPct);
+          });
+
+          const selNodos = capaNodos.selectAll('g.nodo-burbuja')
+            .data(nodosActivos, d => d.id);
+
+          selNodos.exit().transition().duration(220).style('opacity', 0).remove();
+
+          const enterNodos = selNodos.enter()
+            .append('g')
+            .attr('class', 'nodo-burbuja')
+            .attr('transform', d => `translate(${isFinite(d.x) ? d.x : width / 2}, ${isFinite(d.y) ? d.y : (headerRecuadroHeight + alturaActual) / 2})`)
+            .on('click', function (event, d) {
+              event.stopPropagation();
+              ocultarTooltip();
+              avanzarNivel(d);
+            })
+            .on('mouseover', function (event, d) {
+              const cRubro = colorRubro(d.rubro);
+              const textoVal = d.esS && d.valor === 0
+                ? 'Valor: s'
+                : `Valor: US$ ${d.valor.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} millones${d.esS ? ' · s' : ''}`;
+              tooltip
+                .style('display', 'block')
+                .style('border-left-color', cRubro)
+                .html(`
+                  <div class="tt-rubro" style="color: ${cRubro};">
+                    <span class="tt-dot" style="background: ${cRubro}; opacity: 0.86;"></span>
+                    <span>${d.rubro}</span>
+                  </div>
+                  <div class="tt-titulo">Sector: ${d.sector}</div>
+                  <div class="tt-valor">${textoVal}</div>
+                  <div class="tt-sub">${d.provincia} · ${d.region} · ${anioSeleccionado === 'ALL' ? 'Todos los años' : anioSeleccionado}</div>
+                `);
+            })
+            .on('mousemove', function (event) {
+              tooltip
+                .style('left', `${event.clientX + 16}px`)
+                .style('top', `${event.clientY - 14}px`);
+            })
+            .on('mouseout', ocultarTooltip);
+
+          const gruposNodos = enterNodos.merge(selNodos);
+
+          gruposNodos.each(function (d) {
+            dibujarBurbujaXkcd(this, d);
+          });
+
+          svg.on('click', () => {
+            ocultarTooltip();
+            avanzarNivel(null);
+          });
+
+          if (conEfectoDesarmar && nodosActivos.length > 0) {
+            if (simulacion) simulacion.stop();
+
+            const simDispersion = d3.forceSimulation(nodosActivos)
+              .force('x', d3.forceX(d => {
+                const ang = (d.id.length * 1.7 + d.valor) % (Math.PI * 2);
+                return width / 2 + Math.cos(ang) * 320;
+              }).strength(0.18))
+              .force('y', d3.forceY(d => {
+                const ang = (d.id.length * 1.7 + d.valor) % (Math.PI * 2);
+                return (headerRecuadroHeight + alturaActual) / 2 + Math.sin(ang) * 200;
+              }).strength(0.18))
+              .force('collide', d3.forceCollide().radius(d => d.r * 0.75 + 2).strength(0.7))
+              .alpha(0.85)
+              .alphaDecay(0.06)
+              .on('tick', () => {
+                gruposNodos.attr('transform', d => {
+                  d.x = Math.max(d.r + 8, Math.min(width - d.r - 8, isFinite(d.x) ? d.x : width / 2));
+                  d.y = Math.max(headerRecuadroHeight + d.r + 8, Math.min(alturaActual - d.r - 8, isFinite(d.y) ? d.y : (headerRecuadroHeight + alturaActual) / 2));
+                  return `translate(${d.x}, ${d.y})`;
+                });
+              });
+
+            temporizadorReagrupacion = setTimeout(() => {
+              simDispersion.stop();
+              iniciarSimulacionFinal(nodosActivos, centros, gruposNodos);
+            }, 260);
+          } else {
+            iniciarSimulacionFinal(nodosActivos, centros, gruposNodos);
+          }
+        }
+
+        let timerResize = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(timerResize);
+          timerResize = setTimeout(() => {
+            const wActual = calcularAnchoLogico();
+            if (wActual !== width && datosBase.length) {
+              width = wActual;
+              actualizarSimulacion(false);
+            }
+          }, 180);
+        });
+
+        cargarDesdeServidor();
+      }
+
+      iniciarBloqueExportacionesXkcd();
+    })();
+  </script>
+</body>
+</html>
