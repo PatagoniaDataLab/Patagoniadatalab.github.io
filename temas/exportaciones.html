@@ -44,6 +44,7 @@
     @media (max-width: 640px) {
       .seccion-xkcd {
         padding: 8px 4px 20px 4px;
+        gap: 10px;
       }
 
       .seccion-xkcd .tarjeta {
@@ -51,21 +52,47 @@
         border-width: 2.5px;
       }
 
+      .seccion-xkcd h1,
+      .seccion-xkcd .titulo-principal-xkcd {
+        font-size: clamp(15px, 4.3vw, 19px);
+        line-height: 1.15;
+        margin-bottom: 4px;
+      }
+
+      .seccion-xkcd .subtitulo-grafico {
+        font-size: clamp(12.5px, 3.5vw, 14.5px);
+        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+
+      .seccion-xkcd .controles-ramas {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .seccion-xkcd .fila-controles-ramas {
+        gap: 5px 7px;
+      }
+
       .seccion-xkcd .btn-reset-brush,
       .seccion-xkcd .selector-provincia,
       .seccion-xkcd .badge-ruta,
       .seccion-xkcd .selector-provincia-wrap {
-        font-size: 14px;
+        font-size: 12.5px;
       }
 
       .seccion-xkcd .btn-reset-brush,
       .seccion-xkcd .selector-provincia {
-        padding: 5px 10px;
+        padding: 4px 8px;
+      }
+
+      .seccion-xkcd .badge-ruta {
+        padding: 3px 9px;
       }
 
       .seccion-xkcd .leyenda-colores {
         gap: 6px 8px;
-        font-size: 13.5px;
+        font-size: 12.5px;
       }
 
       .seccion-xkcd .leyenda-item {
@@ -534,16 +561,16 @@
           pathCabecera.attr('d', pathRectanguloXkcd(12, 10, width - 24, headerRecuadroHeight - 10, 42));
           textoTituloValor
             .attr('x', width / 2)
-            .attr('y', 36)
-            .style('font-size', `${Math.round(27 * factor)}px`);
+            .attr('y', esMovil ? 32 : 36)
+            .style('font-size', `${esMovil ? Math.max(17, Math.round(27 * factor * 1.18)) : Math.round(27 * factor)}px`);
           textoInstruccionRecuadro
             .attr('x', width / 2)
-            .attr('y', 61)
-            .style('font-size', `${Math.round(19 * factor)}px`);
+            .attr('y', esMovil ? 54 : 61)
+            .style('font-size', `${esMovil ? Math.max(13, Math.round(19 * factor * 1.15)) : Math.round(19 * factor)}px`);
           textoNotaRecuadro
             .attr('x', width / 2)
-            .attr('y', 83)
-            .style('font-size', `${Math.max(11.5, Math.round(14.5 * factor * 10) / 10)}px`);
+            .attr('y', esMovil ? 75 : 83)
+            .style('font-size', `${esMovil ? 12.2 : Math.max(12, Math.round(14.5 * factor * 10) / 10)}px`);
         }
 
         const capaEtiquetas = svg.append('g').attr('class', 'capa-etiquetas');
@@ -885,8 +912,8 @@
           const escalaRadio = d3.scaleSqrt()
             .domain([Math.max(0.1, minV || 0.1), Math.max(1, maxV || 1)])
             .range([
-              Math.max(4.5, rangoBase[0] * factorEscala),
-              Math.max(12, rangoBase[1] * factorEscala)
+              esMovil ? Math.max(8, rangoBase[0] * 1.15) : Math.max(5, rangoBase[0] * factorEscala),
+              esMovil ? Math.max(16, rangoBase[1] * 0.92) : Math.max(12, rangoBase[1] * factorEscala)
             ]);
 
           const mapaAnterior = new Map(nodosActivos.map(n => [n.grupo, n]));
@@ -1237,9 +1264,10 @@
             const pct = basePorcentaje > 0 ? (totalGrupo / basePorcentaje) * 100 : 0;
 
             const esProvincia = nivel === 2;
-            const tamTitulo = esProvincia ? c.fontSize + 1.5 : c.fontSize;
-            const tamValor = esProvincia ? c.subFontSize + 3 : c.subFontSize + 1;
-            const tamPct = esProvincia ? c.pctFontSize + 2 : c.pctFontSize + 0.5;
+            const boostMovil = esMovil ? 1.32 : 1;
+            const tamTitulo = Math.round(((esProvincia ? c.fontSize + 1.5 : c.fontSize) * boostMovil) * 10) / 10;
+            const tamValor = Math.round(((esProvincia ? c.subFontSize + 3 : c.subFontSize + 1) * boostMovil) * 10) / 10;
+            const tamPct = Math.round(((esProvincia ? c.pctFontSize + 2 : c.pctFontSize + 0.5) * boostMovil) * 10) / 10;
             const inclinacion = ((idxGrupo % 3) - 1) * 0.9;
 
             return {
