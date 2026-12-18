@@ -1,0 +1,3307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatagoniaDataLab — Ganadería (Rough.js)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <style>
+    .gan-rough-wrap,
+    .gan-rough-wrap *,
+    .gan-rough-wrap *::before,
+    .gan-rough-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    .gan-rough-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 10px 32px 10px;
+      background-color: #fdfbf7;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: #1f2937;
+      width: 100%;
+    }
+
+    /* Barra superior: OVINO / BOVINO / PORCINO arriba, Ámbito y Provincias Patagonia abajo */
+    .gan-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      width: 100%;
+      max-width: 1160px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(6px);
+      border: 2px solid #222222;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gan-sticky-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      width: 100%;
+    }
+
+    .gan-sticky-divider {
+      width: 100%;
+      max-width: 1080px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .gan-sticky-label {
+      font-size: 17px;
+      color: #374151;
+      margin-right: 2px;
+    }
+
+    .gan-card {
+      background: #ffffff;
+      padding: 16px 18px 24px 18px;
+      border-radius: 18px;
+      border: 2px solid #222222;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+      max-width: 1160px;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .gan-header-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 12px;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .gan-header-toggle:hover {
+      background: #f3f4f6;
+    }
+
+    .gan-title-main {
+      margin: 0 0 4px 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gan-toggle-caret {
+      font-size: 20px;
+      color: #3b6e6c;
+      transition: transform 0.18s ease;
+      display: inline-block;
+    }
+
+    .gan-toggle-caret.cerrado {
+      transform: rotate(-90deg);
+    }
+
+    .gan-subtitle-main {
+      margin: 0 0 12px 0;
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      color: #4b5563;
+    }
+
+    .gan-subtemas-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .gan-pill-btn {
+      border: 1.5px solid #2d3436;
+      background: #fffdfa;
+      color: #2d3436;
+      border-radius: 20px;
+      padding: 5px 17px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16.5px;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gan-pill-btn:hover {
+      background: #eef2f6;
+      transform: translateY(-1px);
+    }
+
+    .gan-pill-btn.activo {
+      background: #3b6e6c;
+      border-color: #2d3436;
+      color: #ffffff;
+    }
+
+    .gan-block {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 2px dashed #cbd5e1;
+      scroll-margin-top: 112px;
+    }
+
+    .gan-block:first-child {
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: none;
+    }
+
+    .gan-chart-title {
+      margin: 0 0 3px 0;
+      font-size: clamp(21px, 2.5vw, 27px);
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .gan-chart-sub {
+      margin: 0 0 10px 0;
+      font-size: clamp(15px, 1.7vw, 18px);
+      color: #374151;
+    }
+
+    .gan-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      margin: 6px auto 10px auto;
+      max-width: 1120px;
+      font-size: 16px;
+    }
+
+    .gan-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 12px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: #1f2937;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .gan-legend-item:hover {
+      background: #f3f4f6;
+    }
+
+    .gan-legend-item.destacado {
+      background: #fef9c3;
+      border-color: #2d3436;
+    }
+
+    .gan-legend-item.atenuado {
+      opacity: 0.32;
+    }
+
+    .gan-swatch {
+      width: 18px;
+      height: 5px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid #1f2937;
+    }
+
+    .gan-swatch-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1.5px solid #1f2937;
+    }
+
+    .gan-canvas-box {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 6px;
+    }
+
+    .gan-canvas-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Línea de tiempo fina y estética */
+    .gan-timeline-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 8px auto 0 auto;
+      padding: 6px 12px 7px 12px;
+      background: #fcfbfa;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    .gan-timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .gan-timeline-track-box {
+      position: relative;
+      width: 100%;
+      height: 38px;
+      border: 1.4px solid #4b5563;
+      border-radius: 7px;
+      background: #f3f6f6;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .gan-timeline-track-box:active {
+      cursor: grabbing;
+    }
+
+    .gan-timeline-mask-left,
+    .gan-timeline-mask-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(226, 232, 240, 0.72);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gan-timeline-window {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-top: 2.5px solid #3b6e6c;
+      border-bottom: 2.5px solid #3b6e6c;
+      background: rgba(92, 146, 146, 0.14);
+      z-index: 3;
+    }
+
+    .gan-timeline-handle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 12px;
+      background: #5c9292;
+      border: 2px solid #1f2937;
+      border-radius: 4px;
+      cursor: ew-resize;
+      z-index: 4;
+      transform: translateX(-50%);
+    }
+
+    .gan-timeline-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    .gan-analysis-box {
+      width: 100%;
+      max-width: 1120px;
+      margin: 12px auto 0 auto;
+      padding: 11px 16px;
+      border: 1.5px dashed #9ca3af;
+      border-radius: 14px;
+      background: #fcfbfa;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #1f2937;
+    }
+
+    .gan-analysis-box strong {
+      color: #111827;
+    }
+
+    .gan-empty {
+      padding: 24px 16px;
+      border: 2px dashed #9ca3af;
+      border-radius: 14px;
+      background: #f9fafb;
+      font-size: 17.5px;
+      color: #374151;
+    }
+
+    #ganTooltipRough {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid #222222;
+      border-left: 7px solid #3b6e6c;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      padding: 8px 12px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      line-height: 1.25;
+      max-width: min(330px, calc(100vw - 20px));
+      text-align: left;
+    }
+  
+    .gan-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      margin: 6px auto 12px auto;
+      width: 100%;
+    }
+
+    .gan-group-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: #2d3436;
+    }
+
+    .gan-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      border: 1.5px solid #2d3436;
+      background-color: #fffdfa;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d3436' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      color: #1f2937;
+      border-radius: 20px;
+      padding: 5px 38px 5px 16px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16.5px;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.15s ease;
+      max-width: min(320px, 100%);
+      text-align: center;
+    }
+
+    .gan-select:hover {
+      background-color: #eef2f6;
+      border-color: #3b6e6c;
+      transform: translateY(-1px);
+    }
+
+    .gan-select:focus {
+      outline: none;
+      border-color: #3b6e6c;
+      box-shadow: 0 0 0 3px rgba(59, 110, 108, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .gan-rough-wrap {
+        padding: 8px 6px 24px 6px;
+        gap: 10px;
+      }
+
+      .gan-sticky-bar {
+        padding: 8px 10px;
+        border-radius: 14px;
+      }
+
+      .gan-card {
+        padding: 12px 10px 18px 10px;
+        border-radius: 14px;
+      }
+
+      .gan-pill-btn {
+        padding: 4px 13px;
+        font-size: 16px;
+      }
+
+      .gan-select {
+        font-size: 15.5px;
+        padding: 5px 34px 5px 14px;
+      }
+
+      .gan-timeline-wrap {
+        padding: 6px 8px;
+      }
+
+      .gan-analysis-box {
+        padding: 9px 12px;
+        font-size: 15px;
+      }
+
+      .gan-legend-item {
+        font-size: 16px;
+        padding: 2px 9px;
+      }
+
+      .gan-sticky-label {
+        font-size: 15.5px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="ganTooltipRough"></div>
+
+  <div class="gan-rough-wrap" id="moduloGanaderiaRough">
+    <!-- Arriba: OVINO / BOVINO / PORCINO (se abren al clickear Ganadería); Abajo: Ámbito y Provincias Patagonia -->
+    <div class="gan-sticky-bar" id="ganBarraFija" aria-label="Navegación y filtros de Ganadería">
+      <div class="gan-sticky-row gan-subtemas-bar" id="ganSubtemasDrawer" role="tablist" aria-label="Subtemas de Ganadería">
+        <button type="button" class="gan-pill-btn activo" data-subtema="OVINO">OVINO</button>
+        <button type="button" class="gan-pill-btn" data-subtema="BOVINO">BOVINO</button>
+        <button type="button" class="gan-pill-btn" data-subtema="PORCINO">PORCINO</button>
+      </div>
+      <div class="gan-sticky-divider" id="ganDrawerDivider"></div>
+      <div class="gan-sticky-row">
+        <span class="gan-sticky-label">Ámbito:</span>
+        <button type="button" class="gan-pill-btn activo" data-sticky-ambito="PATAGONIA">Patagonia</button>
+        <button type="button" class="gan-pill-btn" data-sticky-ambito="PAIS">País</button>
+        <button type="button" class="gan-pill-btn" data-sticky-ambito="TODAS">Todas las provincias</button>
+      </div>
+      <div class="gan-sticky-divider" id="ganStickyDivider"></div>
+      <div class="gan-sticky-row" id="ganStickyPatagoniaRow">
+        <span class="gan-sticky-label">Provincias Patagonia:</span>
+        <button type="button" class="gan-pill-btn" data-sticky-prov="Tierra del Fuego">Tierra del Fuego</button>
+        <button type="button" class="gan-pill-btn" data-sticky-prov="Santa Cruz">Santa Cruz</button>
+        <button type="button" class="gan-pill-btn" data-sticky-prov="Chubut">Chubut</button>
+        <button type="button" class="gan-pill-btn" data-sticky-prov="Neuquén">Neuquén</button>
+        <button type="button" class="gan-pill-btn" data-sticky-prov="Río Negro">Río Negro</button>
+      </div>
+    </div>
+
+    <div class="gan-card" id="ganMainCard">
+      <div id="ganContenidoSubtema"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function asegurarRough(next) {
+        if (window.rough && typeof window.rough.svg === 'function') {
+          next();
+          return;
+        }
+        const urls = [
+          'https://unpkg.com/roughjs@latest/bundled/rough.js',
+          'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js'
+        ];
+        let i = 0;
+        function tryUrl() {
+          if (i >= urls.length) { next(); return; }
+          const s = document.createElement('script');
+          s.src = urls[i++];
+          s.onload = next;
+          s.onerror = tryUrl;
+          document.head.appendChild(s);
+        }
+        tryUrl();
+      }
+
+      asegurarRough(function initGanaderia() {
+        const PATAGONIA_5 = [
+          { key: 'tierra del fuego', label: 'Tierra del Fuego' },
+          { key: 'santa cruz', label: 'Santa Cruz' },
+          { key: 'chubut', label: 'Chubut' },
+          { key: 'neuquen', label: 'Neuquén' },
+          { key: 'rio negro', label: 'Río Negro' }
+        ];
+
+        const PALETA = [
+          '#d94e41', '#1b6ca8', '#15803d', '#c26d1f', '#6d4c9f',
+          '#0f766e', '#b91c1c', '#2563eb', '#4d7c0f', '#be185d',
+          '#0284c7', '#9333ea', '#0d9488', '#ca8a04', '#4338ca'
+        ];
+
+        const tooltipEl = document.getElementById('ganTooltipRough');
+        const contSubtema = document.getElementById('ganContenidoSubtema');
+        let subtemaActivo = 'BOVINO';
+
+        let estadoGlobal = {
+          ambito: 'PATAGONIA',
+          provPatagonia: null
+        };
+
+        const listenersEstado = [];
+
+        function notificarEstado() {
+          syncBarraFija();
+          listenersEstado.forEach(fn => fn());
+        }
+
+        function syncBarraFija() {
+          const esBovino = subtemaActivo === 'BOVINO';
+          const drawerDiv = document.getElementById('ganDrawerDivider');
+          const ambRow = document.querySelector('[data-sticky-ambito]')?.closest('.gan-sticky-row');
+          if (ambRow) ambRow.style.display = esBovino ? 'none' : 'flex';
+          if (drawerDiv) drawerDiv.style.display = esBovino ? 'none' : 'block';
+
+          document.querySelectorAll('[data-sticky-ambito]').forEach(btn => {
+            btn.classList.toggle('activo', btn.getAttribute('data-sticky-ambito') === estadoGlobal.ambito);
+          });
+          const patRow = document.getElementById('ganStickyPatagoniaRow');
+          const patDiv = document.getElementById('ganStickyDivider');
+          const mostrarPat = !esBovino && estadoGlobal.ambito === 'PATAGONIA';
+          if (patRow) patRow.style.display = mostrarPat ? 'flex' : 'none';
+          if (patDiv) patDiv.style.display = mostrarPat ? 'block' : 'none';
+
+          document.querySelectorAll('[data-sticky-prov]').forEach(btn => {
+            btn.classList.toggle('activo', btn.getAttribute('data-sticky-prov') === estadoGlobal.provPatagonia);
+          });
+        }
+
+        document.querySelectorAll('[data-sticky-ambito]').forEach(btn => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            estadoGlobal.ambito = btn.getAttribute('data-sticky-ambito');
+            estadoGlobal.provPatagonia = null;
+            notificarEstado();
+          });
+        });
+
+        document.querySelectorAll('[data-sticky-prov]').forEach(btn => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const pName = btn.getAttribute('data-sticky-prov');
+            estadoGlobal.ambito = 'PATAGONIA';
+            estadoGlobal.provPatagonia = (estadoGlobal.provPatagonia === pName) ? null : pName;
+            notificarEstado();
+          });
+        });
+
+        const cache = {
+          stockOvino: null,
+          faenasOvino: null,
+          tipoOvino: null,
+          expoBovino: null,
+          bovinoDetallado: null,
+          faenasBovino: null,
+          expoPorcino: null,
+          faenasPorcino: null,
+          stockPorcino: null
+        };
+
+        let cleanupResize = [];
+
+        function ocultarTooltip() {
+          if (tooltipEl) tooltipEl.style.display = 'none';
+        }
+
+        function mostrarTooltip(ev, color, titulo, linea1, linea2) {
+          if (!tooltipEl) return;
+          tooltipEl.style.display = 'block';
+          tooltipEl.style.borderLeftColor = color || '#3b6e6c';
+          tooltipEl.innerHTML = `
+            <div style="font-weight:700;font-size:17px;">${titulo}</div>
+            <div style="color:#1b6ca8;font-weight:700;">${linea1}</div>
+            ${linea2 ? `<div style="color:#4b5563;font-size:14.5px;">${linea2}</div>` : ''}
+          `;
+          const tipW = tooltipEl.offsetWidth || Math.min(290, window.innerWidth - 20);
+          const x = Math.max(10, Math.min(window.innerWidth - tipW - 10, ev.clientX + 14));
+          const y = Math.max(10, ev.clientY - 12);
+          tooltipEl.style.left = `${x}px`;
+          tooltipEl.style.top = `${y}px`;
+        }
+
+        document.addEventListener('click', ocultarTooltip, true);
+        window.addEventListener('scroll', ocultarTooltip, true);
+
+        function norm(s) {
+          return String(s || '').trim().replace(/\s+/g, ' ');
+        }
+
+        function normSinAcentos(s) {
+          return norm(s)
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function canonPatagonia(prov) {
+          const k = normSinAcentos(prov);
+          const hallado = PATAGONIA_5.find(p => p.key === k);
+          return hallado ? hallado.label : null;
+        }
+
+        function parseNum(val) {
+          if (val === undefined || val === null) return 0;
+          let s = String(val).trim().replace(/\u00a0/g, '').replace(/\s+/g, '').replace(/%/g, '');
+          if (!s || ['s', '-', 'n/d', 'na'].includes(s.toLowerCase())) return 0;
+          if (s.includes('.') && s.includes(',')) {
+            s = s.replace(/\./g, '').replace(',', '.');
+          } else if (s.includes('.')) {
+            const parts = s.split('.');
+            if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
+              s = s.replace(/\./g, '');
+            }
+          } else if (s.includes(',')) {
+            s = s.replace(',', '.');
+          }
+          const n = Number(s);
+          return Number.isFinite(n) ? n : 0;
+        }
+
+        function extraerAnio(raw) {
+          const m = String(raw || '').match(/\d{4}/);
+          return m ? Number(m[0]) : Number(norm(raw));
+        }
+
+        function fmtEntero(val) {
+          return Math.round(val || 0).toLocaleString('es-AR', {
+            maximumFractionDigits: 0
+          });
+        }
+
+        
+        function fmtUnDecimal(val) {
+          const n = Number(val || 0);
+          return n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        }
+
+        function fmtBase(val) {
+          const n = Number(val || 0);
+          if (Math.abs(n) >= 100) {
+            return n.toLocaleString('es-AR', { maximumFractionDigits: 1 });
+          }
+          return n.toLocaleString('es-AR', { maximumFractionDigits: 2 });
+        }
+
+        function fmtVarPct(vIni, vFin) {
+          if (!vIni || vIni === 0) return 's/d';
+          const pct = ((vFin - vIni) / Math.abs(vIni)) * 100;
+          const signo = pct > 0 ? '+' : '';
+          return `${signo}${pct.toFixed(1).replace('.', ',')}%`;
+        }
+
+        function parseCSVTexto(txt) {
+          const cleanTxt = String(txt || '').replace(/^\ufeff/, '');
+          if (!cleanTxt.trim()) return [];
+          let inQ = false;
+          let countSemi = 0, countComma = 0;
+          for (let i = 0; i < Math.min(cleanTxt.length, 4000); i++) {
+            const ch = cleanTxt[i];
+            if (ch === '"') {
+              if (inQ && cleanTxt[i + 1] === '"') { i++; continue; }
+              inQ = !inQ;
+            } else if (!inQ) {
+              if (ch === ';') countSemi++;
+              else if (ch === ',') countComma++;
+              else if (ch === '\n' || ch === '\r') {
+                if (countSemi > 0 || countComma > 0) break;
+              }
+            }
+          }
+          const sep = countSemi >= countComma && countSemi > 0 ? ';' : ',';
+
+          const rows = [];
+          let row = [];
+          let cur = '';
+          let inQuotes = false;
+          for (let i = 0; i < cleanTxt.length; i++) {
+            const ch = cleanTxt[i];
+            if (ch === '"') {
+              if (inQuotes && cleanTxt[i + 1] === '"') {
+                cur += '"';
+                i++;
+              } else {
+                inQuotes = !inQuotes;
+              }
+            } else if (ch === sep && !inQuotes) {
+              row.push(cur);
+              cur = '';
+            } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+              if (ch === '\r' && cleanTxt[i + 1] === '\n') i++;
+              row.push(cur);
+              cur = '';
+              if (row.some(c => c.trim().length > 0)) rows.push(row);
+              row = [];
+            } else {
+              cur += ch;
+            }
+          }
+          row.push(cur);
+          if (row.some(c => c.trim().length > 0)) rows.push(row);
+          if (!rows.length) return [];
+
+          const headers = rows[0].map(h => h.replace(/^\ufeff/, '').replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim());
+          return rows.slice(1).map(vals => {
+            const obj = { __cols: vals };
+            headers.forEach((h, idx) => {
+              obj[h] = vals[idx] !== undefined ? String(vals[idx]).trim() : '';
+            });
+            return obj;
+          });
+        }
+
+        async function cargarCSV(nombreArchivo) {
+          const rutas = [
+            `Datos/Ganaderia/${nombreArchivo}`,
+            `./Datos/Ganaderia/${nombreArchivo}`,
+            `../Datos/Ganaderia/${nombreArchivo}`,
+            `../Ganaderia/${nombreArchivo}`,
+            `Ganaderia/${nombreArchivo}`,
+            `./${nombreArchivo}`
+          ];
+          for (const ruta of rutas) {
+            try {
+              const resp = await fetch(ruta);
+              if (!resp.ok) continue;
+              const txt = await resp.text();
+              if (!txt || txt.trim().startsWith('<!doctype') || txt.trim().startsWith('<html')) continue;
+              return parseCSVTexto(txt);
+            } catch (e) {}
+          }
+          throw new Error(`No se encontró ${nombreArchivo}`);
+        }
+
+        function col(fila, posibles) {
+          for (const p of posibles) {
+            if (fila[p] !== undefined && String(fila[p]).trim() !== '') return String(fila[p]).trim();
+          }
+          const keys = Object.keys(fila);
+          for (const p of posibles) {
+            const target = normSinAcentos(p);
+            const found = keys.find(k => normSinAcentos(k) === target);
+            if (found && String(fila[found]).trim() !== '') return String(fila[found]).trim();
+          }
+          return '';
+        }
+
+        function crearSvgRough(containerEl, viewW, viewH) {
+          containerEl.innerHTML = '';
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', `0 0 ${viewW} ${viewH}`);
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+          const boxW = containerEl.getBoundingClientRect ? containerEl.getBoundingClientRect().width : viewW;
+          const esMovil = boxW > 0 && boxW < 560;
+          svg.style.fontSize = esMovil ? '1.16em' : '1em';
+          containerEl.appendChild(svg);
+          const rc = window.rough && typeof window.rough.svg === 'function'
+            ? window.rough.svg(svg)
+            : null;
+          return { svg, rc, svgNS, esMovil };
+        }
+
+        function addEl(parent, tag, attrs = {}) {
+          const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          parent.appendChild(el);
+          return el;
+        }
+
+        function addRoughShape(svg, rc, shapeFn, opts) {
+          if (rc) {
+            const node = shapeFn(rc, opts);
+            svg.appendChild(node);
+            return node;
+          }
+          return null;
+        }
+
+        function renderLineaRough({
+          contenedor,
+          titulo,
+          subtitulo,
+          filas,
+          mostrarAmbitoPatagonia = true,
+          mostrarBolitas = false,
+          modoEnteroSinUnidad = false,
+          mostrarPctEnTooltip = false,
+          conLineaTiempo = false,
+          conFiltroLocal = false,
+          mostrarValores = false,
+          espaciadoEjeX = 'normal',
+          unidadEtiqueta = '',
+          seedBase = 10
+        }) {
+          let serieResaltada = null;
+          let rangoIdx = [0, 1];
+
+          const block = document.createElement('div');
+          block.className = 'gan-block';
+          contenedor.appendChild(block);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'gan-chart-title';
+          h2.textContent = titulo;
+          block.appendChild(h2);
+
+          const p = document.createElement('p');
+          p.className = 'gan-chart-sub';
+          p.textContent = subtitulo;
+          block.appendChild(p);
+
+          if (conFiltroLocal) {
+            const localFilterWrap = document.createElement('div');
+            localFilterWrap.style.display = 'flex';
+            localFilterWrap.style.flexDirection = 'column';
+            localFilterWrap.style.alignItems = 'center';
+            localFilterWrap.style.gap = '8px';
+            localFilterWrap.style.margin = '4px auto 12px auto';
+
+            const rowAmb = document.createElement('div');
+            rowAmb.className = 'gan-sticky-row';
+            rowAmb.innerHTML = `
+              <span class="gan-sticky-label">Ámbito:</span>
+              <button type="button" class="gan-pill-btn" data-local-ambito="PATAGONIA">Patagonia</button>
+              <button type="button" class="gan-pill-btn" data-local-ambito="PAIS">País</button>
+              <button type="button" class="gan-pill-btn" data-local-ambito="TODAS">Todas las provincias</button>
+            `;
+            localFilterWrap.appendChild(rowAmb);
+
+            const rowPat = document.createElement('div');
+            rowPat.className = 'gan-sticky-row';
+            rowPat.innerHTML = `
+              <span class="gan-sticky-label">Provincias Patagonia:</span>
+              <button type="button" class="gan-pill-btn" data-local-prov="Tierra del Fuego">Tierra del Fuego</button>
+              <button type="button" class="gan-pill-btn" data-local-prov="Santa Cruz">Santa Cruz</button>
+              <button type="button" class="gan-pill-btn" data-local-prov="Chubut">Chubut</button>
+              <button type="button" class="gan-pill-btn" data-local-prov="Neuquén">Neuquén</button>
+              <button type="button" class="gan-pill-btn" data-local-prov="Río Negro">Río Negro</button>
+            `;
+            localFilterWrap.appendChild(rowPat);
+
+            function syncLocal() {
+              rowAmb.querySelectorAll('[data-local-ambito]').forEach(b => {
+                b.classList.toggle('activo', b.getAttribute('data-local-ambito') === estadoGlobal.ambito);
+              });
+              rowPat.style.display = estadoGlobal.ambito === 'PATAGONIA' ? 'flex' : 'none';
+              rowPat.querySelectorAll('[data-local-prov]').forEach(b => {
+                b.classList.toggle('activo', b.getAttribute('data-local-prov') === estadoGlobal.provPatagonia);
+              });
+            }
+
+            rowAmb.querySelectorAll('[data-local-ambito]').forEach(b => {
+              b.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                estadoGlobal.ambito = b.getAttribute('data-local-ambito');
+                estadoGlobal.provPatagonia = null;
+                syncLocal();
+                notificarEstado();
+              });
+            });
+            rowPat.querySelectorAll('[data-local-prov]').forEach(b => {
+              b.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                const pv = b.getAttribute('data-local-prov');
+                estadoGlobal.ambito = 'PATAGONIA';
+                estadoGlobal.provPatagonia = (estadoGlobal.provPatagonia === pv) ? null : pv;
+                syncLocal();
+                notificarEstado();
+              });
+            });
+
+            block.appendChild(localFilterWrap);
+            syncLocal();
+            listenersEstado.push(syncLocal);
+          }
+
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'gan-legend-row';
+          block.appendChild(legendDiv);
+
+          const canvasBox = document.createElement('div');
+          canvasBox.className = 'gan-canvas-box';
+          block.appendChild(canvasBox);
+
+          let timelineWrap = null;
+          let periodoTextoEl = null;
+          let trackBox = null;
+          let miniSvgEl = null;
+          let maskLeftEl = null;
+          let maskRightEl = null;
+          let winEl = null;
+          let handleLeftEl = null;
+          let handleRightEl = null;
+          let lblMinEl = null;
+          let lblMaxEl = null;
+
+          if (conLineaTiempo) {
+            timelineWrap = document.createElement('div');
+            timelineWrap.className = 'gan-timeline-wrap';
+            timelineWrap.innerHTML = `
+              <div class="gan-timeline-header">
+                <span><strong>Período seleccionado:</strong> <span class="gan-periodo-valor">—</span></span>
+                <button type="button" class="gan-pill-btn gan-btn-reset-periodo" style="padding:1px 10px;font-size:13px;">Todo el período</button>
+              </div>
+              <div class="gan-timeline-track-box">
+                <svg class="gan-timeline-mini-svg" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></svg>
+                <div class="gan-timeline-mask-left"></div>
+                <div class="gan-timeline-window"></div>
+                <div class="gan-timeline-mask-right"></div>
+                <div class="gan-timeline-handle" data-handle="left" title="Ajustar inicio"></div>
+                <div class="gan-timeline-handle" data-handle="right" title="Ajustar fin"></div>
+              </div>
+              <div class="gan-timeline-labels">
+                <span class="gan-lbl-min">—</span>
+                <span class="gan-lbl-max">—</span>
+              </div>
+            `;
+            block.appendChild(timelineWrap);
+
+            periodoTextoEl = timelineWrap.querySelector('.gan-periodo-valor');
+            trackBox = timelineWrap.querySelector('.gan-timeline-track-box');
+            miniSvgEl = timelineWrap.querySelector('.gan-timeline-mini-svg');
+            maskLeftEl = timelineWrap.querySelector('.gan-timeline-mask-left');
+            maskRightEl = timelineWrap.querySelector('.gan-timeline-mask-right');
+            winEl = timelineWrap.querySelector('.gan-timeline-window');
+            handleLeftEl = timelineWrap.querySelector('[data-handle="left"]');
+            handleRightEl = timelineWrap.querySelector('[data-handle="right"]');
+            lblMinEl = timelineWrap.querySelector('.gan-lbl-min');
+            lblMaxEl = timelineWrap.querySelector('.gan-lbl-max');
+
+            timelineWrap.querySelector('.gan-btn-reset-periodo').addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const allA = Array.from(new Set(filas.map(d => d.anio))).sort((a, b) => a - b);
+              rangoIdx = [0, Math.max(0, allA.length - 1)];
+              dibujar();
+            });
+          }
+
+          const analysisBox = document.createElement('div');
+          analysisBox.className = 'gan-analysis-box';
+          block.appendChild(analysisBox);
+
+          block.addEventListener('click', (ev) => {
+            if (!serieResaltada) return;
+            if (ev.target.closest('.gan-pill-btn') || ev.target.closest('.gan-legend-item') || ev.target.closest('.serie-interactiva')) {
+              return;
+            }
+            serieResaltada = null;
+            dibujar();
+          });
+
+          function obtenerAmbitoEfectivo() {
+            if (!mostrarAmbitoPatagonia) {
+              return estadoGlobal.ambito === 'TODAS' ? 'TODAS' : 'PAIS';
+            }
+            return estadoGlobal.ambito;
+          }
+
+          function obtenerSeriesCompletas() {
+            const amb = obtenerAmbitoEfectivo();
+            const anios = Array.from(new Set(filas.map(d => d.anio))).sort((a, b) => a - b);
+
+            if (amb === 'PAIS') {
+              const porAnio = new Map();
+              filas.forEach(d => porAnio.set(d.anio, (porAnio.get(d.anio) || 0) + (d.valor || 0)));
+              return {
+                anios,
+                series: [{
+                  id: 'País',
+                  nombre: 'País',
+                  color: '#1b6ca8',
+                  valores: anios.map(a => ({ anio: a, valor: porAnio.get(a) || 0 }))
+                }]
+              };
+            }
+
+            if (amb === 'PATAGONIA') {
+              const listaPat = estadoGlobal.provPatagonia
+                ? [estadoGlobal.provPatagonia]
+                : PATAGONIA_5.map(x => x.label);
+
+              return {
+                anios,
+                series: listaPat.map((nombreProv, idx) => {
+                  const porAnio = new Map();
+                  filas.forEach(d => {
+                    if (canonPatagonia(d.provincia) === nombreProv) {
+                      porAnio.set(d.anio, (porAnio.get(d.anio) || 0) + (d.valor || 0));
+                    }
+                  });
+                  const colorIdx = PATAGONIA_5.findIndex(p => p.label === nombreProv);
+                  return {
+                    id: nombreProv,
+                    nombre: nombreProv,
+                    color: PALETA[(colorIdx >= 0 ? colorIdx : idx) % PALETA.length],
+                    valores: anios.map(a => ({ anio: a, valor: porAnio.get(a) || 0 }))
+                  };
+                })
+              };
+            }
+
+            const provincias = Array.from(new Set(filas.map(d => d.provincia))).sort((a, b) => a.localeCompare(b, 'es'));
+            const mapa = new Map();
+            filas.forEach(d => {
+              const k = `${d.provincia}__${d.anio}`;
+              mapa.set(k, (mapa.get(k) || 0) + (d.valor || 0));
+            });
+
+            return {
+              anios,
+              series: provincias.map((prov, idx) => ({
+                id: prov,
+                nombre: prov,
+                color: PALETA[idx % PALETA.length],
+                valores: anios.map(a => ({ anio: a, valor: mapa.get(`${prov}__${a}`) || 0 }))
+              }))
+            };
+          }
+
+          function fmtVal(v) {
+            return modoEnteroSinUnidad ? fmtEntero(v) : fmtBase(v);
+          }
+
+          function actualizarMiniTimeline(aniosTotales, seriesCompletas) {
+            if (!conLineaTiempo || !trackBox) return;
+            const n = aniosTotales.length;
+            if (n === 0) return;
+
+            rangoIdx[0] = Math.max(0, Math.min(rangoIdx[0], n - 1));
+            rangoIdx[1] = Math.max(rangoIdx[0], Math.min(rangoIdx[1], n - 1));
+
+            const aIni = aniosTotales[rangoIdx[0]];
+            const aFin = aniosTotales[rangoIdx[1]];
+            if (periodoTextoEl) {
+              periodoTextoEl.textContent = aIni === aFin ? `${aIni}` : `${aIni} – ${aFin}`;
+            }
+            if (lblMinEl) lblMinEl.textContent = String(aniosTotales[0]);
+            if (lblMaxEl) lblMaxEl.textContent = String(aniosTotales[n - 1]);
+
+            const pctL = n > 1 ? (rangoIdx[0] / (n - 1)) * 100 : 0;
+            const pctR = n > 1 ? (rangoIdx[1] / (n - 1)) * 100 : 100;
+
+            maskLeftEl.style.left = '0%';
+            maskLeftEl.style.width = `${pctL}%`;
+            maskRightEl.style.left = `${pctR}%`;
+            maskRightEl.style.width = `${100 - pctR}%`;
+
+            winEl.style.left = `${pctL}%`;
+            winEl.style.width = `${Math.max(0, pctR - pctL)}%`;
+
+            handleLeftEl.style.left = `${pctL}%`;
+            handleRightEl.style.left = `${pctR}%`;
+
+            const rect = trackBox.getBoundingClientRect();
+            const mw = Math.max(200, rect.width || 900);
+            const mh = 38;
+            miniSvgEl.setAttribute('viewBox', `0 0 ${mw} ${mh}`);
+            miniSvgEl.innerHTML = '';
+
+            const valsAll = seriesCompletas.flatMap(s => s.valores.map(v => v.valor));
+            const maxV = Math.max(1, ...valsAll);
+            seriesCompletas.forEach(s => {
+              const pts = s.valores.map((v, i) => {
+                const x = n > 1 ? (i / (n - 1)) * mw : mw / 2;
+                const y = mh - 3 - (v.valor / maxV) * (mh - 6);
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              });
+              if (pts.length > 1) {
+                const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+                pl.setAttribute('fill', 'none');
+                pl.setAttribute('stroke', s.color);
+                pl.setAttribute('stroke-width', '1.8');
+                pl.setAttribute('opacity', '0.65');
+                pl.setAttribute('points', pts.join(' '));
+                miniSvgEl.appendChild(pl);
+              }
+            });
+          }
+
+          if (conLineaTiempo && trackBox) {
+            trackBox.style.touchAction = 'none';
+            let dragMode = null;
+            let dragStartX = 0;
+            let dragStartRange = [0, 1];
+
+            function startDragLinea(mode, ev) {
+              ev.stopPropagation();
+              dragMode = mode;
+              dragStartX = ev.clientX;
+              dragStartRange = [...rangoIdx];
+            }
+
+            handleLeftEl.addEventListener('pointerdown', (ev) => startDragLinea('left', ev));
+            handleRightEl.addEventListener('pointerdown', (ev) => startDragLinea('right', ev));
+            trackBox.addEventListener('pointerdown', (ev) => {
+              if (ev.target === handleLeftEl || ev.target === handleRightEl) return;
+              startDragLinea('window', ev);
+            });
+
+            window.addEventListener('pointermove', (ev) => {
+              if (!dragMode) return;
+              const aniosTotales = Array.from(new Set(filas.map(d => d.anio))).sort((a, b) => a - b);
+              const n = aniosTotales.length;
+              if (n <= 1) return;
+              const r = trackBox.getBoundingClientRect();
+              const dxRatio = (ev.clientX - dragStartX) / Math.max(1, r.width);
+              const dIdx = Math.round(dxRatio * (n - 1));
+
+              if (dragMode === 'left') {
+                rangoIdx[0] = Math.max(0, Math.min(dragStartRange[1], dragStartRange[0] + dIdx));
+              } else if (dragMode === 'right') {
+                rangoIdx[1] = Math.min(n - 1, Math.max(dragStartRange[0], dragStartRange[1] + dIdx));
+              } else if (dragMode === 'window') {
+                const span = dragStartRange[1] - dragStartRange[0];
+                let nextL = dragStartRange[0] + dIdx;
+                let nextR = nextL + span;
+                if (nextL < 0) { nextL = 0; nextR = span; }
+                if (nextR > n - 1) { nextR = n - 1; nextL = Math.max(0, n - 1 - span); }
+                rangoIdx = [nextL, nextR];
+              }
+              dibujar();
+            });
+
+            window.addEventListener('pointerup', () => { dragMode = null; });
+            window.addEventListener('pointercancel', () => { dragMode = null; });
+          }
+
+          function actualizarAnalisis(series, aniosRecorte) {
+            if (!series.length || !aniosRecorte.length) {
+              analysisBox.innerHTML = '<strong>Análisis:</strong> Sin datos disponibles para la selección actual.';
+              return;
+            }
+
+            const serieRef = serieResaltada
+              ? (series.find(s => s.id === serieResaltada) || series[0])
+              : null;
+
+            if (serieRef) {
+              const vals = serieRef.valores;
+              const primero = vals[0];
+              const ultimo = vals[vals.length - 1];
+              const maxPt = vals.reduce((acc, cur) => (cur.valor > acc.valor ? cur : acc), vals[0]);
+              const varStr = fmtVarPct(primero.valor, ultimo.valor);
+              analysisBox.innerHTML = `
+                <strong>Análisis (${serieRef.nombre} · ${primero.anio}–${ultimo.anio}):</strong> Variación de <strong>${varStr}</strong> (de ${fmtVal(primero.valor)} a ${fmtVal(ultimo.valor)}). Máximo en ${maxPt.anio} con <strong>${fmtVal(maxPt.valor)}</strong>. Hacé clic en otra línea o fuera del gráfico para volver a la vista general.
+              `;
+              return;
+            }
+
+            const totalesPorAnio = aniosRecorte.map((a, i) => ({
+              anio: a,
+              total: series.reduce((sum, s) => sum + (s.valores[i] ? s.valores[i].valor : 0), 0)
+            }));
+            const ini = totalesPorAnio[0];
+            const fin = totalesPorAnio[totalesPorAnio.length - 1];
+            const varTotal = fmtVarPct(ini.total, fin.total);
+
+            const rankingUltimo = [...series]
+              .map(s => ({ nombre: s.nombre, val: s.valores[s.valores.length - 1]?.valor || 0 }))
+              .sort((a, b) => b.val - a.val);
+
+            const sufU = unidadEtiqueta ? ` ${unidadEtiqueta}` : '';
+            const lideresTxt = rankingUltimo.length > 1 && rankingUltimo[0].val > 0
+              ? ` Al cierre (${fin.anio}), destacan <strong>${rankingUltimo[0].nombre}</strong> (${fmtVal(rankingUltimo[0].val)}${sufU})${rankingUltimo[1] && rankingUltimo[1].val > 0 ? ` y <strong>${rankingUltimo[1].nombre}</strong> (${fmtVal(rankingUltimo[1].val)}${sufU})` : ''}.`
+              : '';
+
+            const ambEtiqueta = estadoGlobal.ambito === 'PATAGONIA'
+              ? (estadoGlobal.provPatagonia || 'Patagonia')
+              : (estadoGlobal.ambito === 'PAIS' ? 'País' : 'Todas las provincias');
+
+            analysisBox.innerHTML = `
+              <strong>Análisis (${ambEtiqueta} · ${ini.anio}–${fin.anio}):</strong> El total agregado varió <strong>${varTotal}</strong> entre ${ini.anio} (${fmtVal(ini.total)}${sufU}) y ${fin.anio} (${fmtVal(fin.total)}${sufU}).${lideresTxt} Hacé clic en una línea o leyenda para resaltarla.
+            `;
+          }
+
+          function dibujar() {
+            legendDiv.innerHTML = '';
+            const { anios: aniosTotales, series: seriesCompletas } = obtenerSeriesCompletas();
+
+            let anios = aniosTotales;
+            let series = seriesCompletas;
+
+            if (conLineaTiempo && aniosTotales.length > 0) {
+              rangoIdx[0] = Math.max(0, Math.min(rangoIdx[0], aniosTotales.length - 1));
+              rangoIdx[1] = Math.max(rangoIdx[0], Math.min(rangoIdx[1], aniosTotales.length - 1));
+              const aMin = aniosTotales[rangoIdx[0]];
+              const aMax = aniosTotales[rangoIdx[1]];
+              anios = aniosTotales.filter(a => a >= aMin && a <= aMax);
+              series = seriesCompletas.map(s => ({
+                ...s,
+                valores: s.valores.filter(v => v.anio >= aMin && v.anio <= aMax)
+              }));
+            }
+
+            if (serieResaltada && !series.some(s => s.id === serieResaltada)) {
+              serieResaltada = null;
+            }
+
+            const W = 1100;
+            const H = 435;
+            const pad = { top: 24, right: 26, bottom: 48, left: modoEnteroSinUnidad ? 92 : 76 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+
+            const { svg, rc } = crearSvgRough(canvasBox, W, H);
+
+            svg.addEventListener('click', () => {
+              if (serieResaltada) {
+                serieResaltada = null;
+                dibujar();
+              }
+            });
+
+            const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+            const allPts = series.flatMap(s => s.valores);
+            const maxVal = Math.max(1, ...allPts.map(p => p.valor));
+
+            function xPos(anio, idx) {
+              if (anios.length <= 1) return innerW / 2;
+              const minA = anios[0];
+              const maxA = anios[anios.length - 1];
+              if (maxA > minA) {
+                return ((anio - minA) / (maxA - minA)) * innerW;
+              }
+              return (idx / Math.max(1, anios.length - 1)) * innerW;
+            }
+
+            function yPos(val) {
+              return innerH - (val / (maxVal * 1.08)) * innerH;
+            }
+
+            const ticksY = 5;
+            for (let t = 0; t <= ticksY; t++) {
+              const vTick = (maxVal * 1.08 * t) / ticksY;
+              const yT = yPos(vTick);
+              addEl(g, 'line', {
+                x1: 0, x2: innerW, y1: yT, y2: yT,
+                stroke: '#e5e7eb', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+              });
+              // Números del eje Y ocultos por solicitud
+            }
+
+            addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+              stroke: '#222222', strokeWidth: 2.4, roughness: 1.3, seed: seedBase + 1
+            }));
+            addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+              stroke: '#222222', strokeWidth: 2.4, roughness: 1.3, seed: seedBase + 2
+            }));
+
+            const maxEtiquetasX = espaciadoEjeX === 'amplio' ? 6 : 12;
+            const pasoX = Math.max(1, Math.ceil(anios.length / maxEtiquetasX));
+            anios.forEach((a, idx) => {
+              if (idx % pasoX !== 0 && idx !== anios.length - 1) return;
+              const xp = xPos(a, idx);
+              const txtX = addEl(g, 'text', {
+                x: xp, y: innerH + 25,
+                'text-anchor': 'middle',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 15.5,
+                'font-weight': 600,
+                fill: '#1f2937'
+              });
+              txtX.textContent = String(a);
+            });
+
+            function toggleSerie(id) {
+              serieResaltada = (serieResaltada === id) ? null : id;
+              ocultarTooltip();
+              dibujar();
+            }
+
+            const etiquetasColocadas = [];
+            const ordenadas = [...series].sort((a, b) => {
+              if (!serieResaltada) return 0;
+              if (a.id === serieResaltada) return 1;
+              if (b.id === serieResaltada) return -1;
+              return 0;
+            });
+
+            ordenadas.forEach((s, sIdx) => {
+              const haySel = Boolean(serieResaltada);
+              const esSel = serieResaltada === s.id;
+              const op = !haySel ? 0.92 : (esSel ? 1 : 0.14);
+              const sw = esSel ? 4.2 : (series.length > 6 ? 2.2 : 3);
+              const interactiva = !haySel || esSel;
+
+              const pts = s.valores.map((v, i) => [xPos(v.anio, i), yPos(v.valor)]);
+              const gSerie = addEl(g, 'g', {
+                class: 'serie-interactiva',
+                style: `opacity:${op};cursor:${interactiva ? 'pointer' : 'default'};`
+              });
+
+              if (pts.length > 1) {
+                if (rc) {
+                  const pathRough = rc.linearPath(pts, {
+                    stroke: s.color,
+                    strokeWidth: sw,
+                    roughness: 1.5,
+                    bowing: 1.2,
+                    seed: seedBase + sIdx * 37
+                  });
+                  gSerie.appendChild(pathRough);
+                } else {
+                  addEl(gSerie, 'polyline', {
+                    fill: 'none',
+                    stroke: s.color,
+                    'stroke-width': sw,
+                    points: pts.map(p => p.join(',')).join(' ')
+                  });
+                }
+
+                if (interactiva) {
+                  const hitLine = addEl(gSerie, 'polyline', {
+                    fill: 'none',
+                    stroke: 'transparent',
+                    'stroke-width': 14,
+                    points: pts.map(p => p.join(',')).join(' ')
+                  });
+                  hitLine.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    toggleSerie(s.id);
+                  });
+                  hitLine.addEventListener('mousemove', (ev) => {
+                    if (serieResaltada && serieResaltada !== s.id) {
+                      ocultarTooltip();
+                      return;
+                    }
+                    const rectSvg = svg.getBoundingClientRect();
+                    const relX = ((ev.clientX - rectSvg.left) / Math.max(1, rectSvg.width)) * W - pad.left;
+                    let bestIdx = 0;
+                    let bestDist = Infinity;
+                    pts.forEach((pt, idx) => {
+                      const dist = Math.abs(pt[0] - relX);
+                      if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+                    });
+                    const dPt = s.valores[bestIdx] || s.valores[0];
+
+                    let pctTexto = '';
+                    if (mostrarPctEnTooltip) {
+                      const totalAnio = series.reduce((acc, ser) => {
+                        const itemA = ser.valores[bestIdx];
+                        return acc + (itemA ? itemA.valor : 0);
+                      }, 0);
+                      const pctVal = totalAnio > 0 ? ((dPt.valor / totalAnio) * 100).toFixed(1).replace('.', ',') : '100,0';
+                      pctTexto = ` (${pctVal}%)`;
+                    }
+
+                    const sufUnidad = unidadEtiqueta ? ` ${unidadEtiqueta}` : '';
+                    mostrarTooltip(
+                      ev, s.color, s.nombre,
+                      `${fmtVal(dPt.valor)}${sufUnidad}${pctTexto}`,
+                      `Año ${dPt.anio} · Clic en línea para ${esSel ? 'quitar resaltado' : 'resaltar'} (clic afuera limpia)`
+                    );
+                  });
+                  hitLine.addEventListener('mouseout', ocultarTooltip);
+                }
+              }
+
+              if (mostrarBolitas || mostrarValores) {
+                const pasoPts = mostrarBolitas
+                  ? Math.max(1, Math.ceil(pts.length / 45))
+                  : Math.max(1, Math.ceil(pts.length / 14));
+                pts.forEach((pt, pIdx) => {
+                  if (pIdx % pasoPts !== 0 && pIdx !== pts.length - 1) return;
+
+                  if (mostrarBolitas) {
+                    const rDot = esSel ? 4.4 : 3.3;
+                    if (rc) {
+                      const dotNode = rc.circle(pt[0], pt[1], rDot * 2, {
+                        fill: '#ffffff',
+                        fillStyle: 'solid',
+                        stroke: s.color,
+                        strokeWidth: 1.8,
+                        roughness: 0.9,
+                        seed: seedBase + sIdx * 100 + pIdx
+                      });
+                      dotNode.style.pointerEvents = 'none';
+                      gSerie.appendChild(dotNode);
+                    } else {
+                      addEl(gSerie, 'circle', {
+                        cx: pt[0], cy: pt[1], r: rDot,
+                        fill: '#ffffff', stroke: s.color, 'stroke-width': 1.8
+                      });
+                    }
+                  }
+
+                  if (mostrarValores && !haySel) {
+                    const dPtVal = s.valores[pIdx];
+                    if (dPtVal && dPtVal.valor > 0) {
+                      const labelStr = fmtVal(dPtVal.valor);
+                      const lx = pt[0];
+                      const ly = Math.max(12, pt[1] - 9);
+                      const estW = Math.max(36, labelStr.length * 7.2);
+                      const estH = 15;
+                      const colisiona = etiquetasColocadas.some(box =>
+                        Math.abs(box.x - lx) < (box.w + estW) * 0.54 &&
+                        Math.abs(box.y - ly) < (box.h + estH) * 0.58
+                      );
+                      if (!colisiona) {
+                        etiquetasColocadas.push({ x: lx, y: ly, w: estW, h: estH });
+                        const txtVal = addEl(gSerie, 'text', {
+                          x: lx,
+                          y: ly,
+                          'text-anchor': 'middle',
+                          'font-family': "'Patrick Hand', cursive",
+                          'font-size': 12.5,
+                          'font-weight': 700,
+                          fill: s.color,
+                          stroke: '#ffffff',
+                          'stroke-width': 3.5,
+                          'paint-order': 'stroke'
+                        });
+                        txtVal.style.pointerEvents = 'none';
+                        txtVal.textContent = labelStr;
+                      }
+                    }
+                  } else if (mostrarValores && esSel) {
+                    const dPtVal = s.valores[pIdx];
+                    if (dPtVal && dPtVal.valor > 0) {
+                      const labelStr = fmtVal(dPtVal.valor);
+                      const lx = pt[0];
+                      const ly = Math.max(12, pt[1] - 10);
+                      const estW = Math.max(40, labelStr.length * 7.6);
+                      const estH = 16;
+                      const colisiona = etiquetasColocadas.some(box =>
+                        Math.abs(box.x - lx) < (box.w + estW) * 0.52 &&
+                        Math.abs(box.y - ly) < (box.h + estH) * 0.55
+                      );
+                      if (!colisiona) {
+                        etiquetasColocadas.push({ x: lx, y: ly, w: estW, h: estH });
+                        const txtVal = addEl(gSerie, 'text', {
+                          x: lx,
+                          y: ly,
+                          'text-anchor': 'middle',
+                          'font-family': "'Patrick Hand', cursive",
+                          'font-size': 13.5,
+                          'font-weight': 700,
+                          fill: s.color,
+                          stroke: '#ffffff',
+                          'stroke-width': 3.5,
+                          'paint-order': 'stroke'
+                        });
+                        txtVal.style.pointerEvents = 'none';
+                        txtVal.textContent = labelStr;
+                      }
+                    }
+                  }
+                });
+              }
+            });
+
+            series.forEach(s => {
+              const haySel = Boolean(serieResaltada);
+              const esSel = serieResaltada === s.id;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `gan-legend-item ${esSel ? 'destacado' : (haySel ? 'atenuado' : '')}`;
+              btn.innerHTML = `<span class="gan-swatch" style="background:${s.color};"></span><span>${s.nombre}</span>`;
+              btn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                toggleSerie(s.id);
+              });
+              legendDiv.appendChild(btn);
+            });
+
+            actualizarMiniTimeline(aniosTotales, seriesCompletas);
+            actualizarAnalisis(series, anios);
+          }
+
+          listenersEstado.push(() => {
+            serieResaltada = null;
+            const aniosTotales = Array.from(new Set(filas.map(d => d.anio))).sort((a, b) => a - b);
+            rangoIdx = [0, Math.max(0, aniosTotales.length - 1)];
+            dibujar();
+          });
+
+          const aniosInit = Array.from(new Set(filas.map(d => d.anio))).sort((a, b) => a - b);
+          rangoIdx = [0, Math.max(0, aniosInit.length - 1)];
+          dibujar();
+
+          const ro = new ResizeObserver(() => dibujar());
+          ro.observe(canvasBox);
+          cleanupResize.push(() => ro.disconnect());
+        }
+
+        function renderBarrasApiladasRough({
+          contenedor,
+          titulo,
+          subtitulo,
+          filas,
+          excluirTipos = [],
+          unidadEtiqueta = '',
+          seedBase = 500
+        }) {
+          const excl = new Set(excluirTipos.map(x => normSinAcentos(x)));
+          const dataCat = filas.filter(d => !excl.has(normSinAcentos(d.tipo)));
+
+          const anios = Array.from(new Set(dataCat.map(d => d.anio))).sort((a, b) => a - b);
+          const categorias = Array.from(new Set(dataCat.map(d => d.tipo)));
+          const provinciasDisponibles = Array.from(new Set(dataCat.map(d => d.provincia).filter(Boolean)))
+            .sort((a, b) => a.localeCompare(b, 'es'));
+
+          let provTodasSeleccionada = '';
+
+          const block = document.createElement('div');
+          block.className = 'gan-block';
+          contenedor.appendChild(block);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'gan-chart-title';
+          h2.textContent = titulo;
+          block.appendChild(h2);
+
+          const p = document.createElement('p');
+          p.className = 'gan-chart-sub';
+          p.textContent = subtitulo;
+          block.appendChild(p);
+
+          const provSelectorWrap = document.createElement('div');
+          provSelectorWrap.className = 'gan-controls-row';
+          provSelectorWrap.style.display = 'none';
+          const lblProv = document.createElement('span');
+          lblProv.className = 'gan-group-label';
+          lblProv.textContent = 'Provincia:';
+          const selProv = document.createElement('select');
+          selProv.className = 'gan-select';
+          const optTodas = document.createElement('option');
+          optTodas.value = '';
+          optTodas.textContent = 'Todas las provincias';
+          selProv.appendChild(optTodas);
+          provinciasDisponibles.forEach(pr => {
+            const opt = document.createElement('option');
+            opt.value = pr;
+            opt.textContent = pr;
+            selProv.appendChild(opt);
+          });
+          selProv.addEventListener('change', (ev) => {
+            ev.stopPropagation();
+            provTodasSeleccionada = selProv.value;
+            dibujar();
+          });
+          provSelectorWrap.appendChild(lblProv);
+          provSelectorWrap.appendChild(selProv);
+          block.appendChild(provSelectorWrap);
+
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'gan-legend-row';
+          block.appendChild(legendDiv);
+
+          const canvasBox = document.createElement('div');
+          canvasBox.className = 'gan-canvas-box';
+          block.appendChild(canvasBox);
+
+          const analysisBox = document.createElement('div');
+          analysisBox.className = 'gan-analysis-box';
+          block.appendChild(analysisBox);
+
+          const coloresSuaves = ['#60a5fa', '#34d399', '#fbbf24', '#f87171', '#a78bfa', '#22d3ee', '#f472b6'];
+
+          function actualizarAnalisisBarras(filasBarras) {
+            if (!filasBarras.length) {
+              analysisBox.innerHTML = '<strong>Análisis:</strong> Sin datos para el filtro principal seleccionado.';
+              return;
+            }
+            const primero = filasBarras[0];
+            const ultimo = filasBarras[filasBarras.length - 1];
+            const varStr = fmtVarPct(primero.total, ultimo.total);
+
+            const sumsCat = categorias.map(cat => ({
+              cat,
+              total: filasBarras.reduce((acc, b) => acc + (b.vals[cat] || 0), 0)
+            })).sort((a, b) => b.total - a.total);
+
+            const granTotal = sumsCat.reduce((s, x) => s + x.total, 0);
+            const top1 = sumsCat[0];
+            const pctTop1 = granTotal > 0 ? ((top1.total / granTotal) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+            const ambTxt = estadoGlobal.ambito === 'PATAGONIA'
+              ? (estadoGlobal.provPatagonia || 'Patagonia')
+              : (estadoGlobal.ambito === 'PAIS'
+                  ? 'País'
+                  : (provTodasSeleccionada || 'Todas las provincias'));
+
+            const sufBarU = unidadEtiqueta ? ` ${unidadEtiqueta}` : '';
+            analysisBox.innerHTML = `
+              <strong>Análisis (${ambTxt}):</strong> Entre <strong>${primero.clave}</strong> (${fmtBase(primero.total)}${sufBarU}) y <strong>${ultimo.clave}</strong> (${fmtBase(ultimo.total)}${sufBarU}) el total varió <strong>${varStr}</strong>. La categoría predominante es <strong>${top1.cat}</strong> (${pctTop1}% del total). Pasá el cursor sobre cada segmento para ver detalle y porcentaje.
+            `;
+          }
+
+          function dibujar() {
+            legendDiv.innerHTML = '';
+
+            if (estadoGlobal.ambito === 'TODAS') {
+              provSelectorWrap.style.display = 'flex';
+            } else {
+              provSelectorWrap.style.display = 'none';
+              provTodasSeleccionada = '';
+              selProv.value = '';
+            }
+
+            const filtradas = dataCat.filter(d => {
+              if (estadoGlobal.ambito === 'PATAGONIA') {
+                const cPat = canonPatagonia(d.provincia);
+                if (!cPat) return false;
+                if (estadoGlobal.provPatagonia && cPat !== estadoGlobal.provPatagonia) return false;
+                return true;
+              }
+              if (estadoGlobal.ambito === 'TODAS' && provTodasSeleccionada) {
+                return d.provincia === provTodasSeleccionada;
+              }
+              return true;
+            });
+
+            const claves = [...anios];
+            const porProv = false;
+
+            const filasBarras = claves.map(k => {
+              const item = { clave: String(k), total: 0, vals: {} };
+              categorias.forEach(cat => {
+                let sum = 0;
+                filtradas.forEach(r => {
+                  const matchK = porProv ? (r.provincia === k) : (r.anio === k);
+                  if (matchK && r.tipo === cat) sum += (r.valor || 0);
+                });
+                item.vals[cat] = sum;
+                item.total += sum;
+              });
+              return item;
+            }).filter(r => r.total > 0);
+
+            if (!filasBarras.length) {
+              canvasBox.innerHTML = '<div class="gan-empty">No hay datos para el filtro elegido.</div>';
+              actualizarAnalisisBarras([]);
+              return;
+            }
+
+            const W = 1100;
+            const H = 560;
+            const pad = { top: 38, right: 20, bottom: 52, left: 82 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+
+            const { svg, rc } = crearSvgRough(canvasBox, W, H);
+            const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+
+            const maxTotal = Math.max(1, ...filasBarras.map(d => d.total));
+            const stepW = innerW / filasBarras.length;
+            const barW = Math.min(98, Math.max(24, stepW * 0.7));
+
+            for (let t = 0; t <= 5; t++) {
+              const vTick = (maxTotal * 1.14 * t) / 5;
+              const yT = innerH - (vTick / (maxTotal * 1.14)) * innerH;
+              addEl(g, 'line', {
+                x1: 0, x2: innerW, y1: yT, y2: yT,
+                stroke: '#e5e7eb', 'stroke-width': 1
+              });
+              // Números del eje Y en barras ocultos por solicitud
+            }
+
+            addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+              stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: seedBase + 1
+            }));
+            addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+              stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: seedBase + 2
+            }));
+
+            filasBarras.forEach((b, bIdx) => {
+              const cx = bIdx * stepW + stepW / 2;
+              const x0 = cx - barW / 2;
+              let acc = 0;
+
+              const lblX = addEl(g, 'text', {
+                x: cx,
+                y: innerH + 25,
+                'text-anchor': 'middle',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 15,
+                fill: '#1f2937'
+              });
+              lblX.textContent = b.clave;
+
+              categorias.forEach((cat, cIdx) => {
+                const val = b.vals[cat] || 0;
+                if (val <= 0) return;
+                const yBot = innerH - (acc / (maxTotal * 1.14)) * innerH;
+                const yTop = innerH - ((acc + val) / (maxTotal * 1.14)) * innerH;
+                const hRect = Math.max(2, yBot - yTop);
+                const colCat = coloresSuaves[cIdx % coloresSuaves.length];
+
+                const segGroup = addEl(g, 'g', { style: 'cursor:pointer;' });
+                if (rc) {
+                  const glow = rc.rectangle(x0 - 1.5, yTop - 1.5, barW + 3, hRect + 3, {
+                    stroke: colCat,
+                    strokeWidth: 1.8,
+                    fill: 'none',
+                    roughness: 1.6,
+                    seed: seedBase + bIdx * 70 + cIdx + 3
+                  });
+                  glow.style.opacity = '0.28';
+                  segGroup.appendChild(glow);
+
+                  const rNode = rc.rectangle(x0, yTop, barW, hRect, {
+                    fill: colCat,
+                    fillStyle: 'hachure',
+                    hachureAngle: -45,
+                    hachureGap: 5.5,
+                    fillWeight: 1.3,
+                    stroke: '#374151',
+                    strokeWidth: 1.5,
+                    roughness: 1.2,
+                    seed: seedBase + bIdx * 70 + cIdx
+                  });
+                  rNode.style.opacity = '0.68';
+                  segGroup.appendChild(rNode);
+                }
+
+                if (hRect >= 22 && barW >= 42) {
+                  const valStr = fmtBase(val);
+                  if (hRect >= 34) {
+                    const txtCat = addEl(segGroup, 'text', {
+                      x: cx,
+                      y: yTop + hRect / 2 - 3,
+                      'text-anchor': 'middle',
+                      'font-family': "'Patrick Hand', cursive",
+                      'font-size': 12,
+                      'font-weight': 700,
+                      fill: '#111827',
+                      stroke: '#ffffff',
+                      'stroke-width': 3,
+                      'paint-order': 'stroke'
+                    });
+                    txtCat.textContent = cat;
+
+                    const txtVal = addEl(segGroup, 'text', {
+                      x: cx,
+                      y: yTop + hRect / 2 + 12,
+                      'text-anchor': 'middle',
+                      'font-family': "'Patrick Hand', cursive",
+                      'font-size': 12.5,
+                      'font-weight': 700,
+                      fill: '#111827',
+                      stroke: '#ffffff',
+                      'stroke-width': 3,
+                      'paint-order': 'stroke'
+                    });
+                    txtVal.textContent = valStr;
+                  } else {
+                    const txtComb = addEl(segGroup, 'text', {
+                      x: cx,
+                      y: yTop + hRect / 2 + 4,
+                      'text-anchor': 'middle',
+                      'font-family': "'Patrick Hand', cursive",
+                      'font-size': 11.5,
+                      'font-weight': 700,
+                      fill: '#111827',
+                      stroke: '#ffffff',
+                      'stroke-width': 3,
+                      'paint-order': 'stroke'
+                    });
+                    txtComb.textContent = `${cat}: ${valStr}`;
+                  }
+                }
+
+                const sufSegU = unidadEtiqueta ? ` ${unidadEtiqueta}` : '';
+                segGroup.addEventListener('mouseover', (ev) => {
+                  const pct = b.total > 0 ? ((val / b.total) * 100).toFixed(1) : '0.0';
+                  mostrarTooltip(
+                    ev, colCat, `${cat} (${b.clave})`,
+                    `${fmtBase(val)}${sufSegU} (${pct}%)`,
+                    `Total ${b.clave}: ${fmtBase(b.total)}${sufSegU}`
+                  );
+                });
+                segGroup.addEventListener('mousemove', (ev) => {
+                  const pct = b.total > 0 ? ((val / b.total) * 100).toFixed(1) : '0.0';
+                  mostrarTooltip(
+                    ev, colCat, `${cat} (${b.clave})`,
+                    `${fmtBase(val)}${sufSegU} (${pct}%)`,
+                    `Total ${b.clave}: ${fmtBase(b.total)}${sufSegU}`
+                  );
+                });
+                segGroup.addEventListener('mouseout', ocultarTooltip);
+
+                acc += val;
+              });
+
+              const yTopBarra = innerH - (b.total / (maxTotal * 1.14)) * innerH;
+              const txtTop = addEl(g, 'text', {
+                x: cx,
+                y: Math.max(15, yTopBarra - 8),
+                'text-anchor': 'middle',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 16.5,
+                'font-weight': 700,
+                fill: '#111827'
+              });
+              txtTop.textContent = fmtBase(b.total);
+            });
+
+            categorias.forEach((cat, idx) => {
+              const span = document.createElement('span');
+              span.className = 'gan-legend-item';
+              span.style.cursor = 'default';
+              span.innerHTML = `<span class="gan-swatch-box" style="background:${coloresSuaves[idx % coloresSuaves.length]};opacity:0.75;"></span><span>${cat}</span>`;
+              legendDiv.appendChild(span);
+            });
+
+            actualizarAnalisisBarras(filasBarras);
+          }
+
+          listenersEstado.push(() => {
+            dibujar();
+          });
+
+          dibujar();
+
+          const ro = new ResizeObserver(() => dibujar());
+          ro.observe(canvasBox);
+          cleanupResize.push(() => ro.disconnect());
+        }
+
+        async function loadOvino() {
+          if (!cache.stockOvino) {
+            const raw = await cargarCSV('Stock Ovino.csv');
+            cache.stockOvino = raw.map(r => ({
+              provincia: norm(col(r, ['PROVINCIAS', 'Provincia'])),
+              anio: extraerAnio(col(r, ['año', 'Año', 'anio'])),
+              valor: parseNum(col(r, ['Valor', 'valor']))
+            })).filter(d => d.provincia && Number.isFinite(d.anio) && d.valor > 0);
+          }
+          if (!cache.faenasOvino) {
+            const raw = await cargarCSV('Faenas Ovinos.csv');
+            cache.faenasOvino = raw.map(r => ({
+              provincia: norm(col(r, ['Provincia', 'provincia'])),
+              anio: extraerAnio(col(r, ['Año', 'año', 'anio'])),
+              valor: parseNum(col(r, ['Faena', 'Faenas', 'faena', 'Valor']))
+            })).filter(d => d.provincia && Number.isFinite(d.anio) && d.valor > 0);
+          }
+          if (!cache.tipoOvino) {
+            const raw = await cargarCSV('Tipo de Ovinos.csv');
+            cache.tipoOvino = raw.map(r => ({
+              provincia: norm(col(r, ['Provincia', 'provincia'])),
+              anio: extraerAnio(col(r, ['Año', 'año', 'anio'])),
+              tipo: norm(col(r, ['tipo', 'Tipo'])),
+              valor: parseNum(col(r, ['Valor', 'valor']))
+            })).filter(d => d.provincia && Number.isFinite(d.anio) && d.tipo && d.valor > 0);
+          }
+        }
+
+        function buscarColPorPistas(fila, pistasIncluidas, pistasExcluidas = []) {
+          const keys = Object.keys(fila).filter(k => k !== '__cols');
+          for (const k of keys) {
+            const nk = normSinAcentos(k);
+            if (pistasExcluidas.some(ex => nk.includes(normSinAcentos(ex)))) continue;
+            if (pistasIncluidas.every(inc => nk.includes(normSinAcentos(inc)))) {
+              const valStr = String(fila[k] ?? '').trim();
+              if (valStr !== '') return parseNum(valStr);
+            }
+          }
+          return 0;
+        }
+
+        async function loadBovino() {
+          if (!cache.bovinoDetallado) {
+            const raw = await cargarCSV('Expo Bovino.csv');
+            const porAnio = new Map();
+
+            raw.forEach(r => {
+              const anio = extraerAnio(col(r, ['Año', 'anio', 'AÑO']));
+              if (!Number.isFinite(anio)) return;
+
+              const colsArr = Array.isArray(r.__cols) ? r.__cols : [];
+              const prodTn = buscarColPorPistas(
+                r,
+                ['produccion'],
+                ['per capita', 'pct', '%', 'porcentaje', 'variacion', 'cabezas', 'exportacion']
+              ) || parseNum(col(r, ['Producción Toneladas equivalentes res con hueso', 'Producción', 'Produccion'])) || parseNum(colsArr[1]);
+
+              const consTn = buscarColPorPistas(
+                r,
+                ['consumo'],
+                ['per capita', 'pct', '%', 'porcentaje', 'variacion', 'cabezas']
+              ) || parseNum(col(r, ['Consumo Toneladas equivalentes res con hueso', 'Consumo'])) || parseNum(colsArr[2]);
+
+              const consPerCapita = buscarColPorPistas(
+                r,
+                ['consumo', 'capita']
+              ) || parseNum(col(r, ['Consumo per capita', 'Consumo per cápita', 'Per capita', 'Per cápita', 'Consumo_per_capita'])) || parseNum(colsArr[3]);
+
+              const expoTn = buscarColPorPistas(
+                r,
+                ['exportacion'],
+                ['per capita', 'pct', '%', 'porcentaje', 'variacion', 'cabezas', 'produccion']
+              ) || parseNum(col(r, ['Exportación Toneladas equivalentes res con hueso', 'Exportación', 'Exportacion'])) || parseNum(colsArr[4]);
+
+              let pctExpoProd = buscarColPorPistas(r, ['exportacion', 'produccion']);
+              if (!pctExpoProd) {
+                pctExpoProd = buscarColPorPistas(r, ['%']);
+              }
+              if (!pctExpoProd && colsArr[5] !== undefined) {
+                pctExpoProd = parseNum(colsArr[5]);
+              }
+              if (!pctExpoProd && prodTn > 0 && expoTn > 0) {
+                pctExpoProd = (expoTn / prodTn) * 100;
+              }
+
+              const actual = porAnio.get(anio) || {
+                anio,
+                consumoTn: 0,
+                consumoPerCapita: 0,
+                produccionTn: 0,
+                exportacionTn: 0,
+                pctExpoProd: 0
+              };
+
+              actual.consumoTn += consTn;
+              actual.consumoPerCapita += consPerCapita;
+              actual.produccionTn += prodTn;
+              actual.exportacionTn += expoTn;
+              if (pctExpoProd > 0) {
+                actual.pctExpoProd = pctExpoProd;
+              } else if (actual.produccionTn > 0 && actual.exportacionTn > 0) {
+                actual.pctExpoProd = (actual.exportacionTn / actual.produccionTn) * 100;
+              }
+
+              porAnio.set(anio, actual);
+            });
+
+            cache.bovinoDetallado = Array.from(porAnio.values()).sort((a, b) => a.anio - b.anio);
+          }
+          if (!cache.faenasBovino) {
+            const raw = await cargarCSV('Faenas Bovinas.csv');
+            cache.faenasBovino = raw.map(r => ({
+              provincia: norm(col(r, ['Provincia', 'provincia'])),
+              anio: extraerAnio(col(r, ['Año', 'anio'])),
+              valor: parseNum(col(r, ['Faenas', 'Faena', 'faenas']))
+            })).filter(d => d.provincia && Number.isFinite(d.anio) && d.valor > 0);
+          }
+        }
+
+        async function loadPorcino() {
+          if (!cache.expoPorcino || !cache.porcinoDetallado) {
+            const raw = await cargarCSV('Expo Porcina.csv');
+            cache.expoPorcino = raw.map(r => ({
+              provincia: norm(col(r, ['tipo', 'Tipo'])),
+              anio: extraerAnio(col(r, ['AÑO', 'Año', 'anio'])),
+              valor: parseNum(col(r, ['Valor', 'valor']))
+            })).filter(d => d.provincia && !normSinAcentos(d.provincia).includes('per capita') && Number.isFinite(d.anio) && d.valor > 0);
+
+            const porAnioP = new Map();
+            raw.forEach(r => {
+              const anio = extraerAnio(col(r, ['AÑO', 'Año', 'anio']));
+              if (!Number.isFinite(anio)) return;
+              const tipoRaw = norm(col(r, ['tipo', 'Tipo']));
+              const nt = normSinAcentos(tipoRaw);
+              const val = parseNum(col(r, ['Valor', 'valor']));
+              const item = porAnioP.get(anio) || {
+                anio,
+                consumo: 0,
+                consumoPerCapita: 0,
+                produccion: 0,
+                importaciones: 0,
+                exportaciones: 0
+              };
+              if (nt.includes('per capita') || nt.includes('capita')) {
+                item.consumoPerCapita += val;
+              } else if (nt.includes('consumo')) {
+                item.consumo += val;
+              } else if (nt.includes('produccion') || nt.includes('producción')) {
+                item.produccion += val;
+              } else if (nt.includes('import')) {
+                item.importaciones += val;
+              } else if (nt.includes('export')) {
+                item.exportaciones += val;
+              }
+              porAnioP.set(anio, item);
+            });
+            cache.porcinoDetallado = Array.from(porAnioP.values()).sort((a, b) => a.anio - b.anio);
+          }
+          if (!cache.faenasPorcino) {
+            const raw = await cargarCSV('Faenas Porcinas.csv');
+            cache.faenasPorcino = raw.map(r => ({
+              provincia: norm(col(r, ['Provincia', 'provincia'])),
+              anio: extraerAnio(col(r, ['Año', 'anio'])),
+              valor: parseNum(col(r, ['Faenas', 'Faena', 'faenas']))
+            })).filter(d => d.provincia && Number.isFinite(d.anio) && d.valor > 0);
+          }
+          if (!cache.stockPorcino) {
+            const raw = await cargarCSV('Stock Porcina.csv');
+            cache.stockPorcino = raw.map(r => ({
+              provincia: norm(col(r, ['Provincia', 'provincia'])),
+              anio: extraerAnio(col(r, ['Año', 'anio'])),
+              tipo: norm(col(r, ['tipo', 'Tipo'])),
+              valor: parseNum(col(r, ['Valor', 'valor']))
+            })).filter(d => d.provincia && Number.isFinite(d.anio) && d.tipo && d.valor > 0);
+          }
+        }
+
+
+        function crearTimelineFiltroBovino(block, allData, onRangeChange, getColorLine, defaultStartYear = null) {
+          const wrap = document.createElement('div');
+          wrap.className = 'gan-timeline-wrap';
+          wrap.innerHTML = `
+            <div class="gan-timeline-header">
+              <span><strong>Período seleccionado:</strong> <span class="gan-periodo-valor">—</span></span>
+              <button type="button" class="gan-pill-btn gan-btn-reset-periodo" style="padding:1px 10px;font-size:13px;">Todo el período</button>
+            </div>
+            <div class="gan-timeline-track-box">
+              <svg class="gan-timeline-mini-svg" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></svg>
+              <div class="gan-timeline-mask-left"></div>
+              <div class="gan-timeline-window"></div>
+              <div class="gan-timeline-mask-right"></div>
+              <div class="gan-timeline-handle" data-handle="left" title="Ajustar inicio"></div>
+              <div class="gan-timeline-handle" data-handle="right" title="Ajustar fin"></div>
+            </div>
+            <div class="gan-timeline-labels">
+              <span class="gan-lbl-min">—</span>
+              <span class="gan-lbl-max">—</span>
+            </div>
+          `;
+          block.appendChild(wrap);
+
+          const periodoTextoEl = wrap.querySelector('.gan-periodo-valor');
+          const trackBox = wrap.querySelector('.gan-timeline-track-box');
+          const miniSvgEl = wrap.querySelector('.gan-timeline-mini-svg');
+          const maskLeftEl = wrap.querySelector('.gan-timeline-mask-left');
+          const maskRightEl = wrap.querySelector('.gan-timeline-mask-right');
+          const winEl = wrap.querySelector('.gan-timeline-window');
+          const handleLeftEl = wrap.querySelector('[data-handle="left"]');
+          const handleRightEl = wrap.querySelector('[data-handle="right"]');
+          const lblMinEl = wrap.querySelector('.gan-lbl-min');
+          const lblMaxEl = wrap.querySelector('.gan-lbl-max');
+
+          let idxIniDefault = 0;
+          if (defaultStartYear !== null) {
+            const foundIdx = allData.findIndex(d => d.anio >= defaultStartYear);
+            if (foundIdx >= 0) idxIniDefault = foundIdx;
+          }
+          let rangoIdx = [idxIniDefault, Math.max(0, allData.length - 1)];
+
+          function actualizarMini() {
+            const n = allData.length;
+            if (!n) return;
+            rangoIdx[0] = Math.max(0, Math.min(rangoIdx[0], n - 1));
+            rangoIdx[1] = Math.max(rangoIdx[0], Math.min(rangoIdx[1], n - 1));
+            const aIni = allData[rangoIdx[0]].anio;
+            const aFin = allData[rangoIdx[1]].anio;
+            periodoTextoEl.textContent = aIni === aFin ? `${aIni}` : `${aIni} – ${aFin}`;
+            lblMinEl.textContent = String(allData[0].anio);
+            lblMaxEl.textContent = String(allData[n - 1].anio);
+
+            const pctL = n > 1 ? (rangoIdx[0] / (n - 1)) * 100 : 0;
+            const pctR = n > 1 ? (rangoIdx[1] / (n - 1)) * 100 : 100;
+            maskLeftEl.style.left = '0%';
+            maskLeftEl.style.width = `${pctL}%`;
+            maskRightEl.style.left = `${pctR}%`;
+            maskRightEl.style.width = `${100 - pctR}%`;
+            winEl.style.left = `${pctL}%`;
+            winEl.style.width = `${Math.max(0, pctR - pctL)}%`;
+            handleLeftEl.style.left = `${pctL}%`;
+            handleRightEl.style.left = `${pctR}%`;
+
+            const rect = trackBox.getBoundingClientRect();
+            const mw = Math.max(200, rect.width || 900);
+            const mh = 38;
+            miniSvgEl.setAttribute('viewBox', `0 0 ${mw} ${mh}`);
+            miniSvgEl.innerHTML = '';
+
+            const seriesVals = getColorLine(allData);
+            seriesVals.forEach(sv => {
+              const maxV = Math.max(1, ...sv.vals);
+              const pts = sv.vals.map((v, i) => {
+                const x = n > 1 ? (i / (n - 1)) * mw : mw / 2;
+                const y = mh - 3 - (v / maxV) * (mh - 6);
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              });
+              if (pts.length > 1) {
+                const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+                pl.setAttribute('fill', 'none');
+                pl.setAttribute('stroke', sv.color);
+                pl.setAttribute('stroke-width', '1.8');
+                pl.setAttribute('opacity', '0.7');
+                pl.setAttribute('points', pts.join(' '));
+                miniSvgEl.appendChild(pl);
+              }
+            });
+          }
+
+          wrap.querySelector('.gan-btn-reset-periodo').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            rangoIdx = [0, Math.max(0, allData.length - 1)];
+            onRangeChange(rangoIdx[0], rangoIdx[1]);
+          });
+
+          trackBox.style.touchAction = 'none';
+          let dragMode = null;
+          let dragStartX = 0;
+          let dragStartRange = [0, 1];
+
+          function startDragBov(mode, ev) {
+            ev.stopPropagation(); dragMode = mode; dragStartX = ev.clientX; dragStartRange = [...rangoIdx];
+          }
+
+          handleLeftEl.addEventListener('pointerdown', (ev) => startDragBov('left', ev));
+          handleRightEl.addEventListener('pointerdown', (ev) => startDragBov('right', ev));
+          trackBox.addEventListener('pointerdown', (ev) => {
+            if (ev.target === handleLeftEl || ev.target === handleRightEl) return;
+            startDragBov('window', ev);
+          });
+          window.addEventListener('pointermove', (ev) => {
+            if (!dragMode) return;
+            const n = allData.length;
+            if (n <= 1) return;
+            const r = trackBox.getBoundingClientRect();
+            const dIdx = Math.round(((ev.clientX - dragStartX) / Math.max(1, r.width)) * (n - 1));
+            if (dragMode === 'left') {
+              rangoIdx[0] = Math.max(0, Math.min(dragStartRange[1], dragStartRange[0] + dIdx));
+            } else if (dragMode === 'right') {
+              rangoIdx[1] = Math.min(n - 1, Math.max(dragStartRange[0], dragStartRange[1] + dIdx));
+            } else if (dragMode === 'window') {
+              const span = dragStartRange[1] - dragStartRange[0];
+              let nextL = dragStartRange[0] + dIdx;
+              let nextR = nextL + span;
+              if (nextL < 0) { nextL = 0; nextR = span; }
+              if (nextR > n - 1) { nextR = n - 1; nextL = Math.max(0, n - 1 - span); }
+              rangoIdx = [nextL, nextR];
+            }
+            onRangeChange(rangoIdx[0], rangoIdx[1]);
+          });
+          window.addEventListener('pointerup', () => { dragMode = null; });
+          window.addEventListener('pointercancel', () => { dragMode = null; });
+
+          return {
+            getRange: () => [...rangoIdx],
+            update: actualizarMini
+          };
+        }
+
+        function renderConsumoCombinadoRough({ contenedor, datos, seedBase = 610 }) {
+          const allSeries = (datos || []).filter(d => d.consumoTn > 0 || d.consumoPerCapita > 0);
+          const block = document.createElement('div');
+          block.className = 'gan-block';
+          contenedor.appendChild(block);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'gan-chart-title';
+          h2.textContent = 'Consumo bovino';
+          block.appendChild(h2);
+
+          const p = document.createElement('p');
+          p.className = 'gan-chart-sub';
+          p.textContent = 'Barras: Consumo Toneladas equivalentes res con hueso (eje izquierdo) · Línea: Consumo per capita — Kg por persona (eje derecho).';
+          block.appendChild(p);
+
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'gan-legend-row';
+          legendDiv.innerHTML = `
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch-box" style="background:#60a5fa;opacity:0.8;"></span><span>Consumo (Tn eq. res c/hueso)</span></span>
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch" style="background:#d94e41;"></span><span>Consumo per capita (Kg por persona)</span></span>
+          `;
+          block.appendChild(legendDiv);
+
+          const canvasBox = document.createElement('div');
+          canvasBox.className = 'gan-canvas-box';
+          block.appendChild(canvasBox);
+
+          let timeline = null;
+          const idx2000 = allSeries.findIndex(d => d.anio >= 2000);
+          let rango = [idx2000 >= 0 ? idx2000 : 0, Math.max(0, allSeries.length - 1)];
+          if (allSeries.length > 0) {
+            timeline = crearTimelineFiltroBovino(
+              block,
+              allSeries,
+              (i0, i1) => { rango = [i0, i1]; dibujar(); },
+              (arr) => [
+                { color: '#2563eb', vals: arr.map(d => d.consumoTn) },
+                { color: '#d94e41', vals: arr.map(d => d.consumoPerCapita) }
+              ],
+              2000
+            );
+          }
+
+          const analysisBox = document.createElement('div');
+          analysisBox.className = 'gan-analysis-box';
+          block.appendChild(analysisBox);
+
+          function dibujar() {
+            const seriesValidas = allSeries.slice(rango[0], rango[1] + 1);
+            if (!seriesValidas.length) {
+              canvasBox.innerHTML = '<div class="gan-empty">No hay datos de consumo disponibles en Expo Bovino.csv.</div>';
+              analysisBox.innerHTML = '<strong>Análisis:</strong> Sin datos de consumo para mostrar.';
+              return;
+            }
+
+            const W = 1100;
+            const H = 500;
+            const pad = { top: 34, right: 78, bottom: 52, left: 90 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+
+            const { svg, rc } = crearSvgRough(canvasBox, W, H);
+            const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+
+            const maxBar = Math.max(1, ...seriesValidas.map(d => d.consumoTn));
+            const maxLine = Math.max(1, ...seriesValidas.map(d => d.consumoPerCapita));
+            const stepW = innerW / seriesValidas.length;
+            const barW = Math.min(64, Math.max(6, stepW * 0.56));
+
+            for (let t = 0; t <= 5; t++) {
+              const yT = innerH - (t / 5) * innerH;
+              addEl(g, 'line', {
+                x1: 0, x2: innerW, y1: yT, y2: yT,
+                stroke: '#e5e7eb', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+              });
+              const vIzq = (maxBar * 1.12 * t) / 5;
+              const lblIzq = addEl(g, 'text', {
+                x: -10,
+                y: yT + 4,
+                'text-anchor': 'end',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#1e40af'
+              });
+              lblIzq.textContent = fmtEntero(vIzq);
+
+              const vDer = (maxLine * 1.12 * t) / 5;
+              const lblDer = addEl(g, 'text', {
+                x: innerW + 10,
+                y: yT + 4,
+                'text-anchor': 'start',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#991b1b'
+              });
+              lblDer.textContent = fmtBase(vDer);
+            }
+
+            addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+              stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: seedBase + 1
+            }));
+            addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+              stroke: '#1e40af', strokeWidth: 2, roughness: 1.2, seed: seedBase + 2
+            }));
+            addRoughShape(g, rc, (r) => r.line(innerW, 0, innerW, innerH, {
+              stroke: '#b91c1c', strokeWidth: 2, roughness: 1.2, seed: seedBase + 3
+            }));
+
+            const pasoX = Math.max(1, Math.ceil(seriesValidas.length / 14));
+            const ptsLinea = [];
+
+            seriesValidas.forEach((d, idx) => {
+              const cx = idx * stepW + stepW / 2;
+              const x0 = cx - barW / 2;
+              const hBar = (d.consumoTn / (maxBar * 1.12)) * innerH;
+              const yBar = innerH - hBar;
+
+              const yLine = innerH - (d.consumoPerCapita / (maxLine * 1.12)) * innerH;
+              ptsLinea.push([cx, yLine]);
+
+              if (idx % pasoX === 0 || idx === seriesValidas.length - 1) {
+                const txtX = addEl(g, 'text', {
+                  x: cx,
+                  y: innerH + 25,
+                  'text-anchor': 'middle',
+                  'font-family': "'Patrick Hand', cursive",
+                  'font-size': 15,
+                  fill: '#1f2937'
+                });
+                txtX.textContent = String(d.anio);
+              }
+
+              if (d.consumoTn > 0) {
+                const barGrp = addEl(g, 'g', { style: 'cursor:pointer;' });
+                if (rc) {
+                  const rBar = rc.rectangle(x0, yBar, barW, Math.max(2, hBar), {
+                    fill: '#60a5fa',
+                    fillStyle: 'hachure',
+                    hachureAngle: -45,
+                    hachureGap: 5.5,
+                    fillWeight: 1.3,
+                    stroke: '#1d4ed8',
+                    strokeWidth: 1.4,
+                    roughness: 1.1,
+                    seed: seedBase + idx * 11
+                  });
+                  rBar.style.opacity = '0.78';
+                  barGrp.appendChild(rBar);
+                }
+                const hitBar = addEl(barGrp, 'rect', {
+                  x: x0 - 3,
+                  y: Math.min(yBar, innerH - 4),
+                  width: barW + 6,
+                  height: Math.max(8, hBar + 4),
+                  fill: 'transparent'
+                });
+                hitBar.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#2563eb', `Consumo (${d.anio})`,
+                    `${fmtBase(d.consumoTn)} Tn`,
+                    `Consumo per capita: ${fmtBase(d.consumoPerCapita)} Kg por persona`
+                  );
+                });
+                hitBar.addEventListener('mouseout', ocultarTooltip);
+              }
+            });
+
+            if (ptsLinea.length > 1) {
+              const gLine = addEl(g, 'g', { style: 'cursor:pointer;' });
+              if (rc) {
+                const pathR = rc.linearPath(ptsLinea, {
+                  stroke: '#d94e41',
+                  strokeWidth: 3.1,
+                  roughness: 1.3,
+                  bowing: 1.0,
+                  seed: seedBase + 99
+                });
+                gLine.appendChild(pathR);
+              }
+              ptsLinea.forEach((pt, idx) => {
+                const item = seriesValidas[idx];
+                const dot = addEl(gLine, 'circle', {
+                  cx: pt[0],
+                  cy: pt[1],
+                  r: 7,
+                  fill: 'transparent'
+                });
+                if (rc) {
+                  const visDot = rc.circle(pt[0], pt[1], 5.5, {
+                    fill: '#ffffff',
+                    fillStyle: 'solid',
+                    stroke: '#d94e41',
+                    strokeWidth: 1.8,
+                    roughness: 0.7,
+                    seed: seedBase + 200 + idx
+                  });
+                  visDot.style.pointerEvents = 'none';
+                  gLine.appendChild(visDot);
+                }
+                dot.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#d94e41', `Consumo per capita (${item.anio})`,
+                    `${fmtBase(item.consumoPerCapita)} Kg por persona`,
+                    `Consumo total: ${fmtBase(item.consumoTn)} Tn`
+                  );
+                });
+                dot.addEventListener('mouseout', ocultarTooltip);
+              });
+            }
+
+            if (timeline) timeline.update();
+
+            const ini = seriesValidas[0];
+            const fin = seriesValidas[seriesValidas.length - 1];
+            analysisBox.innerHTML = `
+              <strong>Análisis (${ini.anio}–${fin.anio}):</strong> Consumo total de <strong>${fmtBase(ini.consumoTn)} Tn</strong> en ${ini.anio} a <strong>${fmtBase(fin.consumoTn)} Tn</strong> en ${fin.anio} (<strong>${fmtVarPct(ini.consumoTn, fin.consumoTn)}</strong>); consumo per capita de <strong>${fmtBase(ini.consumoPerCapita)}</strong> a <strong>${fmtBase(fin.consumoPerCapita)}</strong> (<strong>${fmtVarPct(ini.consumoPerCapita, fin.consumoPerCapita)}</strong>).
+            `;
+          }
+
+          dibujar();
+          const ro = new ResizeObserver(() => dibujar());
+          ro.observe(canvasBox);
+          cleanupResize.push(() => ro.disconnect());
+        }
+
+        function renderProdExpoPorcentajeRough({ contenedor, datos, seedBase = 680 }) {
+          const allSeries = (datos || []).filter(d => d.produccionTn > 0 || d.exportacionTn > 0);
+          const block = document.createElement('div');
+          block.className = 'gan-block';
+          contenedor.appendChild(block);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'gan-chart-title';
+          h2.textContent = 'Comercio y consumo bovino';
+          block.appendChild(h2);
+
+          const p = document.createElement('p');
+          p.className = 'gan-chart-sub';
+          p.textContent = 'Barras dobles: Producción y Exportación (Tn eq. res c/hueso, eje izquierdo) · Línea: % Exportación/Producción (eje derecho).';
+          block.appendChild(p);
+
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'gan-legend-row';
+          legendDiv.innerHTML = `
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch-box" style="background:#34d399;opacity:0.8;"></span><span>Producción (Tn)</span></span>
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch-box" style="background:#fbbf24;opacity:0.85;"></span><span>Exportación (Tn)</span></span>
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch" style="background:#6d4c9f;"></span><span>Exportación/Producción (%)</span></span>
+          `;
+          block.appendChild(legendDiv);
+
+          const canvasBox = document.createElement('div');
+          canvasBox.className = 'gan-canvas-box';
+          block.appendChild(canvasBox);
+
+          let timeline = null;
+          const idx2000 = allSeries.findIndex(d => d.anio >= 2000);
+          let rango = [idx2000 >= 0 ? idx2000 : 0, Math.max(0, allSeries.length - 1)];
+          if (allSeries.length > 0) {
+            timeline = crearTimelineFiltroBovino(
+              block,
+              allSeries,
+              (i0, i1) => { rango = [i0, i1]; dibujar(); },
+              (arr) => [
+                { color: '#059669', vals: arr.map(d => d.produccionTn) },
+                { color: '#d97706', vals: arr.map(d => d.exportacionTn) },
+                { color: '#6d4c9f', vals: arr.map(d => d.pctExpoProd) }
+              ],
+              2000
+            );
+          }
+
+          const analysisBox = document.createElement('div');
+          analysisBox.className = 'gan-analysis-box';
+          block.appendChild(analysisBox);
+
+          function dibujar() {
+            const seriesValidas = allSeries.slice(rango[0], rango[1] + 1);
+            if (!seriesValidas.length) {
+              canvasBox.innerHTML = '<div class="gan-empty">No hay datos de producción y exportación disponibles en Expo Bovino.csv.</div>';
+              analysisBox.innerHTML = '<strong>Análisis:</strong> Sin datos de producción/exportación para mostrar.';
+              return;
+            }
+
+            const W = 1100;
+            const H = 500;
+            const pad = { top: 34, right: 78, bottom: 52, left: 90 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+
+            const { svg, rc } = crearSvgRough(canvasBox, W, H);
+            const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+
+            const maxBar = Math.max(1, ...seriesValidas.flatMap(d => [d.produccionTn, d.exportacionTn]));
+            const maxPct = Math.max(10, ...seriesValidas.map(d => d.pctExpoProd));
+            const stepW = innerW / seriesValidas.length;
+            const subBarW = Math.min(34, Math.max(3, (stepW * 0.68) / 2));
+            const gapSub = Math.min(5, Math.max(1, subBarW * 0.14));
+
+            for (let t = 0; t <= 5; t++) {
+              const yT = innerH - (t / 5) * innerH;
+              addEl(g, 'line', {
+                x1: 0, x2: innerW, y1: yT, y2: yT,
+                stroke: '#e5e7eb', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+              });
+              const vIzq = (maxBar * 1.12 * t) / 5;
+              const lblIzq = addEl(g, 'text', {
+                x: -10,
+                y: yT + 4,
+                'text-anchor': 'end',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#065f46'
+              });
+              lblIzq.textContent = fmtEntero(vIzq);
+
+              const vPctDer = (maxPct * 1.12 * t) / 5;
+              const lblDer = addEl(g, 'text', {
+                x: innerW + 10,
+                y: yT + 4,
+                'text-anchor': 'start',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#5b21b6'
+              });
+              lblDer.textContent = `${vPctDer.toFixed(1).replace('.', ',')}%`;
+            }
+
+            addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+              stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: seedBase + 1
+            }));
+            addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+              stroke: '#047857', strokeWidth: 2, roughness: 1.2, seed: seedBase + 2
+            }));
+            addRoughShape(g, rc, (r) => r.line(innerW, 0, innerW, innerH, {
+              stroke: '#6d4c9f', strokeWidth: 2, roughness: 1.2, seed: seedBase + 3
+            }));
+
+            const pasoX = Math.max(1, Math.ceil(seriesValidas.length / 14));
+            const ptsPct = [];
+
+            seriesValidas.forEach((d, idx) => {
+              const cx = idx * stepW + stepW / 2;
+              const xProd = cx - subBarW - gapSub / 2;
+              const xExpo = cx + gapSub / 2;
+
+              const hProd = (d.produccionTn / (maxBar * 1.12)) * innerH;
+              const hExpo = (d.exportacionTn / (maxBar * 1.12)) * innerH;
+              const yProd = innerH - hProd;
+              const yExpo = innerH - hExpo;
+
+              const yPct = innerH - (d.pctExpoProd / (maxPct * 1.12)) * innerH;
+              ptsPct.push([cx, yPct]);
+
+              if (idx % pasoX === 0 || idx === seriesValidas.length - 1) {
+                const txtX = addEl(g, 'text', {
+                  x: cx,
+                  y: innerH + 25,
+                  'text-anchor': 'middle',
+                  'font-family': "'Patrick Hand', cursive",
+                  'font-size': 15,
+                  fill: '#1f2937'
+                });
+                txtX.textContent = String(d.anio);
+              }
+
+              if (d.produccionTn > 0) {
+                const grpP = addEl(g, 'g', { style: 'cursor:pointer;' });
+                if (rc) {
+                  const rP = rc.rectangle(xProd, yProd, subBarW, Math.max(2, hProd), {
+                    fill: '#34d399',
+                    fillStyle: 'hachure',
+                    hachureAngle: -45,
+                    hachureGap: 5.5,
+                    fillWeight: 1.3,
+                    stroke: '#047857',
+                    strokeWidth: 1.3,
+                    roughness: 1.1,
+                    seed: seedBase + idx * 17
+                  });
+                  rP.style.opacity = '0.78';
+                  grpP.appendChild(rP);
+                }
+                const hitP = addEl(grpP, 'rect', {
+                  x: xProd - 2,
+                  y: Math.min(yProd, innerH - 4),
+                  width: subBarW + 4,
+                  height: Math.max(8, hProd + 4),
+                  fill: 'transparent'
+                });
+                hitP.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#059669', `Producción (${d.anio})`,
+                    `${fmtBase(d.produccionTn)} Tn`,
+                    `Exportación: ${fmtBase(d.exportacionTn)} Tn (${d.pctExpoProd.toFixed(1).replace('.', ',')}%)`
+                  );
+                });
+                hitP.addEventListener('mouseout', ocultarTooltip);
+              }
+
+              if (d.exportacionTn > 0) {
+                const grpE = addEl(g, 'g', { style: 'cursor:pointer;' });
+                if (rc) {
+                  const rE = rc.rectangle(xExpo, yExpo, subBarW, Math.max(2, hExpo), {
+                    fill: '#fbbf24',
+                    fillStyle: 'hachure',
+                    hachureAngle: 45,
+                    hachureGap: 5.5,
+                    fillWeight: 1.3,
+                    stroke: '#b45309',
+                    strokeWidth: 1.3,
+                    roughness: 1.1,
+                    seed: seedBase + idx * 29 + 5
+                  });
+                  rE.style.opacity = '0.82';
+                  grpE.appendChild(rE);
+                }
+                const hitE = addEl(grpE, 'rect', {
+                  x: xExpo - 2,
+                  y: Math.min(yExpo, innerH - 4),
+                  width: subBarW + 4,
+                  height: Math.max(8, hExpo + 4),
+                  fill: 'transparent'
+                });
+                hitE.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#d97706', `Exportación (${d.anio})`,
+                    `${fmtBase(d.exportacionTn)} Tn`,
+                    `Exportación/Producción: ${d.pctExpoProd.toFixed(1).replace('.', ',')}%`
+                  );
+                });
+                hitE.addEventListener('mouseout', ocultarTooltip);
+              }
+            });
+
+            if (ptsPct.length > 1) {
+              const gPct = addEl(g, 'g', { style: 'cursor:pointer;' });
+              if (rc) {
+                const pathPct = rc.linearPath(ptsPct, {
+                  stroke: '#6d4c9f',
+                  strokeWidth: 3.1,
+                  roughness: 1.3,
+                  bowing: 1.0,
+                  seed: seedBase + 150
+                });
+                gPct.appendChild(pathPct);
+              }
+              ptsPct.forEach((pt, idx) => {
+                const item = seriesValidas[idx];
+                const hitPct = addEl(gPct, 'circle', {
+                  cx: pt[0],
+                  cy: pt[1],
+                  r: 7,
+                  fill: 'transparent'
+                });
+                if (rc) {
+                  const visPct = rc.circle(pt[0], pt[1], 5.5, {
+                    fill: '#ffffff',
+                    fillStyle: 'solid',
+                    stroke: '#6d4c9f',
+                    strokeWidth: 1.8,
+                    roughness: 0.7,
+                    seed: seedBase + 260 + idx
+                  });
+                  visPct.style.pointerEvents = 'none';
+                  gPct.appendChild(visPct);
+                }
+                hitPct.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#6d4c9f', `Exportación/Producción (${item.anio})`,
+                    `${item.pctExpoProd.toFixed(1).replace('.', ',')}%`,
+                    `Expo: ${fmtBase(item.exportacionTn)} Tn · Prod: ${fmtBase(item.produccionTn)} Tn`
+                  );
+                });
+                hitPct.addEventListener('mouseout', ocultarTooltip);
+              });
+            }
+
+            if (timeline) timeline.update();
+
+            const ini = seriesValidas[0];
+            const fin = seriesValidas[seriesValidas.length - 1];
+            analysisBox.innerHTML = `
+              <strong>Análisis (${ini.anio}–${fin.anio}):</strong> Exportación varió <strong>${fmtVarPct(ini.exportacionTn, fin.exportacionTn)}</strong> (${fmtBase(ini.exportacionTn)} Tn a ${fmtBase(fin.exportacionTn)} Tn) frente a una producción de <strong>${fmtBase(fin.produccionTn)} Tn</strong> en ${fin.anio}. La relación Exportación/Producción pasó de <strong>${ini.pctExpoProd.toFixed(1).replace('.', ',')}%</strong> a <strong>${fin.pctExpoProd.toFixed(1).replace('.', ',')}%</strong>.
+            `;
+          }
+
+          dibujar();
+          const ro = new ResizeObserver(() => dibujar());
+          ro.observe(canvasBox);
+          cleanupResize.push(() => ro.disconnect());
+        }
+
+        function renderConsumoPorcinoRough({ contenedor, datos, seedBase = 910 }) {
+          const allSeries = (datos || []).filter(d => d.consumo > 0 || d.consumoPerCapita > 0);
+          const block = document.createElement('div');
+          block.className = 'gan-block';
+          contenedor.appendChild(block);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'gan-chart-title';
+          h2.textContent = 'CONSUMO PORCINO';
+          block.appendChild(h2);
+
+          const p = document.createElement('p');
+          p.className = 'gan-chart-sub';
+          p.textContent = 'Barras: Consumo en Tn (toneladas, eje derecho) · Línea: Consumo per capita en Kg por Habitantes (1 decimal, eje izquierdo). Ajustá el período con la línea de tiempo inferior.';
+          block.appendChild(p);
+
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'gan-legend-row';
+          legendDiv.innerHTML = `
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch-box" style="background:#60a5fa;opacity:0.8;"></span><span>Consumo — Tn (eje derecho)</span></span>
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch" style="background:#d94e41;"></span><span>Consumo per capita — Kg por Habitantes (eje izquierdo)</span></span>
+          `;
+          block.appendChild(legendDiv);
+
+          const canvasBox = document.createElement('div');
+          canvasBox.className = 'gan-canvas-box';
+          block.appendChild(canvasBox);
+
+          let timeline = null;
+          let rango = [0, Math.max(0, allSeries.length - 1)];
+          if (allSeries.length > 0) {
+            timeline = crearTimelineFiltroBovino(
+              block,
+              allSeries,
+              (i0, i1) => { rango = [i0, i1]; dibujar(); },
+              (arr) => [
+                { color: '#2563eb', vals: arr.map(d => d.consumo) },
+                { color: '#d94e41', vals: arr.map(d => d.consumoPerCapita) }
+              ]
+            );
+          }
+
+          const analysisBox = document.createElement('div');
+          analysisBox.className = 'gan-analysis-box';
+          block.appendChild(analysisBox);
+
+          function dibujar() {
+            const seriesValidas = allSeries.slice(rango[0], rango[1] + 1);
+            if (!seriesValidas.length) {
+              canvasBox.innerHTML = '<div class="gan-empty">No hay datos de consumo porcino disponibles en Expo Porcina.csv.</div>';
+              analysisBox.innerHTML = '<strong>Análisis:</strong> Sin datos de consumo porcino para mostrar.';
+              return;
+            }
+
+            const W = 1100;
+            const H = 500;
+            const pad = { top: 34, right: 95, bottom: 52, left: 104 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+
+            const { svg, rc } = crearSvgRough(canvasBox, W, H);
+            const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+
+            const maxLine = Math.max(1, ...seriesValidas.map(d => d.consumoPerCapita));
+            const maxBar = Math.max(1, ...seriesValidas.map(d => d.consumo));
+            const stepW = innerW / seriesValidas.length;
+            const barW = Math.min(64, Math.max(6, stepW * 0.56));
+
+            for (let t = 0; t <= 5; t++) {
+              const yT = innerH - (t / 5) * innerH;
+              addEl(g, 'line', {
+                x1: 0, x2: innerW, y1: yT, y2: yT,
+                stroke: '#e5e7eb', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+              });
+              const vIzq = (maxLine * 1.12 * t) / 5;
+              const lblIzq = addEl(g, 'text', {
+                x: -10,
+                y: yT + 4,
+                'text-anchor': 'end',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#991b1b'
+              });
+              lblIzq.textContent = `${fmtUnDecimal(vIzq)} Kg por Hab`;
+
+              const vDer = (maxBar * 1.12 * t) / 5;
+              const lblDer = addEl(g, 'text', {
+                x: innerW + 10,
+                y: yT + 4,
+                'text-anchor': 'start',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#1e40af'
+              });
+              lblDer.textContent = `${fmtEntero(vDer)} Tn`;
+            }
+
+            addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+              stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: seedBase + 1
+            }));
+            addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+              stroke: '#b91c1c', strokeWidth: 2, roughness: 1.2, seed: seedBase + 2
+            }));
+            addRoughShape(g, rc, (r) => r.line(innerW, 0, innerW, innerH, {
+              stroke: '#1e40af', strokeWidth: 2, roughness: 1.2, seed: seedBase + 3
+            }));
+            const lblCabIzq = addEl(g, 'text', {
+              x: -10, y: -12,
+              'text-anchor': 'end',
+              'font-family': "'Patrick Hand', cursive",
+              'font-size': 13.5,
+              'font-weight': 700,
+              fill: '#991b1b'
+            });
+            lblCabIzq.textContent = 'Kg por Hab';
+            const lblCabDer = addEl(g, 'text', {
+              x: innerW + 10, y: -12,
+              'text-anchor': 'start',
+              'font-family': "'Patrick Hand', cursive",
+              'font-size': 13.5,
+              'font-weight': 700,
+              fill: '#1e40af'
+            });
+            lblCabDer.textContent = 'Tn';
+
+            const pasoX = Math.max(1, Math.ceil(seriesValidas.length / 14));
+            const ptsLinea = [];
+
+            seriesValidas.forEach((d, idx) => {
+              const cx = idx * stepW + stepW / 2;
+              const x0 = cx - barW / 2;
+              const hBar = (d.consumo / (maxBar * 1.12)) * innerH;
+              const yBar = innerH - hBar;
+
+              const yLine = innerH - (d.consumoPerCapita / (maxLine * 1.12)) * innerH;
+              ptsLinea.push([cx, yLine]);
+
+              if (idx % pasoX === 0 || idx === seriesValidas.length - 1) {
+                const txtX = addEl(g, 'text', {
+                  x: cx,
+                  y: innerH + 25,
+                  'text-anchor': 'middle',
+                  'font-family': "'Patrick Hand', cursive",
+                  'font-size': 15,
+                  fill: '#1f2937'
+                });
+                txtX.textContent = String(d.anio);
+              }
+
+              if (d.consumo > 0) {
+                const barGrp = addEl(g, 'g', { style: 'cursor:pointer;' });
+                if (rc) {
+                  const rBar = rc.rectangle(x0, yBar, barW, Math.max(2, hBar), {
+                    fill: '#60a5fa',
+                    fillStyle: 'hachure',
+                    hachureAngle: -45,
+                    hachureGap: 5.5,
+                    fillWeight: 1.3,
+                    stroke: '#1d4ed8',
+                    strokeWidth: 1.4,
+                    roughness: 1.1,
+                    seed: seedBase + idx * 11
+                  });
+                  rBar.style.opacity = '0.78';
+                  barGrp.appendChild(rBar);
+                }
+                const hitBar = addEl(barGrp, 'rect', {
+                  x: x0 - 3,
+                  y: Math.min(yBar, innerH - 4),
+                  width: barW + 6,
+                  height: Math.max(8, hBar + 4),
+                  fill: 'transparent'
+                });
+                hitBar.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#2563eb', `Consumo (${d.anio})`,
+                    `${fmtBase(d.consumo)} Tn`,
+                    `Consumo per capita: ${fmtUnDecimal(d.consumoPerCapita)} Kg por Habitantes`
+                  );
+                });
+                hitBar.addEventListener('mouseout', ocultarTooltip);
+              }
+            });
+
+            if (ptsLinea.length > 1) {
+              const gLine = addEl(g, 'g', { style: 'cursor:pointer;' });
+              if (rc) {
+                const pathR = rc.linearPath(ptsLinea, {
+                  stroke: '#d94e41',
+                  strokeWidth: 3.1,
+                  roughness: 1.3,
+                  bowing: 1.0,
+                  seed: seedBase + 99
+                });
+                gLine.appendChild(pathR);
+              }
+              ptsLinea.forEach((pt, idx) => {
+                const item = seriesValidas[idx];
+                const dot = addEl(gLine, 'circle', {
+                  cx: pt[0],
+                  cy: pt[1],
+                  r: 7,
+                  fill: 'transparent'
+                });
+                if (rc) {
+                  const visDot = rc.circle(pt[0], pt[1], 5.5, {
+                    fill: '#ffffff',
+                    fillStyle: 'solid',
+                    stroke: '#d94e41',
+                    strokeWidth: 1.8,
+                    roughness: 0.7,
+                    seed: seedBase + 200 + idx
+                  });
+                  visDot.style.pointerEvents = 'none';
+                  gLine.appendChild(visDot);
+                }
+                dot.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#d94e41', `Consumo per capita (${item.anio})`,
+                    `${fmtUnDecimal(item.consumoPerCapita)} Kg por Habitantes`,
+                    `Consumo: ${fmtBase(item.consumo)} Tn`
+                  );
+                });
+                dot.addEventListener('mouseout', ocultarTooltip);
+              });
+            }
+
+            if (timeline) timeline.update();
+
+            const ini = seriesValidas[0];
+            const fin = seriesValidas[seriesValidas.length - 1];
+            analysisBox.innerHTML = `
+              <strong>Análisis (${ini.anio}–${fin.anio}):</strong> Consumo de <strong>${fmtBase(ini.consumo)} Tn</strong> en ${ini.anio} a <strong>${fmtBase(fin.consumo)} Tn</strong> en ${fin.anio} (<strong>${fmtVarPct(ini.consumo, fin.consumo)}</strong>); consumo per capita de <strong>${fmtUnDecimal(ini.consumoPerCapita)} Kg por Habitantes</strong> a <strong>${fmtUnDecimal(fin.consumoPerCapita)} Kg por Habitantes</strong> (<strong>${fmtVarPct(ini.consumoPerCapita, fin.consumoPerCapita)}</strong>).
+            `;
+          }
+
+          dibujar();
+          const ro = new ResizeObserver(() => dibujar());
+          ro.observe(canvasBox);
+          cleanupResize.push(() => ro.disconnect());
+        }
+
+        function renderComercioExteriorPorcinoRough({ contenedor, datos, seedBase = 980 }) {
+          const allSeries = (datos || []).filter(d => d.produccion > 0 || d.importaciones > 0 || d.exportaciones > 0);
+          const block = document.createElement('div');
+          block.className = 'gan-block';
+          contenedor.appendChild(block);
+
+          const h2 = document.createElement('h2');
+          h2.className = 'gan-chart-title';
+          h2.textContent = 'COMERCIO EXTERIOR PORCINO';
+          block.appendChild(h2);
+
+          const p = document.createElement('p');
+          p.className = 'gan-chart-sub';
+          p.textContent = 'Barras: Producción en Tn (eje derecho) · Líneas: Importaciones y Exportaciones en Tn (eje izquierdo). Ajustá el período con la línea de tiempo inferior.';
+          block.appendChild(p);
+
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'gan-legend-row';
+          legendDiv.innerHTML = `
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch-box" style="background:#34d399;opacity:0.8;"></span><span>Producción — Tn (eje derecho)</span></span>
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch" style="background:#6d4c9f;"></span><span>Importaciones — Tn (eje izquierdo)</span></span>
+            <span class="gan-legend-item" style="cursor:default;"><span class="gan-swatch" style="background:#d97706;"></span><span>Exportaciones — Tn (eje izquierdo)</span></span>
+          `;
+          block.appendChild(legendDiv);
+
+          const canvasBox = document.createElement('div');
+          canvasBox.className = 'gan-canvas-box';
+          block.appendChild(canvasBox);
+
+          let timeline = null;
+          let rango = [0, Math.max(0, allSeries.length - 1)];
+          if (allSeries.length > 0) {
+            timeline = crearTimelineFiltroBovino(
+              block,
+              allSeries,
+              (i0, i1) => { rango = [i0, i1]; dibujar(); },
+              (arr) => [
+                { color: '#059669', vals: arr.map(d => d.produccion) },
+                { color: '#6d4c9f', vals: arr.map(d => d.importaciones) },
+                { color: '#d97706', vals: arr.map(d => d.exportaciones) }
+              ]
+            );
+          }
+
+          const analysisBox = document.createElement('div');
+          analysisBox.className = 'gan-analysis-box';
+          block.appendChild(analysisBox);
+
+          function dibujar() {
+            const seriesValidas = allSeries.slice(rango[0], rango[1] + 1);
+            if (!seriesValidas.length) {
+              canvasBox.innerHTML = '<div class="gan-empty">No hay datos de comercio exterior porcino disponibles en Expo Porcina.csv.</div>';
+              analysisBox.innerHTML = '<strong>Análisis:</strong> Sin datos de comercio exterior porcino para mostrar.';
+              return;
+            }
+
+            const W = 1100;
+            const H = 500;
+            const pad = { top: 34, right: 90, bottom: 52, left: 82 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+
+            const { svg, rc } = crearSvgRough(canvasBox, W, H);
+            const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+
+            const maxLine = Math.max(1, ...seriesValidas.flatMap(d => [d.importaciones, d.exportaciones]));
+            const maxBar = Math.max(1, ...seriesValidas.map(d => d.produccion));
+            const stepW = innerW / seriesValidas.length;
+            const barW = Math.min(64, Math.max(6, stepW * 0.56));
+
+            for (let t = 0; t <= 5; t++) {
+              const yT = innerH - (t / 5) * innerH;
+              addEl(g, 'line', {
+                x1: 0, x2: innerW, y1: yT, y2: yT,
+                stroke: '#e5e7eb', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+              });
+              const vIzq = (maxLine * 1.12 * t) / 5;
+              const lblIzq = addEl(g, 'text', {
+                x: -10,
+                y: yT + 4,
+                'text-anchor': 'end',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#5b21b6'
+              });
+              lblIzq.textContent = `${fmtEntero(vIzq)} Tn`;
+
+              const vDer = (maxBar * 1.12 * t) / 5;
+              const lblDer = addEl(g, 'text', {
+                x: innerW + 10,
+                y: yT + 4,
+                'text-anchor': 'start',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 13.5,
+                fill: '#065f46'
+              });
+              lblDer.textContent = `${fmtEntero(vDer)} Tn`;
+            }
+
+            addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+              stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: seedBase + 1
+            }));
+            addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+              stroke: '#6d4c9f', strokeWidth: 2, roughness: 1.2, seed: seedBase + 2
+            }));
+            addRoughShape(g, rc, (r) => r.line(innerW, 0, innerW, innerH, {
+              stroke: '#047857', strokeWidth: 2, roughness: 1.2, seed: seedBase + 3
+            }));
+
+            const pasoX = Math.max(1, Math.ceil(seriesValidas.length / 14));
+            const ptsImp = [];
+            const ptsExp = [];
+
+            seriesValidas.forEach((d, idx) => {
+              const cx = idx * stepW + stepW / 2;
+              const x0 = cx - barW / 2;
+              const hBar = (d.produccion / (maxBar * 1.12)) * innerH;
+              const yBar = innerH - hBar;
+
+              const yImp = innerH - (d.importaciones / (maxLine * 1.12)) * innerH;
+              const yExp = innerH - (d.exportaciones / (maxLine * 1.12)) * innerH;
+              ptsImp.push([cx, yImp]);
+              ptsExp.push([cx, yExp]);
+
+              if (idx % pasoX === 0 || idx === seriesValidas.length - 1) {
+                const txtX = addEl(g, 'text', {
+                  x: cx,
+                  y: innerH + 25,
+                  'text-anchor': 'middle',
+                  'font-family': "'Patrick Hand', cursive",
+                  'font-size': 15,
+                  fill: '#1f2937'
+                });
+                txtX.textContent = String(d.anio);
+              }
+
+              if (d.produccion > 0) {
+                const grpP = addEl(g, 'g', { style: 'cursor:pointer;' });
+                if (rc) {
+                  const rP = rc.rectangle(x0, yBar, barW, Math.max(2, hBar), {
+                    fill: '#34d399',
+                    fillStyle: 'hachure',
+                    hachureAngle: -45,
+                    hachureGap: 5.5,
+                    fillWeight: 1.3,
+                    stroke: '#047857',
+                    strokeWidth: 1.3,
+                    roughness: 1.1,
+                    seed: seedBase + idx * 17
+                  });
+                  rP.style.opacity = '0.78';
+                  grpP.appendChild(rP);
+                }
+                const hitP = addEl(grpP, 'rect', {
+                  x: x0 - 3,
+                  y: Math.min(yBar, innerH - 4),
+                  width: barW + 6,
+                  height: Math.max(8, hBar + 4),
+                  fill: 'transparent'
+                });
+                hitP.addEventListener('mousemove', (ev) => {
+                  mostrarTooltip(
+                    ev, '#059669', `Producción (${d.anio})`,
+                    `${fmtBase(d.produccion)} Tn`,
+                    `Importaciones: ${fmtBase(d.importaciones)} Tn · Exportaciones: ${fmtBase(d.exportaciones)} Tn`
+                  );
+                });
+                hitP.addEventListener('mouseout', ocultarTooltip);
+              }
+            });
+
+            function dibujarLineaSerie(ptsArr, colorHex, etiquetaSerie, seedOffset) {
+              if (ptsArr.length <= 1) return;
+              const gL = addEl(g, 'g', { style: 'cursor:pointer;' });
+              if (rc) {
+                const pathL = rc.linearPath(ptsArr, {
+                  stroke: colorHex,
+                  strokeWidth: 3.1,
+                  roughness: 1.3,
+                  bowing: 1.0,
+                  seed: seedBase + seedOffset
+                });
+                gL.appendChild(pathL);
+              }
+              ptsArr.forEach((pt, idx) => {
+                const item = seriesValidas[idx];
+                const hitL = addEl(gL, 'circle', {
+                  cx: pt[0],
+                  cy: pt[1],
+                  r: 7,
+                  fill: 'transparent'
+                });
+                if (rc) {
+                  const visL = rc.circle(pt[0], pt[1], 5.5, {
+                    fill: '#ffffff',
+                    fillStyle: 'solid',
+                    stroke: colorHex,
+                    strokeWidth: 1.8,
+                    roughness: 0.7,
+                    seed: seedBase + seedOffset + 80 + idx
+                  });
+                  visL.style.pointerEvents = 'none';
+                  gL.appendChild(visL);
+                }
+                hitL.addEventListener('mousemove', (ev) => {
+                  const valActual = etiquetaSerie === 'Importaciones' ? item.importaciones : item.exportaciones;
+                  mostrarTooltip(
+                    ev, colorHex, `${etiquetaSerie} (${item.anio})`,
+                    `${fmtBase(valActual)} Tn`,
+                    `Producción: ${fmtBase(item.produccion)} Tn`
+                  );
+                });
+                hitL.addEventListener('mouseout', ocultarTooltip);
+              });
+            }
+
+            dibujarLineaSerie(ptsImp, '#6d4c9f', 'Importaciones', 150);
+            dibujarLineaSerie(ptsExp, '#d97706', 'Exportaciones', 260);
+
+            if (timeline) timeline.update();
+
+            const ini = seriesValidas[0];
+            const fin = seriesValidas[seriesValidas.length - 1];
+            analysisBox.innerHTML = `
+              <strong>Análisis (${ini.anio}–${fin.anio}):</strong> Producción de <strong>${fmtBase(ini.produccion)} Tn</strong> a <strong>${fmtBase(fin.produccion)} Tn</strong> (<strong>${fmtVarPct(ini.produccion, fin.produccion)}</strong>); Importaciones de <strong>${fmtBase(ini.importaciones)} Tn</strong> a <strong>${fmtBase(fin.importaciones)} Tn</strong> (<strong>${fmtVarPct(ini.importaciones, fin.importaciones)}</strong>); Exportaciones de <strong>${fmtBase(ini.exportaciones)} Tn</strong> a <strong>${fmtBase(fin.exportaciones)} Tn</strong> (<strong>${fmtVarPct(ini.exportaciones, fin.exportaciones)}</strong>).
+            `;
+          }
+
+          dibujar();
+          const ro = new ResizeObserver(() => dibujar());
+          ro.observe(canvasBox);
+          cleanupResize.push(() => ro.disconnect());
+        }
+
+        async function mostrarSubtema(nombre) {
+          subtemaActivo = nombre;
+          syncBarraFija();
+          ocultarTooltip();
+          cleanupResize.forEach(fn => fn());
+          cleanupResize = [];
+          listenersEstado.length = 0;
+
+          document.querySelectorAll('#moduloGanaderiaRough .gan-subtemas-bar .gan-pill-btn').forEach(b => {
+            b.classList.toggle('activo', b.getAttribute('data-subtema') === nombre);
+          });
+
+          contSubtema.innerHTML = '<div class="gan-empty">Cargando gráficos Rough.js...</div>';
+
+          try {
+            if (nombre === 'OVINO') {
+              await loadOvino();
+              contSubtema.innerHTML = '';
+              renderLineaRough({
+                contenedor: contSubtema,
+                titulo: 'Stock Ovino (por unidad)',
+                subtitulo: 'Unidades — Patagonia (5 provincias), País o Todas las provincias. Ajustá el período con la línea de tiempo inferior.',
+                unidadEtiqueta: 'unidades',
+                filas: cache.stockOvino,
+                mostrarAmbitoPatagonia: true,
+                mostrarBolitas: false,
+                modoEnteroSinUnidad: true,
+                mostrarPctEnTooltip: false,
+                conLineaTiempo: true,
+                mostrarValores: true,
+                espaciadoEjeX: 'amplio',
+                seedBase: 100
+              });
+              renderLineaRough({
+                contenedor: contSubtema,
+                titulo: 'Faenas Ovinas (por cabeza)',
+                subtitulo: 'Cabezas — Evolución por provincia o Patagonia. Hacé clic en una línea o leyenda para resaltarla.',
+                unidadEtiqueta: 'cabezas',
+                filas: cache.faenasOvino,
+                mostrarAmbitoPatagonia: true,
+                mostrarBolitas: true,
+                modoEnteroSinUnidad: false,
+                mostrarPctEnTooltip: true,
+                conLineaTiempo: false,
+                mostrarValores: true,
+                seedBase: 250
+              });
+              renderBarrasApiladasRough({
+                contenedor: contSubtema,
+                titulo: 'Distribución de Existencias Ovinas por Categoría (en unidades)',
+                subtitulo: 'Unidades — Composición por categoría con valores y totales.',
+                unidadEtiqueta: 'unidades',
+                filas: cache.tipoOvino,
+                excluirTipos: ['TOTAL OVINOS'],
+                seedBase: 400
+              });
+            } else if (nombre === 'BOVINO') {
+              await loadBovino();
+              contSubtema.innerHTML = '';
+              renderConsumoCombinadoRough({
+                contenedor: contSubtema,
+                datos: cache.bovinoDetallado,
+                seedBase: 610
+              });
+              renderProdExpoPorcentajeRough({
+                contenedor: contSubtema,
+                datos: cache.bovinoDetallado,
+                seedBase: 680
+              });
+              renderLineaRough({
+                contenedor: contSubtema,
+                titulo: 'Faenas Bovinas (por cabeza)',
+                subtitulo: 'Cabezas — Evolución por provincia o Patagonia.',
+                unidadEtiqueta: 'cabezas',
+                filas: cache.faenasBovino,
+                mostrarAmbitoPatagonia: true,
+                mostrarBolitas: true,
+                modoEnteroSinUnidad: false,
+                mostrarPctEnTooltip: true,
+                conLineaTiempo: false,
+                conFiltroLocal: true,
+                mostrarValores: true,
+                seedBase: 750
+              });
+            } else if (nombre === 'PORCINO') {
+              await loadPorcino();
+              contSubtema.innerHTML = '';
+              renderConsumoPorcinoRough({
+                contenedor: contSubtema,
+                datos: cache.porcinoDetallado,
+                seedBase: 910
+              });
+              renderComercioExteriorPorcinoRough({
+                contenedor: contSubtema,
+                datos: cache.porcinoDetallado,
+                seedBase: 980
+              });
+              renderLineaRough({
+                contenedor: contSubtema,
+                titulo: 'Faenas Porcinas (por cabeza)',
+                subtitulo: 'Cabezas — Evolución por provincia o Patagonia.',
+                unidadEtiqueta: 'cabezas',
+                filas: cache.faenasPorcino,
+                mostrarAmbitoPatagonia: true,
+                mostrarBolitas: true,
+                modoEnteroSinUnidad: false,
+                mostrarPctEnTooltip: true,
+                conLineaTiempo: false,
+                mostrarValores: true,
+                seedBase: 1050
+              });
+              renderBarrasApiladasRough({
+                contenedor: contSubtema,
+                titulo: 'Stock Porcino por Categoría (en unidades)',
+                subtitulo: 'Unidades — Composición del stock porcino con valores y totales.',
+                unidadEtiqueta: 'unidades',
+                filas: cache.stockPorcino,
+                excluirTipos: [],
+                seedBase: 1200
+              });
+            }
+          } catch (err) {
+            contSubtema.innerHTML = `<div class="gan-empty">Error al cargar ${nombre}: ${err.message}. Revisá la carpeta Datos/Ganaderia/ en tu servidor local.</div>`;
+          }
+        }
+
+        document.querySelectorAll('#moduloGanaderiaRough .gan-subtemas-bar .gan-pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            mostrarSubtema(btn.getAttribute('data-subtema'));
+          });
+        });
+
+        syncBarraFija();
+        mostrarSubtema(subtemaActivo);
+      });
+    })();
+  </script>
+</body>
+</html>
