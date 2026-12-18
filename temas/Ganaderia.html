@@ -447,13 +447,24 @@
       }
 
       .gan-sticky-bar {
+        position: static;
         padding: 6px 8px;
         border-radius: 12px;
         gap: 5px;
       }
 
       .gan-sticky-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
         gap: 5px 6px;
+        padding-bottom: 2px;
+      }
+
+      .gan-sticky-row::-webkit-scrollbar {
+        display: none;
       }
 
       .gan-card {
@@ -462,13 +473,15 @@
       }
 
       .gan-pill-btn {
-        padding: 3px 10px;
-        font-size: 13.5px;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 4px 11px;
+        font-size: 14px;
         border-radius: 16px;
       }
 
       .gan-block {
-        scroll-margin-top: 150px;
+        scroll-margin-top: 24px;
       }
 
       .gan-select {
@@ -492,23 +505,19 @@
       }
 
       .gan-legend-row.gan-legend-compacta {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 3px 4px;
-        max-height: 132px;
-        overflow-y: auto;
-        padding: 4px 6px;
-        border: 1px dashed #cbd5e1;
-        border-radius: 10px;
-        background: #fcfbfa;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin: 6px auto 10px auto;
       }
 
-      .gan-legend-row.gan-legend-compacta .gan-legend-item {
-        font-size: 12px;
-        padding: 1px 4px;
+      .gan-legend-select-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        flex-wrap: wrap;
       }
 
       .gan-sticky-label {
@@ -680,7 +689,12 @@
           tooltipEl.style.top = `${y}px`;
         }
 
-        document.addEventListener('click', ocultarTooltip, true);
+        document.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('.serie-interactiva, .gan-canvas-box, .gan-legend-item')) {
+            return;
+          }
+          ocultarTooltip();
+        });
         window.addEventListener('scroll', ocultarTooltip, true);
 
         function norm(s) {
@@ -1418,7 +1432,33 @@
                   });
                   hitLine.addEventListener('click', (ev) => {
                     ev.stopPropagation();
+                    const rectSvg = svg.getBoundingClientRect();
+                    const relX = ((ev.clientX - rectSvg.left) / Math.max(1, rectSvg.width)) * W - pad.left;
+                    let bestIdx = 0;
+                    let bestDist = Infinity;
+                    pts.forEach((pt, idx) => {
+                      const dist = Math.abs(pt[0] - relX);
+                      if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+                    });
+                    const dPt = s.valores[bestIdx] || s.valores[0];
+                    let pctTexto = '';
+                    if (mostrarPctEnTooltip) {
+                      const totalAnio = series.reduce((acc, ser) => {
+                        const itemA = ser.valores[bestIdx];
+                        return acc + (itemA ? itemA.valor : 0);
+                      }, 0);
+                      const pctVal = totalAnio > 0 ? ((dPt.valor / totalAnio) * 100).toFixed(1).replace('.', ',') : '100,0';
+                      pctTexto = ` (${pctVal}%)`;
+                    }
+                    const sufUnidad = unidadEtiqueta ? ` ${unidadEtiqueta}` : '';
                     toggleSerie(s.id);
+                    if (serieResaltada === s.id) {
+                      mostrarTooltip(
+                        ev, s.color, s.nombre,
+                        `${fmtVal(dPt.valor)}${sufUnidad}${pctTexto}`,
+                        `Año ${dPt.anio} · Tocá afuera para limpiar`
+                      );
+                    }
                   });
                   hitLine.addEventListener('mousemove', (ev) => {
                     if (serieResaltada && serieResaltada !== s.id) {
@@ -1549,21 +1589,61 @@
               }
             });
 
-            legendDiv.classList.toggle('gan-legend-compacta', series.length > 7);
-            series.forEach(s => {
-              const haySel = Boolean(serieResaltada);
-              const esSel = serieResaltada === s.id;
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = `gan-legend-item ${esSel ? 'destacado' : (haySel ? 'atenuado' : '')}`;
-              btn.title = s.nombre;
-              btn.innerHTML = `<span class="gan-swatch" style="background:${s.color};"></span><span>${s.nombre}</span>`;
-              btn.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                toggleSerie(s.id);
+            const usarSelectMovil = series.length > 7 && window.innerWidth <= 640;
+            legendDiv.classList.toggle('gan-legend-compacta', usarSelectMovil);
+            if (usarSelectMovil) {
+              const wrapSel = document.createElement('div');
+              wrapSel.className = 'gan-legend-select-wrap';
+              const sel = document.createElement('select');
+              sel.className = 'gan-select';
+              const optAll = document.createElement('option');
+              optAll.value = '';
+              optAll.textContent = 'Resaltar provincia (todas)';
+              sel.appendChild(optAll);
+              series.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = s.nombre;
+                if (serieResaltada === s.id) opt.selected = true;
+                sel.appendChild(opt);
               });
-              legendDiv.appendChild(btn);
-            });
+              sel.addEventListener('change', (ev) => {
+                ev.stopPropagation();
+                serieResaltada = sel.value || null;
+                ocultarTooltip();
+                dibujar();
+              });
+              wrapSel.appendChild(sel);
+              if (serieResaltada) {
+                const btnClear = document.createElement('button');
+                btnClear.type = 'button';
+                btnClear.className = 'gan-pill-btn';
+                btnClear.textContent = '× Limpiar';
+                btnClear.addEventListener('click', (ev) => {
+                  ev.stopPropagation();
+                  serieResaltada = null;
+                  ocultarTooltip();
+                  dibujar();
+                });
+                wrapSel.appendChild(btnClear);
+              }
+              legendDiv.appendChild(wrapSel);
+            } else {
+              series.forEach(s => {
+                const haySel = Boolean(serieResaltada);
+                const esSel = serieResaltada === s.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `gan-legend-item ${esSel ? 'destacado' : (haySel ? 'atenuado' : '')}`;
+                btn.title = s.nombre;
+                btn.innerHTML = `<span class="gan-swatch" style="background:${s.color};"></span><span>${s.nombre}</span>`;
+                btn.addEventListener('click', (ev) => {
+                  ev.stopPropagation();
+                  toggleSerie(s.id);
+                });
+                legendDiv.appendChild(btn);
+              });
+            }
 
             actualizarMiniTimeline(aniosTotales, seriesCompletas);
             actualizarAnalisis(series, anios);
