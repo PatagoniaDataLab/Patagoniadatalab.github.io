@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatagoniaDataLab — Robos y Hurtos de Vehículos (Rough.js)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+  <style>
+    .rob-rough-wrap,
+    .rob-rough-wrap *,
+    .rob-rough-wrap *::before,
+    .rob-rough-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    .rob-rough-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 10px 32px 10px;
+      background-color: #fdfbf7;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: #1f2937;
+      width: 100%;
+    }
+
+    /* Barra superior fija */
+    .rob-sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      width: 100%;
+      max-width: 1280px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(6px);
+      border: 2px solid #222222;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rob-sticky-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      width: 100%;
+    }
+
+    .rob-sticky-divider {
+      width: 100%;
+      max-width: 1200px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .rob-sticky-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: #374151;
+      margin-right: 2px;
+    }
+
+    .rob-card {
+      background: #ffffff;
+      padding: 16px 18px 24px 18px;
+      border-radius: 18px;
+      border: 2px solid #222222;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+      max-width: 1280px;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .rob-pill-btn {
+      border: 1.5px solid #2d3436;
+      background: #fffdfa;
+      color: #2d3436;
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rob-pill-btn:hover {
+      background: #eef2f6;
+      transform: translateY(-1px);
+    }
+
+    .rob-pill-btn.activo {
+      background: #3b6e6c;
+      border-color: #2d3436;
+      color: #ffffff;
+    }
+
+    .rob-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      border: 1.5px solid #2d3436;
+      background-color: #fffdfa;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d3436' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      color: #1f2937;
+      border-radius: 20px;
+      padding: 5px 38px 5px 16px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.15s ease;
+      max-width: min(320px, 100%);
+      text-align: center;
+    }
+
+    .rob-select:hover {
+      background-color: #eef2f6;
+      border-color: #3b6e6c;
+      transform: translateY(-1px);
+    }
+
+    .rob-select:focus {
+      outline: none;
+      border-color: #3b6e6c;
+      box-shadow: 0 0 0 3px rgba(59, 110, 108, 0.2);
+    }
+
+    .rob-block {
+      margin-top: 8px;
+      padding-top: 6px;
+      scroll-margin-top: 120px;
+    }
+
+    .rob-chart-title {
+      margin: 0 0 4px 0;
+      font-size: clamp(22px, 2.6vw, 29px);
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .rob-chart-sub {
+      margin: 0 0 10px 0;
+      font-size: clamp(15.5px, 1.7vw, 18px);
+      color: #374151;
+    }
+
+    .rob-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 12px;
+      margin: 6px auto 12px auto;
+      max-width: 1220px;
+      font-size: 15.5px;
+    }
+
+    .rob-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 10px;
+      color: #1f2937;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .rob-swatch-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1.5px solid #1f2937;
+    }
+
+    /* Layout lado a lado: Columnas apiladas + Donut */
+    .rob-charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .rob-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .rob-panel-title {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .rob-canvas-box {
+      width: 100%;
+      flex: 1 1 auto;
+      position: relative;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rob-canvas-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .rob-donut-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px 28px;
+      padding: 6px 10px;
+    }
+
+    .rob-donut-body .rob-canvas-box {
+      flex: 0 0 auto;
+      width: min(390px, 100%);
+    }
+
+    .rob-donut-legend {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 5px;
+      font-size: 15px;
+      min-width: 220px;
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .rob-analysis-box {
+      width: 100%;
+      max-width: 1240px;
+      margin: 12px auto 0 auto;
+      padding: 11px 16px;
+      border: 1.5px dashed #9ca3af;
+      border-radius: 14px;
+      background: #fcfbfa;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #1f2937;
+    }
+
+    .rob-analysis-box strong {
+      color: #111827;
+    }
+
+    .rob-empty {
+      padding: 24px 16px;
+      border: 2px dashed #9ca3af;
+      border-radius: 14px;
+      background: #f9fafb;
+      font-size: 17.5px;
+      color: #374151;
+      width: 100%;
+    }
+
+    .rob-filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #robTooltipRough {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid #222222;
+      border-left: 7px solid #3b6e6c;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      padding: 8px 12px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      line-height: 1.25;
+      max-width: min(350px, calc(100vw - 20px));
+      text-align: left;
+    }
+
+    @media (max-width: 960px) {
+      .rob-charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .rob-rough-wrap {
+        padding: 8px 6px 24px 6px;
+        gap: 10px;
+      }
+
+      .rob-sticky-bar {
+        position: sticky;
+        top: 0;
+        padding: 8px;
+        border-radius: 12px;
+        gap: 6px;
+      }
+
+      .rob-card {
+        padding: 10px 8px 16px 8px;
+        border-radius: 14px;
+      }
+
+      .rob-pill-btn {
+        padding: 4px 11px;
+        font-size: 14px;
+        border-radius: 16px;
+      }
+
+      .rob-select {
+        font-size: 15px;
+        padding: 5px 34px 5px 12px;
+      }
+
+      .rob-analysis-box {
+        padding: 9px 12px;
+        font-size: 15px;
+      }
+
+      .rob-sticky-label {
+        font-size: 14.5px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .rob-sticky-bar {
+        position: static; /* Evita que la barra fija tape los gráficos en pantallas chicas */
+        padding: 8px 10px;
+        border-radius: 12px;
+        gap: 8px;
+      }
+
+      .rob-sticky-row {
+        gap: 6px;
+      }
+
+      .rob-select {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      /* Permite deslizar el gráfico de barras con el dedo sin achicar las etiquetas */
+      #robCanvasBox {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+        padding-bottom: 6px;
+      }
+
+      #robCanvasBox svg {
+        min-width: 680px;
+        height: auto;
+      }
+
+      /* Donut arriba y leyenda abajo en columna */
+      .rob-donut-body {
+        flex-direction: column;
+        gap: 12px;
+        padding: 4px 0;
+      }
+
+      .rob-donut-body .rob-canvas-box {
+        width: min(290px, 100%);
+      }
+
+      .rob-donut-legend {
+        min-width: 0;
+        width: 100%;
+        align-items: flex-start;
+        padding: 0 6px;
+        font-size: 14px;
+      }
+
+      .rob-panel {
+        padding: 8px 6px;
+      }
+
+      #robTooltipRough {
+        font-size: 14.5px;
+        max-width: calc(100vw - 24px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="robTooltipRough"></div>
+
+  <div class="rob-rough-wrap" id="moduloRobosRough">
+    <!-- Barra superior fija con Ámbito, Provincias Patagonia / Todas, Año y Top N -->
+    <div class="rob-sticky-bar" id="robBarraFija" aria-label="Filtros de Robos y Hurtos de Vehículos">
+      <div class="rob-sticky-row">
+        <span class="rob-sticky-label">Ámbito:</span>
+        <button type="button" class="rob-pill-btn activo" data-ambito="PAIS">País</button>
+        <button type="button" class="rob-pill-btn" data-ambito="PATAGONIA">Patagonia</button>
+
+        <div class="rob-filter-group">
+          <span class="rob-sticky-label">Año:</span>
+          <select id="robFiltroAnio" class="rob-select" aria-label="Filtrar por año"></select>
+        </div>
+
+
+      </div>
+
+      <div class="rob-sticky-divider" id="robPatagoniaDivider" style="display:none;"></div>
+      <div class="rob-sticky-row" id="robPatagoniaRow" style="display:none;">
+        <span class="rob-sticky-label">Provincias Patagonia:</span>
+        <button type="button" class="rob-pill-btn" data-prov-pat="Tierra del Fuego">Tierra del Fuego</button>
+        <button type="button" class="rob-pill-btn" data-prov-pat="Santa Cruz">Santa Cruz</button>
+        <button type="button" class="rob-pill-btn" data-prov-pat="Chubut">Chubut</button>
+        <button type="button" class="rob-pill-btn" data-prov-pat="Neuquén">Neuquén</button>
+        <button type="button" class="rob-pill-btn" data-prov-pat="Río Negro">Río Negro</button>
+      </div>
+
+      <div class="rob-sticky-divider" id="robTodasDivider" style="display:none;"></div>
+      <div class="rob-sticky-row" id="robTodasRow" style="display:none;">
+        <span class="rob-sticky-label">Provincia (País):</span>
+        <select id="robFiltroProvincia" class="rob-select" aria-label="Filtrar por provincia">
+          <option value="">Todas las provincias</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="rob-card" id="robMainCard">
+      <div class="rob-block">
+        <h2 class="rob-chart-title">Robos y Hurtos de Vehículos por Marca y Modelo</h2>
+        <p class="rob-chart-sub" id="robSubtitulo">Cargando datos de ROBOS y HURTOS.csv…</p>
+
+        <div class="rob-charts-grid">
+          <div class="rob-panel">
+            <h3 class="rob-panel-title">Top 4 modelos por marca + Otros</h3>
+            <div class="rob-canvas-box" id="robCanvasBox">
+              <div class="rob-empty">Cargando datos y preparando gráfico apilado Rough.js…</div>
+            </div>
+          </div>
+
+          <div class="rob-panel">
+            <h3 class="rob-panel-title">Participación porcentual por marca</h3>
+            <div class="rob-donut-body">
+              <div class="rob-canvas-box" id="robDonutBox">
+                <div class="rob-empty">Cargando donut…</div>
+              </div>
+              <div class="rob-donut-legend" id="robDonutLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rob-analysis-box" id="robAnalysisBox">
+          <strong>Análisis:</strong> Cargando información…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function asegurarRough(next) {
+        if (window.rough && typeof window.rough.svg === 'function') {
+          next();
+          return;
+        }
+        const urls = [
+          'https://unpkg.com/roughjs@latest/bundled/rough.js',
+          'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js'
+        ];
+        let i = 0;
+        function tryUrl() {
+          if (i >= urls.length) { next(); return; }
+          const s = document.createElement('script');
+          s.src = urls[i++];
+          s.onload = next;
+          s.onerror = tryUrl;
+          document.head.appendChild(s);
+        }
+        tryUrl();
+      }
+
+      asegurarRough(function initRobos() {
+        const PATAGONIA_5 = [
+          { key: 'tierra del fuego', label: 'Tierra del Fuego' },
+          { key: 'santa cruz', label: 'Santa Cruz' },
+          { key: 'chubut', label: 'Chubut' },
+          { key: 'neuquen', label: 'Neuquén' },
+          { key: 'rio negro', label: 'Río Negro' }
+        ];
+
+        // 1° modelo, 2° modelo, 3° modelo, OTROS
+        const PALETA_MODELOS = ['#60a5fa', '#34d399', '#fbbf24', '#a78bfa', '#cbd5e1'];
+
+        const PALETA_DONUT = [
+          '#3b6e6c', '#60a5fa', '#f59e0b', '#f87171', '#a78bfa',
+          '#34d399', '#f472b6', '#22d3ee', '#fb923c', '#818cf8',
+          '#a3e635', '#e879f9', '#38bdf8', '#facc15', '#94a3b8'
+        ];
+
+        const MAPA_MARCAS = {
+          "*": "SIN ESPECIFICAR",
+          "--": "",
+          "-011-AUDI": "AUDI",
+          "-024- CHEVROLET": "CHEVROLET",
+          "-024-CHEVROLET": "CHEVROLET",
+          "-032-DAIHATSU": "DAIHATSU",
+          "-044- FIAT": "FIAT",
+          "-044-FIAT": "FIAT",
+          "-047- FORD": "FORD",
+          "-047-FORD": "FORD",
+          "-058-HYUNDAI": "HYUNDAI",
+          "-072-KIA": "KIA",
+          "-092-MERCEDES BENZ": "MERCEDES-BENZ",
+          "-102-NISSAN": "NISSAN",
+          "-104-PEUGEOT": "PEUGEOT",
+          "-112- RENAULT": "RENAULT",
+          "-112-RENAULT": "RENAULT",
+          "-127- SUZUKI": "SUZUKI",
+          "-127-SUZUKI": "SUZUKI",
+          "-130- TOYOTA": "TOYOTA",
+          "-130-TOYOTA": "TOYOTA",
+          "-136- VOLKSWAGEN": "VOLKSWAGEN",
+          "-136-VOLKSWAGEN": "VOLKSWAGEN",
+          "-VOLKSWAGEN": "VOLKSWAGEN",
+          ".CHEVROLET": "CHEVROLET",
+          ".PEUGEOT": "PEUGEOT",
+          ".TOYOTA": "TOYOTA",
+          "024-CHEVROLET": "CHEVROLET",
+          "044 FIAT": "FIAT",
+          "047-FORD": "FORD",
+          "127 SUZUKI": "SUZUKI",
+          "136 VOLKSWAGEN": "VOLKSWAGEN",
+          "136-VOLKSWAGEN": "VOLKSWAGEN",
+          "19": "SIN ESPECIFICAR",
+          "19  FIAT": "FIAT",
+          "19 - FORD": "FORD",
+          "3-STAR": "STAR",
+          "37 - RENAULT": "RENAULT",
+          "3PEUGEOT": "PEUGEOT",
+          "69 - BONANO": "BONANO",
+          "AST PRA": "AST-PRA",
+          "ASTPRA": "AST-PRA",
+          "B M W": "BMW",
+          "B.M.W.": "BMW",
+          "CARAVAN CARINA": "TOYOTA",
+          "CHEVETTE": "CHEVROLET",
+          "CHEVROELT": "CHEVROLET",
+          "CHEVROET": "CHEVROLET",
+          "CHEVROLET (024)": "CHEVROLET",
+          "CHRYSLER-DODGE": "CHRYSLER",
+          "CITROEN": "CITROËN",
+          "CITRÖEN": "CITROËN",
+          "DAHIATSU": "DAIHATSU",
+          "DANE TRAILERS INC.": "DANE TRAILERS INC",
+          "DELL ORO": "DELL'ORO",
+          "DEUTZ - AGRALE": "DEUTZ-AGRALE",
+          "DEUTZ AGRALE": "DEUTZ-AGRALE",
+          "DUNA W.E. 1.6": "FIAT",
+          "FIAT (028)": "FIAT",
+          "FIAT (044)": "FIAT",
+          "FIAT AUTO ARGENTINA S.A": "FIAT",
+          "FIAT.": "FIAT",
+          "FORD (047)": "FORD",
+          "FORD ARGENTINA S. C. A.": "FORD ARGENTINA S. C. A",
+          "FORD FALCON": "FORD",
+          "G.M.C. CHEVETTE": "CHEVROLET",
+          "GENERAL MOTORS": "CHEVROLET",
+          "GENERAL MOTORS ARGENTINA S. R.  L.": "GENERAL MOTORS ARGENTINA S. R. L",
+          "GMC  CHEVETTE": "CHEVROLET",
+          "GMC CHEVETTE": "CHEVROLET",
+          "JEEP ESTANCIERA": "JEEP",
+          "M. BENZ": "MERCEDES-BENZ",
+          "M.BENZ": "MERCEDES-BENZ",
+          "MARCA   INVALIDA": "SIN ESPECIFICAR",
+          "MERCEDES  BENZ": "MERCEDES-BENZ",
+          "MERCEDES BENZ": "MERCEDES-BENZ",
+          "MERCEDES BENZ.": "MERCEDES-BENZ",
+          "MERCEDES BENZ/NEOBUS": "MERCEDES-BENZ",
+          "NISAN": "NISSAN",
+          "NISSAN (102)": "NISSAN",
+          "NO CONSTA": "SIN ESPECIFICAR",
+          "PEUGEOT (039)": "PEUGEOT",
+          "PEUGET": "PEUGEOT",
+          "PEUGROT": "PEUGEOT",
+          "PRATTI FRUEHAUF": "FRUEHAUF",
+          "PUEGEOT": "PEUGEOT",
+          "RAMBLER IKA": "IKA",
+          "RASTROJERO DIESEL": "IME",
+          "REANULT": "RENAULT",
+          "REANUT": "RENAULT",
+          "RENAULT                      R": "RENAULT R",
+          "RENAULT (033)": "RENAULT",
+          "RENAULT (112)": "RENAULT",
+          "RENAULT.": "RENAULT",
+          "RENAUTL": "RENAULT",
+          "RENUALT": "RENAULT",
+          "RENULT": "RENAULT",
+          "SAAB SCANIA": "SCANIA",
+          "SIN ESPECIFICACION": "SIN ESPECIFICAR",
+          "SIN MARCA": "SIN ESPECIFICAR",
+          "SRENAULT": "RENAULT",
+          "SUZUKI SWIFT  SEDAN NLX": "SUZUKI SWIFT SEDAN NLX",
+          "SUZUKI SWIFT GTI": "SUZUKI",
+          "SUZUKI SWIFT SEDAN GLX": "SUZUKI",
+          "SUZUKI SWIFT SEDAN NL": "SUZUKI",
+          "SUZUKI VITARA": "SUZUKI",
+          "TORINO": "IKA",
+          "TOYATA": "TOYOTA",
+          "TOYOTA (030)": "TOYOTA",
+          "VALIANT III": "CHRYSLER",
+          "VOKLSWAGEN": "VOLKSWAGEN",
+          "VOKSWAGEN": "VOLKSWAGEN",
+          "VOLKDWAGEN": "VOLKSWAGEN",
+          "VOLKSAGEN": "VOLKSWAGEN",
+          "VOLKSWAAGEN": "VOLKSWAGEN",
+          "VOLKSWAFGEN": "VOLKSWAGEN",
+          "VOLKSWAGEN         G": "VOLKSWAGEN G",
+          "VOLKSWAGEN (034)": "VOLKSWAGEN",
+          "VOLKSWAGEN (136)": "VOLKSWAGEN",
+          "VOLKSWAGEN ARGENTINA SA": "VOLKSWAGEN",
+          "VOLKSWAGEN/MARCOPOLO": "VOLKSWAGEN",
+          "VOLKSWAGN": "VOLKSWAGEN",
+          "VOLKSWAGWEN": "VOLKSWAGEN",
+          "VOLKSWGAGEN": "VOLKSWAGEN",
+          "VOLKSWGEN": "VOLKSWAGEN",
+          "VOLKWAGEN": "VOLKSWAGEN",
+          "VOLSKWAGEN": "VOLKSWAGEN",
+          "VOLSWAGEN": "VOLKSWAGEN",
+          "WOLKSWAGEN": "VOLKSWAGEN"
+        };
+
+        const tooltipEl = document.getElementById('robTooltipRough');
+        const selProvincia = document.getElementById('robFiltroProvincia');
+        const selAnio = document.getElementById('robFiltroAnio');
+        const patRow = document.getElementById('robPatagoniaRow');
+        const patDiv = document.getElementById('robPatagoniaDivider');
+        const todasRow = document.getElementById('robTodasRow');
+        const todasDiv = document.getElementById('robTodasDivider');
+        const legendBox = document.getElementById('robLegendBox');
+        const subtituloEl = document.getElementById('robSubtitulo');
+        const canvasBox = document.getElementById('robCanvasBox');
+        const donutBox = document.getElementById('robDonutBox');
+        const donutLegend = document.getElementById('robDonutLegend');
+        const analysisBox = document.getElementById('robAnalysisBox');
+
+        let registros = [];
+        let estado = {
+          ambito: 'PAIS',
+          provPatagonia: null,
+          provinciaTodas: '',
+          anio: '',
+          topN: 15
+        };
+
+        function norm(s) {
+          return String(s || '').trim().replace(/\s+/g, ' ');
+        }
+
+        function normSinAcentos(s) {
+          return norm(s)
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function normalizarMarca(raw) {
+          let s = norm(raw).toUpperCase();
+          if (!s || s === '*' || s === 'S/M' || s === 'S/D' || s === '-' || s === '.') {
+            return 'SIN ESPECIFICAR';
+          }
+          if (MAPA_MARCAS[s]) return MAPA_MARCAS[s];
+          s = s.replace(/\s*\(\d+\)\s*$/, '');
+          s = s.replace(/^[\.\-\s]*\d+[\s\-\/\.]*/, '');
+          s = s.replace(/^[\.\-\s]+/, '');
+          s = s.replace(/^3(?=(PEUGEOT|RENAULT|FORD|FIAT|CHEVROLET|VOLKSWAGEN|TOYOTA)\b)/, '');
+          if (!/^([A-Z]\.){2,}$/.test(s)) s = s.replace(/\.$/, '');
+          s = norm(s);
+          if (MAPA_MARCAS[s]) return MAPA_MARCAS[s];
+          const sinAc = normSinAcentos(s);
+          if (MAPA_MARCAS[sinAc]) return MAPA_MARCAS[sinAc];
+          if (/^(V[O0]?L?[KCS]?[SW]?[A4]?[G]?[AE]?[N]+)(\s+.*)?$/.test(sinAc) && !sinAc.includes('VOLVO')) {
+            if (sinAc.includes('MARCOPOLO') || sinAc.includes('ARGENTINA') || sinAc.length >= 7) return 'VOLKSWAGEN';
+          }
+          if (/^R[E3]?[AN]{1,2}[UÜ]?[L1]?[T7]+$/.test(sinAc)) return 'RENAULT';
+          if (/^CH[E3]?V[R]?[O0]?[L1]?[E3]?[LT7]+$/.test(sinAc)) return 'CHEVROLET';
+          if (/^P[E3]?[UÜ]?[G]?[E3]?[R]?[O0]?[T7]+$/.test(sinAc)) return 'PEUGEOT';
+          if (/^T[O0]?[YA]{1,2}[T7]?[A4]+$/.test(sinAc)) return 'TOYOTA';
+          if (/^CITR[OÖËE]N$/.test(sinAc)) return 'CITROËN';
+          return s;
+        }
+
+        function formatearModelo(marca, modeloRaw) {
+          const m = norm(modeloRaw).toUpperCase() || 'SIN ESPECIFICAR';
+          if (marca === 'RENAULT' && (m === 'NUEVO' || m === 'NUEVO RENAULT')) {
+            return 'NUEVO (sin especificar versión)';
+          }
+          return m;
+        }
+
+        function canonProvincia(p) {
+          const clean = norm(p);
+          const k = normSinAcentos(clean);
+          if (k === 'ciudad autonoma de bs.as.' || k === 'ciudad autonoma de buenos aires' || k === 'caba') {
+            return 'Ciudad Autónoma de Buenos Aires';
+          }
+          return clean;
+        }
+
+        function canonPatagonia(prov) {
+          const k = normSinAcentos(prov);
+          const hallado = PATAGONIA_5.find(p => p.key === k);
+          return hallado ? hallado.label : null;
+        }
+
+        function extraerAnio(fechaRaw) {
+          const m = String(fechaRaw || '').match(/\d{4}/);
+          return m ? m[0] : '';
+        }
+
+        function fmtEntero(val) {
+          return Math.round(val || 0).toLocaleString('es-AR', {
+            maximumFractionDigits: 0
+          });
+        }
+
+        function ocultarTooltip() {
+          if (tooltipEl) tooltipEl.style.display = 'none';
+        }
+
+        function mostrarTooltip(ev, color, titulo, linea1, linea2) {
+          if (!tooltipEl) return;
+          tooltipEl.style.display = 'block';
+          tooltipEl.style.borderLeftColor = color || '#3b6e6c';
+          tooltipEl.innerHTML = `
+            <div style="font-weight:700;font-size:17px;">${titulo}</div>
+            <div style="color:#1b6ca8;font-weight:700;">${linea1}</div>
+            ${linea2 ? `<div style="color:#374151;font-size:14px;margin-top:3px;">${linea2}</div>` : ''}
+          `;
+          const tipW = tooltipEl.offsetWidth || Math.min(310, window.innerWidth - 20);
+          const x = Math.max(10, Math.min(window.innerWidth - tipW - 10, ev.clientX + 14));
+          const y = Math.max(10, ev.clientY - 12);
+          tooltipEl.style.left = `${x}px`;
+          tooltipEl.style.top = `${y}px`;
+        }
+
+        document.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest && (ev.target.closest('#robCanvasBox') || ev.target.closest('#robDonutBox'))) return;
+          ocultarTooltip();
+        });
+        window.addEventListener('scroll', ocultarTooltip, true);
+
+        function parseCSVTexto(txt) {
+          const cleanTxt = String(txt || '').replace(/^\ufeff/, '');
+          if (!cleanTxt.trim()) return [];
+          const firstLine = cleanTxt.slice(0, cleanTxt.indexOf('\n') > 0 ? cleanTxt.indexOf('\n') : 2000);
+          const countSemi = (firstLine.match(/;/g) || []).length;
+          const countComma = (firstLine.match(/,/g) || []).length;
+          const sep = countSemi > countComma ? ';' : ',';
+
+          const lines = cleanTxt.split(/\r?\n/);
+          if (!lines.length) return [];
+
+          function splitRow(line) {
+            if (!line.includes('"')) return line.split(sep);
+            const res = [];
+            let cur = '';
+            let inQ = false;
+            for (let i = 0; i < line.length; i++) {
+              const ch = line[i];
+              if (ch === '"') {
+                if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+                else { inQ = !inQ; }
+              } else if (ch === sep && !inQ) {
+                res.push(cur);
+                cur = '';
+              } else {
+                cur += ch;
+              }
+            }
+            res.push(cur);
+            return res;
+          }
+
+          const headers = splitRow(lines[0]).map(h => normSinAcentos(h.replace(/^\ufeff/, '')));
+          const findIdx = (...names) => {
+            for (const n of names) {
+              const idx = headers.indexOf(n);
+              if (idx >= 0) return idx;
+            }
+            return -1;
+          };
+
+          // Prioriza columnas limpias generadas por el script de Python, con fallback a las originales
+          const idxAnio = findIdx('anio', 'tramite_fecha');
+          const idxProv = findIdx('provincia_limpia', 'registro_seccional_provincia');
+          const idxMarca = findIdx('marca_limpia', 'automotor_marca_descripcion');
+          const idxModelo = findIdx('modelo_limpio', 'automotor_modelo_descripcion');
+          const usaMarcaLimpia = headers.includes('marca_limpia');
+
+          if (idxAnio < 0 || idxProv < 0 || idxMarca < 0) {
+            throw new Error('No se encontraron las columnas requeridas en el CSV.');
+          }
+
+          const out = [];
+          for (let i = 1; i < lines.length; i++) {
+            const line = lines[i];
+            if (!line || !line.trim()) continue;
+            const cols = splitRow(line);
+            const rawFecha = String(cols[idxAnio] || '').trim();
+            const anio = extraerAnio(rawFecha);
+            let mes = 0;
+            const mIso = rawFecha.match(/^\d{4}[-/](\d{1,2})/);
+            const mLat = rawFecha.match(/^\d{1,2}[-/](\d{1,2})[-/]\d{4}/);
+            if (mIso) mes = Math.min(12, Math.max(1, Number(mIso[1])));
+            else if (mLat) mes = Math.min(12, Math.max(1, Number(mLat[2])));
+            const provincia = canonProvincia(cols[idxProv]);
+            const marcaRaw = norm(cols[idxMarca]);
+            const marca = usaMarcaLimpia ? (marcaRaw || 'SIN ESPECIFICAR') : normalizarMarca(marcaRaw);
+            const modeloRaw = idxModelo >= 0 ? cols[idxModelo] : 'SIN ESPECIFICAR';
+            const modelo = formatearModelo(marca, modeloRaw);
+            if (!anio || !provincia || !marca) continue;
+            out.push({ anio, mes, provincia, marca, modelo });
+          }
+          return out;
+        }
+
+        async function cargarCSV() {
+          const nombreArchivo = 'ROBOS y HURTOS.csv';
+          const rutas = [
+            `../Datos/Robos Autos/${nombreArchivo}`,
+            `./Datos/Robos Autos/${nombreArchivo}`,
+            `Datos/Robos Autos/${nombreArchivo}`,
+            `../../Datos/Robos Autos/${nombreArchivo}`,
+            nombreArchivo,
+            `./${nombreArchivo}`,
+            `Datos/Robos/${nombreArchivo}`,
+            `./Datos/Robos/${nombreArchivo}`,
+            `Datos/${nombreArchivo}`,
+            `./Datos/${nombreArchivo}`,
+            `../Datos/${nombreArchivo}`
+          ];
+          for (const ruta of rutas) {
+            try {
+              const resp = await fetch(ruta.split('/').map(p => encodeURIComponent(p)).join('/'));
+              if (!resp.ok) continue;
+              const txt = await resp.text();
+              if (!txt || txt.trim().startsWith('<!doctype') || txt.trim().startsWith('<html')) continue;
+              return parseCSVTexto(txt);
+            } catch (e) {}
+          }
+          throw new Error(`No se encontró "${nombreArchivo}" en tu servidor local.`);
+        }
+
+        function crearSvgRough(containerEl, viewW, viewH) {
+          containerEl.innerHTML = '';
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', `0 0 ${viewW} ${viewH}`);
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+          containerEl.appendChild(svg);
+          const rc = window.rough && typeof window.rough.svg === 'function'
+            ? window.rough.svg(svg)
+            : null;
+          return { svg, rc };
+        }
+
+        function addEl(parent, tag, attrs = {}) {
+          const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          parent.appendChild(el);
+          return el;
+        }
+
+        function addRoughShape(svg, rc, shapeFn) {
+          if (rc) {
+            const node = shapeFn(rc);
+            svg.appendChild(node);
+            return node;
+          }
+          return null;
+        }
+
+        function syncBarra() {
+          document.querySelectorAll('[data-ambito]').forEach(btn => {
+            btn.classList.toggle('activo', btn.getAttribute('data-ambito') === estado.ambito);
+          });
+
+          const esPat = estado.ambito === 'PATAGONIA';
+          const esPais = estado.ambito === 'PAIS';
+
+          patDiv.style.display = esPat ? 'block' : 'none';
+          patRow.style.display = esPat ? 'flex' : 'none';
+          todasDiv.style.display = esPais ? 'block' : 'none';
+          todasRow.style.display = esPais ? 'flex' : 'none';
+
+          document.querySelectorAll('[data-prov-pat]').forEach(btn => {
+            btn.classList.toggle('activo', btn.getAttribute('data-prov-pat') === estado.provPatagonia);
+          });
+        }
+
+        function poblarFiltros() {
+          const provincias = Array.from(new Set(registros.map(r => r.provincia))).sort((a, b) => a.localeCompare(b, 'es'));
+          const anios = Array.from(new Set(registros.map(r => r.anio))).sort((a, b) => a.localeCompare(b));
+
+          selProvincia.innerHTML = '<option value="">Todas las provincias</option>';
+          provincias.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p;
+            opt.textContent = p;
+            selProvincia.appendChild(opt);
+          });
+
+          const aniosDesc = anios
+            .filter(a => Number(a) <= 2026)
+            .sort((a, b) => Number(b) - Number(a));
+          const listaAnios = aniosDesc.length ? aniosDesc : anios.sort((a, b) => b.localeCompare(a));
+          selAnio.innerHTML = '';
+          listaAnios.forEach(a => {
+            const opt = document.createElement('option');
+            opt.value = a;
+            opt.textContent = a;
+            selAnio.appendChild(opt);
+          });
+          estado.anio = listaAnios[0] || '';
+          selAnio.value = estado.anio;
+        }
+
+        function obtenerAmbitoTexto() {
+          if (estado.ambito === 'PATAGONIA') {
+            return estado.provPatagonia ? `Patagonia · ${estado.provPatagonia}` : 'Patagonia (5 provincias)';
+          }
+          if (estado.ambito === 'PAIS') {
+            return estado.provinciaTodas ? `País · ${estado.provinciaTodas}` : 'País (Total)';
+          }
+          return 'País (Total)';
+        }
+
+        function truncarTexto(s, maxLen) {
+          if (!s) return '';
+          return s.length > maxLen ? s.slice(0, maxLen - 1) + '…' : s;
+        }
+
+        function polarToCartesian(cx, cy, r, angleDeg) {
+          const rad = ((angleDeg - 90) * Math.PI) / 180;
+          return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+        }
+
+        function sectorPath(cx, cy, rOuter, rInner, startDeg, endDeg) {
+          const p1 = polarToCartesian(cx, cy, rOuter, endDeg);
+          const p2 = polarToCartesian(cx, cy, rOuter, startDeg);
+          const p3 = polarToCartesian(cx, cy, rInner, startDeg);
+          const p4 = polarToCartesian(cx, cy, rInner, endDeg);
+          const largeArc = endDeg - startDeg > 180 ? 1 : 0;
+          return [
+            `M ${p1.x} ${p1.y}`,
+            `A ${rOuter} ${rOuter} 0 ${largeArc} 0 ${p2.x} ${p2.y}`,
+            `L ${p3.x} ${p3.y}`,
+            `A ${rInner} ${rInner} 0 ${largeArc} 1 ${p4.x} ${p4.y}`,
+            'Z'
+          ].join(' ');
+        }
+
+        function dibujarDonut(ordenadas, totalRegistros, ambTxt, anioTxt) {
+          donutLegend.innerHTML = '';
+          const W = 390;
+          const H = 390;
+          const cx = W / 2;
+          const cy = H / 2;
+          const rOuter = 162;
+          const rInner = 84;
+
+          const { svg, rc } = crearSvgRough(donutBox, W, H);
+          const slices = ordenadas.map((d, i) => ({
+            label: d.marca,
+            value: d.total,
+            color: d.marca === 'Otros' ? '#cbd5e1' : PALETA_DONUT[i % PALETA_DONUT.length],
+            detalleOtros: d.detalleOtros || ''
+          }));
+
+          const baseTotal = slices.reduce((acc, s) => acc + s.value, 0) || 1;
+          let angle = 0;
+
+          slices.forEach((s, idx) => {
+            const sweep = (s.value / baseTotal) * 360;
+            const startDeg = angle;
+            const endDeg = angle + sweep;
+            const pctNum = (s.value / (totalRegistros || 1)) * 100;
+            const pctStr = pctNum.toFixed(1).replace('.', ',');
+
+            const grp = addEl(svg, 'g', { style: 'cursor:pointer;' });
+            const dPath = sectorPath(cx, cy, rOuter, rInner, startDeg, Math.min(endDeg, startDeg + 359.99));
+
+            if (rc) {
+              const rNode = rc.path(dPath, {
+                fill: s.color,
+                fillStyle: 'hachure',
+                hachureAngle: idx % 2 === 0 ? -35 : 35,
+                hachureGap: 6,
+                fillWeight: 1.4,
+                stroke: '#222222',
+                strokeWidth: 1.6,
+                roughness: 1.1,
+                seed: 700 + idx
+              });
+              rNode.style.opacity = '0.88';
+              grp.appendChild(rNode);
+            } else {
+              addEl(grp, 'path', {
+                d: dPath,
+                fill: s.color,
+                stroke: '#222222',
+                'stroke-width': 1.5,
+                opacity: 0.88
+              });
+            }
+
+            if (pctNum >= 4.2) {
+              const mid = polarToCartesian(cx, cy, (rOuter + rInner) / 2, (startDeg + endDeg) / 2);
+              const txt = addEl(grp, 'text', {
+                x: mid.x,
+                y: mid.y + 5,
+                'text-anchor': 'middle',
+                'font-family': "'Patrick Hand', cursive",
+                'font-size': 14,
+                'font-weight': 700,
+                fill: '#111827',
+                stroke: '#ffffff',
+                'stroke-width': 3,
+                'paint-order': 'stroke'
+              });
+              txt.style.pointerEvents = 'none';
+              txt.textContent = `${pctStr}%`;
+            }
+
+            const showTip = (ev) => mostrarTooltip(
+              ev,
+              s.color,
+              s.label,
+              `${pctStr}% del total (${fmtEntero(s.value)} registros)`,
+              `${ambTxt} · ${anioTxt}`
+            );
+            grp.addEventListener('mousemove', showTip);
+            grp.addEventListener('click', (ev) => { ev.stopPropagation(); showTip(ev); });
+            grp.addEventListener('mouseout', ocultarTooltip);
+
+            const item = document.createElement('span');
+            item.className = 'rob-legend-item';
+            item.style.fontSize = '13.5px';
+            item.style.padding = '1px 7px';
+            item.innerHTML = `<span class="rob-swatch-box" style="width:11px;height:11px;background:${s.color};"></span><span>${s.label} (${pctStr}%)</span>`;
+            donutLegend.appendChild(item);
+
+            angle = endDeg;
+          });
+
+          // Texto central del donut
+          const c1 = addEl(svg, 'text', {
+            x: cx, y: cy - 6,
+            'text-anchor': 'middle',
+            'font-family': "'Patrick Hand', cursive",
+            'font-size': 22,
+            'font-weight': 700,
+            fill: '#111827'
+          });
+          c1.textContent = fmtEntero(totalRegistros);
+
+          const c2 = addEl(svg, 'text', {
+            x: cx, y: cy + 18,
+            'text-anchor': 'middle',
+            'font-family': "'Patrick Hand', cursive",
+            'font-size': 14,
+            fill: '#4b5563'
+          });
+          c2.textContent = 'total casos';
+        }
+
+        function dibujar() {
+          ocultarTooltip();
+          syncBarra();
+
+          const filtrados = registros.filter(r => {
+            if (estado.anio && r.anio !== estado.anio) return false;
+            if (estado.ambito === 'PATAGONIA') {
+              const cPat = canonPatagonia(r.provincia);
+              if (!cPat) return false;
+              if (estado.provPatagonia && cPat !== estado.provPatagonia) return false;
+            } else if (estado.ambito === 'PAIS' && estado.provinciaTodas) {
+              if (r.provincia !== estado.provinciaTodas) return false;
+            }
+            return true;
+          });
+
+          const totalRegistros = filtrados.length;
+          const marcasMap = new Map();
+
+          filtrados.forEach(r => {
+            let entry = marcasMap.get(r.marca);
+            if (!entry) {
+              entry = { total: 0, modelos: new Map() };
+              marcasMap.set(r.marca, entry);
+            }
+            entry.total += 1;
+            entry.modelos.set(r.modelo, (entry.modelos.get(r.modelo) || 0) + 1);
+          });
+
+          const todasMarcasOrd = Array.from(marcasMap.entries())
+            .map(([marca, entry]) => ({ marca, total: entry.total, modelos: entry.modelos }))
+            .sort((a, b) => b.total - a.total);
+
+          const totalMarcas = todasMarcasOrd.length;
+          let ordenadas = todasMarcasOrd.slice(0, 10);
+          let otrosDetalleHtml = '';
+          if (todasMarcasOrd.length > 10) {
+            const restoMarcas = todasMarcasOrd.slice(10);
+            const otrosModelos = new Map();
+            let otrosTotal = 0;
+            restoMarcas.forEach(m => {
+              otrosTotal += m.total;
+              m.modelos.forEach((cnt, mod) => {
+                otrosModelos.set(mod, (otrosModelos.get(mod) || 0) + cnt);
+              });
+            });
+            const topResto = restoMarcas.slice(0, 5)
+              .map(m => `${m.marca} (${fmtEntero(m.total)})`)
+              .join(', ');
+            otrosDetalleHtml = `<br><strong>Principales en Otros:</strong> ${topResto}`;
+            ordenadas.push({ marca: 'Otros', total: otrosTotal, modelos: otrosModelos, detalleOtros: otrosDetalleHtml });
+          }
+
+          const ambTxt = obtenerAmbitoTexto();
+          const anioTxt = estado.anio || '—';
+          let maxAnioGlobal = 0;
+          for (let i = 0; i < registros.length; i++) {
+            const a = Number(registros[i].anio);
+            if (a && a > maxAnioGlobal) maxAnioGlobal = a;
+          }
+          const mesesEs = [
+            'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+            'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+          ];
+          let serieTxt = `Ámbito: ${ambTxt} · Año: ${anioTxt}`;
+          if (estado.anio && Number(estado.anio) === maxAnioGlobal) {
+            const maxMesAnio = registros.reduce((acc, r) => (Number(r.anio) === maxAnioGlobal ? Math.max(acc, r.mes || 0) : acc), 0);
+            const mesNombre = maxMesAnio >= 1 && maxMesAnio <= 12 ? mesesEs[maxMesAnio - 1] : 'noviembre';
+            serieTxt += ` (serie hasta ${mesNombre} de ${anioTxt})`;
+          }
+          subtituloEl.textContent = serieTxt;
+
+          if (!ordenadas.length) {
+            canvasBox.innerHTML = '<div class="rob-empty">No hay datos para los filtros seleccionados.</div>';
+            donutBox.innerHTML = '<div class="rob-empty">Sin datos.</div>';
+            donutLegend.innerHTML = '';
+            analysisBox.innerHTML = '<strong>Análisis:</strong> Sin registros para la combinación seleccionada.';
+            return;
+          }
+
+          // 4 principales modelos de cada marca + Otros
+          const barras = ordenadas.map(m => {
+            const listaMod = Array.from(m.modelos.entries()).sort((a, b) => b[1] - a[1]);
+            const topMod = listaMod.slice(0, 4);
+            const otrosVal = listaMod.slice(4).reduce((acc, item) => acc + item[1], 0);
+            const segmentos = topMod.map(([modelo, cantidad], i) => ({
+              modelo,
+              cantidad,
+              color: PALETA_MODELOS[i],
+              rango: `Top ${i + 1}`
+            }));
+            if (otrosVal > 0) {
+              segmentos.push({
+                modelo: 'Otros',
+                cantidad: otrosVal,
+                color: PALETA_MODELOS[4],
+                rango: 'Otros'
+              });
+            }
+            return { marca: m.marca, total: m.total, segmentos, liderModelo: listaMod[0] ? listaMod[0][0] : '—', detalleOtros: m.detalleOtros || '' };
+          });
+
+
+
+          const W = Math.max(820, barras.length * 76 + 120);
+          const H = 560;
+          const pad = { top: 40, right: 20, bottom: 122, left: 74 };
+          const innerW = W - pad.left - pad.right;
+          const innerH = H - pad.top - pad.bottom;
+
+          const { svg, rc } = crearSvgRough(canvasBox, W, H);
+          const g = addEl(svg, 'g', { transform: `translate(${pad.left},${pad.top})` });
+
+          const maxVal = Math.max(1, ...barras.map(d => d.total));
+          const stepW = innerW / barras.length;
+          const barW = Math.min(86, Math.max(34, stepW * 0.72));
+
+          for (let t = 0; t <= 5; t++) {
+            const vTick = (maxVal * 1.12 * t) / 5;
+            const yT = innerH - (vTick / (maxVal * 1.12)) * innerH;
+            addEl(g, 'line', {
+              x1: 0, x2: innerW, y1: yT, y2: yT,
+              stroke: '#e5e7eb', 'stroke-width': 1, 'stroke-dasharray': '4 4'
+            });
+            const lblY = addEl(g, 'text', {
+              x: -10, y: yT + 5,
+              'text-anchor': 'end',
+              'font-family': "'Patrick Hand', cursive",
+              'font-size': 14.5,
+              fill: '#4b5563'
+            });
+            lblY.textContent = fmtEntero(vTick);
+          }
+
+          addRoughShape(g, rc, (r) => r.line(0, innerH, innerW, innerH, {
+            stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: 101
+          }));
+          addRoughShape(g, rc, (r) => r.line(0, 0, 0, innerH, {
+            stroke: '#222222', strokeWidth: 2.3, roughness: 1.2, seed: 102
+          }));
+
+          barras.forEach((b, bIdx) => {
+            const cx = bIdx * stepW + stepW / 2;
+            const x0 = cx - barW / 2;
+            let acc = 0;
+
+            b.segmentos.forEach((seg, sIdx) => {
+              const yBot = innerH - (acc / (maxVal * 1.12)) * innerH;
+              const yTop = innerH - ((acc + seg.cantidad) / (maxVal * 1.12)) * innerH;
+              const hRect = Math.max(2, yBot - yTop);
+
+              const grp = addEl(g, 'g', { style: 'cursor:pointer;' });
+              if (rc) {
+                const rNode = rc.rectangle(x0, yTop, barW, hRect, {
+                  fill: seg.color,
+                  fillStyle: 'hachure',
+                  hachureAngle: sIdx % 2 === 0 ? -45 : 45,
+                  hachureGap: 5.5,
+                  fillWeight: 1.35,
+                  stroke: '#222222',
+                  strokeWidth: 1.4,
+                  roughness: 1.15,
+                  seed: 300 + bIdx * 40 + sIdx
+                });
+                rNode.style.opacity = '0.84';
+                grp.appendChild(rNode);
+              } else {
+                addEl(grp, 'rect', {
+                  x: x0, y: yTop, width: barW, height: hRect,
+                  fill: seg.color, stroke: '#222222', 'stroke-width': 1.3, opacity: 0.84
+                });
+              }
+
+              if (hRect >= 20 && barW >= 44) {
+                const labelMod = truncarTexto(seg.modelo, Math.max(8, Math.floor(barW / 6.5)));
+                const txtMod = addEl(grp, 'text', {
+                  x: cx,
+                  y: yTop + hRect / 2 + (hRect >= 34 ? -2 : 4),
+                  'text-anchor': 'middle',
+                  'font-family': "'Patrick Hand', cursive",
+                  'font-size': hRect >= 34 ? 11.5 : 10.5,
+                  'font-weight': 700,
+                  fill: '#111827',
+                  stroke: '#ffffff',
+                  'stroke-width': 3,
+                  'paint-order': 'stroke'
+                });
+                txtMod.style.pointerEvents = 'none';
+                txtMod.textContent = labelMod;
+
+                if (hRect >= 34) {
+                  const txtCnt = addEl(grp, 'text', {
+                    x: cx,
+                    y: yTop + hRect / 2 + 11,
+                    'text-anchor': 'middle',
+                    'font-family': "'Patrick Hand', cursive",
+                    'font-size': 11,
+                    'font-weight': 700,
+                    fill: '#1f2937',
+                    stroke: '#ffffff',
+                    'stroke-width': 2.8,
+                    'paint-order': 'stroke'
+                  });
+                  txtCnt.style.pointerEvents = 'none';
+                  txtCnt.textContent = fmtEntero(seg.cantidad);
+                }
+              }
+
+              const pctMarca = b.total > 0 ? ((seg.cantidad / b.total) * 100).toFixed(1).replace('.', ',') : '0,0';
+              const showTip = (ev) => mostrarTooltip(
+                ev,
+                seg.color,
+                `${b.marca} · ${seg.modelo}`,
+                `${fmtEntero(seg.cantidad)} registros (${pctMarca}% de ${b.marca})`,
+                `Total marca: ${fmtEntero(b.total)} · ${ambTxt} · ${anioTxt}${b.marca === 'Otros' ? (b.detalleOtros || '') : ''}`
+              );
+              grp.addEventListener('mousemove', showTip);
+              grp.addEventListener('click', (ev) => { ev.stopPropagation(); showTip(ev); });
+              grp.addEventListener('mouseout', ocultarTooltip);
+
+              acc += seg.cantidad;
+            });
+
+            const yTopBarra = innerH - (b.total / (maxVal * 1.12)) * innerH;
+            const txtTop = addEl(g, 'text', {
+              x: cx,
+              y: Math.max(15, yTopBarra - 8),
+              'text-anchor': 'middle',
+              'font-family': "'Patrick Hand', cursive",
+              'font-size': 15.5,
+              'font-weight': 700,
+              fill: '#111827'
+            });
+            txtTop.textContent = fmtEntero(b.total);
+
+            const txtX = addEl(g, 'text', {
+              x: cx,
+              y: innerH + 14,
+              'text-anchor': 'end',
+              transform: `rotate(-40, ${cx}, ${innerH + 14})`,
+              'font-family': "'Patrick Hand', cursive",
+              'font-size': 14,
+              'font-weight': 700,
+              fill: '#1f2937'
+            });
+            txtX.textContent = b.marca;
+          });
+
+          dibujarDonut(ordenadas, totalRegistros, ambTxt, anioTxt);
+
+          const top1 = barras[0];
+          const pct1 = totalRegistros > 0 ? ((top1.total / totalRegistros) * 100).toFixed(1).replace('.', ',') : '0,0';
+          analysisBox.innerHTML = `
+            <strong>Análisis (${ambTxt} · ${anioTxt}):</strong> Total de <strong>${fmtEntero(totalRegistros)}</strong> robos y hurtos en <strong>${fmtEntero(totalMarcas)}</strong> marcas. Lidera <strong>${top1.marca}</strong> con <strong>${fmtEntero(top1.total)}</strong> (${pct1}%), siendo <strong>${top1.liderModelo}</strong> su modelo más afectado. Cada barra muestra el Top 4 de modelos y agrupa el resto en <strong>Otros</strong>. Las marcas se agrupan en Top 10 + <strong>Otros</strong>.
+          `;
+        }
+
+        document.querySelectorAll('[data-ambito]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            estado.ambito = btn.getAttribute('data-ambito');
+            estado.provPatagonia = null;
+            if (estado.ambito !== 'PAIS') {
+              estado.provinciaTodas = '';
+              selProvincia.value = '';
+            }
+            dibujar();
+          });
+        });
+
+        document.querySelectorAll('[data-prov-pat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pv = btn.getAttribute('data-prov-pat');
+            estado.ambito = 'PATAGONIA';
+            estado.provPatagonia = estado.provPatagonia === pv ? null : pv;
+            dibujar();
+          });
+        });
+
+        selProvincia.addEventListener('change', () => {
+          estado.ambito = 'PAIS';
+          estado.provinciaTodas = selProvincia.value;
+          dibujar();
+        });
+
+        selAnio.addEventListener('change', () => {
+          estado.anio = selAnio.value;
+          dibujar();
+        });
+
+
+
+        cargarCSV()
+          .then(data => {
+            registros = data;
+            poblarFiltros();
+            dibujar();
+            let roTimer = null;
+            let isDrawing = false;
+            const dibujarSeguro = () => {
+              if (isDrawing) return;
+              isDrawing = true;
+              try {
+                dibujar();
+              } finally {
+                requestAnimationFrame(() => { isDrawing = false; });
+              }
+            };
+            const ro = new ResizeObserver(() => {
+              if (isDrawing) return;
+              clearTimeout(roTimer);
+              roTimer = setTimeout(dibujarSeguro, 120);
+            });
+            ro.observe(canvasBox);
+          })
+          .catch(err => {
+            subtituloEl.textContent = 'No se pudo cargar el archivo CSV.';
+            canvasBox.innerHTML = `<div class="rob-empty">Error: ${err.message}</div>`;
+            donutBox.innerHTML = '<div class="rob-empty">Sin datos.</div>';
+            analysisBox.innerHTML = '<strong>Análisis:</strong> Verificá que <code>ROBOS y HURTOS.csv</code> esté en <code>Datos/Robos Autos/</code> y abrí la página desde tu servidor local.';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
